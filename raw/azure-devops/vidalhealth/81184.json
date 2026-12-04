@@ -1,0 +1,1494 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>The dropdown validation for preventing <strong>“Select from List”</strong> from being selected was not covered during testing, as testing was performed using valid available options only. </div>",
+   "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedDate": "2026-09-10T09:58:18.86Z",
+   "System.ChangedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.ChangedDate": "2026-09-10T09:58:18.86Z",
+   "System.CommentCount": 6,
+   "System.CreatedBy": {
+    "identity": "person-de3355d7"
+   },
+   "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+   "System.Id": 81184,
+   "System.IterationId": 427,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8D",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 279488182,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 27,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "bug bash; qa-team; Released_26_8D",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+   "System.Watermark": 936002,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 81184,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Duplicate Of"
+    },
+    "rel": "System.LinkTypes.Duplicate-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-10T07:01:35.52Z",
+     "id": 19111911,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-08-10T07:01:35.52Z",
+     "resourceModifiedDate": "2026-08-10T07:01:35.52Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-10T09:50:19.01Z",
+     "id": 19112935,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-08-10T09:50:19.01Z",
+     "resourceModifiedDate": "2026-08-10T09:50:19.01Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 27
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-06T10:29:42.783Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-06T10:34:03.997Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-06T10:39:21.57Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13223762,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-06T12:33:22.133Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.History": "<a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a><br><div>From the request payload, Hospitalasation type (hospitalTypeID)&nbsp;is being passed as empty. Since there is frontend validation for this field, it should not be empty. Please connect with the frontend team to investigate why this value is being sent as empty.</div><div><span style=\"display:inline !important;\"><br><img src=\"[internal-url]\" alt=Image><br><br></span></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-06T12:33:31.96Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13224620,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-07T05:27:39.6Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; please check the bug </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13224700,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-07T05:43:54.167Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a>&nbsp;can you attach a UAT case </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13224875,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-07T06:41:07.117Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,207b0b10-c2a2-695c-b2df-1623715a1776\">@Vinay Dupad</a>&nbsp;the validation from FE side is that the hospitalization type field is treated as mandatory only for the primary ailment.<br><img src=\"[internal-url]\" alt=Image><br>For secondary ailment, even without hospitalTypeID the API has returned a success response only. Hence, could you investigate furthur into this </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13226053,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-07T12:40:22.483Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<br>devanand as discussed pls check this one</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-07T12:40:29.65Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:29:42.783Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T05:49:42.027Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\24 Sprint 8D",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T07:01:11.43Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T07:01:11.43Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T07:01:11.43Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\24 Sprint 8D",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T07:01:11.43Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T07:01:11.43Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T07:01:35.52Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\24 Sprint 8D",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T07:01:11.43Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T07:01:54.943Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T07:01:54.943Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\24 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T07:01:11.43Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T07:01:54.943Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T07:05:05.457Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13228914,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T07:01:11.43Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-10T09:10:11.837Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T09:10:11.837Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-10T09:10:11.837Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.History": "<div>Working Fine </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Closed",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-10T09:10:16.87Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state UAT Tested",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-10T09:50:19.01Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state UAT Tested",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-24T05:03:44.427Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state UAT Tested",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-26T05:34:11.853Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T11:59:58.563Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; Released_26_8D; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T12:01:16.1Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eac4ce3"
+    },
+    "System.ChangedDate": "2026-09-02T10:28:21.73Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 23
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of selecting the dropdown option and validating the actual value sent in the payload was not covered during testing as we always select&nbsp; so the incorrect/unassigned value was not identified </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T09:50:26.72Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 24
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of selecting the dropdown option &quot;select from list&quot;&nbsp; and validating the value sent in the payload for this particular option was testing as we always select&nbsp; so the incorrect/unassigned value was not identified. </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T09:53:32.17Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 25
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of selecting the dropdown option &quot;select from list&quot;&nbsp; and validating the value sent in the payload for this particular option was not covered testing as we always select&nbsp; the option Correct available options so the incorrect/unassigned value was not identified. </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T09:55:02.14Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 26
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed unassigned value going in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The dropdown validation for preventing <strong>“Select from List”</strong> from being selected was not covered during testing, as testing was performed using valid available options only. </div>",
+    "Custom.RFTDate": "2026-08-10T07:01:38.997Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T09:10:16.87Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:11.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><p>1.Select preauth \n</p><p>2.Go to medical details \n</p><p>3. go edit </p><p>4. Add two ICD Code&nbsp; in&nbsp; ICD coding table </p><p>4. in 2nd ICD select option as select from the list&nbsp; &nbsp;for&nbsp; hospitalization type and&nbsp; treatment type . </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '[{&quot;pedSeqID&quot;:&quot;35971075&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8842&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A00.1&quot;,&quot;primaryAilmentYN&quot;:&quot;Y&quot;,&quot;hospitalTypeID&quot;:&quot;REP&quot;,&quot;treatmentPlanTypeID&quot;:&quot;MDC&quot;,&quot;frequencyVisit&quot;:&quot;17656&quot;,&quot;frequencyVisitType&quot;:&quot;DTD&quot;,&quot;noofVisits&quot;:&quot;64489&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33116238&quot;,&quot;diagnosis&quot;:&quot;jhg&quot;},{&quot;pedSeqID&quot;:&quot;35972045&quot;,&quot;preAuthSeqID&quot;:&quot;13289567&quot;,&quot;pedCodeID&quot;:&quot;8870&quot;,&quot;otherDesc&quot;:&quot;&quot;,&quot;icdCode&quot;:&quot;A06.6&quot;,&quot;primaryAilmentYN&quot;:&quot;S&quot;,&quot;hospitalTypeID&quot;:&quot;&quot;,&quot;treatmentPlanTypeID&quot;:&quot;unassigned&quot;,&quot;frequencyVisit&quot;:&quot;&quot;,&quot;frequencyVisitType&quot;:&quot;&quot;,&quot;noofVisits&quot;:&quot;&quot;,&quot;tariffItemType&quot;:&quot;PKG&quot;,&quot;tariffItemId&quot;:&quot;&quot;,&quot;associateProcedure&quot;:&quot;&quot;,&quot;deleteProcedure&quot;:&quot;,,,,,&quot;,&quot;diagSeqID&quot;:&quot;33117181&quot;,&quot;diagnosis&quot;:&quot;56&quot;}]'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;</span> </div><div><span><br></span> </div><div><span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-12899&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 10:27:13&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T09:58:18.86Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:29:42.783Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Medical/SaveIcdPackageDtls  giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 27
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-08-10T09:10:11.837Z",
+   "format": "html",
+   "id": 13228914,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-08-10T09:10:11.837Z",
+   "renderedText": "",
+   "text": "<div>Working Fine </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 81184
+  },
+  {
+   "createdBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "createdDate": "2026-08-07T12:40:22.483Z",
+   "format": "html",
+   "id": 13226053,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13226053,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "modifiedDate": "2026-08-07T12:40:22.483Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<br>devanand as discussed pls check this one</div>",
+   "version": 1,
+   "workItemId": 81184
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-08-07T06:41:07.117Z",
+   "format": "html",
+   "id": 13224875,
+   "mentions": [
+    {
+     "artifactId": "207b0b10-c2a2-695c-b2df-1623715a1776",
+     "artifactType": "Person",
+     "commentId": 13224875,
+     "targetId": "207b0b10-c2a2-695c-b2df-1623715a1776"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-08-07T06:41:07.117Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,207b0b10-c2a2-695c-b2df-1623715a1776\">@Vinay Dupad</a>&nbsp;the validation from FE side is that the hospitalization type field is treated as mandatory only for the primary ailment.<br><img src=\"[internal-url]\" alt=Image><br>For secondary ailment, even without hospitalTypeID the API has returned a success response only. Hence, could you investigate furthur into this </div>",
+   "version": 1,
+   "workItemId": 81184
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-08-07T05:43:54.167Z",
+   "format": "html",
+   "id": 13224700,
+   "mentions": [
+    {
+     "artifactId": "df70b0ce-3a49-6370-b029-d759b03655e3",
+     "artifactType": "Person",
+     "commentId": 13224700,
+     "targetId": "df70b0ce-3a49-6370-b029-d759b03655e3"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-08-07T05:43:54.167Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a>&nbsp;can you attach a UAT case </div>",
+   "version": 1,
+   "workItemId": 81184
+  },
+  {
+   "createdBy": {
+    "identity": "person-de3355d7"
+   },
+   "createdDate": "2026-08-07T05:27:39.6Z",
+   "format": "html",
+   "id": 13224620,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13224620,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-de3355d7"
+   },
+   "modifiedDate": "2026-08-07T05:27:39.6Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; please check the bug </div>",
+   "version": 1,
+   "workItemId": 81184
+  },
+  {
+   "createdBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "createdDate": "2026-08-06T12:33:22.133Z",
+   "format": "html",
+   "id": 13223762,
+   "mentions": [
+    {
+     "artifactId": "df70b0ce-3a49-6370-b029-d759b03655e3",
+     "artifactType": "Person",
+     "commentId": 13223762,
+     "targetId": "df70b0ce-3a49-6370-b029-d759b03655e3"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "modifiedDate": "2026-08-06T12:33:22.133Z",
+   "renderedText": "",
+   "text": "<a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a><br><div>From the request payload, Hospitalasation type (hospitalTypeID)&nbsp;is being passed as empty. Since there is frontend validation for this field, it should not be empty. Please connect with the frontend team to investigate why this value is being sent as empty.</div><div><span style=\"display:inline !important;\"><br><img src=\"[internal-url]\" alt=Image><br><br></span></div>",
+   "version": 1,
+   "workItemId": 81184
+  }
+ ],
+ "fetched_at": "2026-12-04T18:31:48.926Z"
+}

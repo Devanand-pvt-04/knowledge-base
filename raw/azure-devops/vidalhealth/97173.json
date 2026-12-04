@@ -1,0 +1,830 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>accepted zero padded values </div>",
+   "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T10:13:52.733Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:11:59.973Z",
+   "System.ChangedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+   "System.Id": 97173,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 92723,
+   "System.PersonId": 282473841,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; KANBAN; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+   "System.Watermark": 1101059,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 97173,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-27T10:22:40.63Z",
+     "id": 19467177,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-10-27T10:22:40.63Z",
+     "resourceModifiedDate": "2026-10-27T10:22:40.63Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-27T04:46:19.89Z",
+     "id": 19464870,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-10-27T04:46:19.89Z",
+     "resourceModifiedDate": "2026-10-27T04:46:19.89Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-26T11:50:56.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-26T11:50:56.25Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-27T04:43:37.14Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-27T04:46:19.89Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T04:46:53.58Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-27T04:46:53.58Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T06:45:16.7Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-27T06:45:16.7Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13414073,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T06:45:16.7Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-27T10:04:13.683Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.History": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br></div><div>&nbsp; &quot;data&quot;: {<br></div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; &nbsp; }<br></div><div>&nbsp; &nbsp; ],<br></div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br></div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br></div><div>&nbsp; },<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5c3f1de6-9cc3-4f48-aa7d-ba216fe76240&quot;,<br></div><div>&nbsp; &quot;successful&quot;: true,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;5cff424d9c3331993f9c32cfe29d5a62&quot;<br></div><span>}<br></span><br><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13414107,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T06:45:16.7Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-27T10:13:26.37Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>accepted zero padded values </div>",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T10:13:52.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-27T10:13:52.733Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>accepted zero padded values </div>",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T10:13:52.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-27T10:22:40.63Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>accepted zero padded values </div>",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T10:13:52.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-29T09:19:09.75Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>accepted zero padded values </div>",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T10:13:52.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d261612b"
+    },
+    "System.ChangedDate": "2026-10-30T06:00:35.42Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492153,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>accepted zero padded values </div>",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T10:13:52.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:17.453Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>accepted zero padded values </div>",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T10:13:52.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:37.15Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">accept zero padded values in claim shortfall days</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>accepted zero padded values </div>",
+    "Custom.RFTDate": "2026-10-27T04:46:27.467Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-27T04:43:37.14Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T10:13:52.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<span>finalreminderDays for&nbsp;</span><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">zero-padded values longer than 3 characters then it getting 500&nbsp;</span><span><br></span><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_39ad7c2e-2061-45b2-9b5d-d5ef39c4fd85&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;e487c90d6f8e333bd679a05fa70acbfd&quot;<br> </div><span>}<br></span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T11:50:56.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97173,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:17.453Z",
+   "format": "html",
+   "id": 13492153,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:17.453Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 97173
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-10-27T10:13:26.37Z",
+   "format": "html",
+   "id": 13414107,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-10-27T10:13:26.37Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br></div>",
+   "version": 1,
+   "workItemId": 97173
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-10-27T10:04:13.683Z",
+   "format": "html",
+   "id": 13414073,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-10-27T10:04:13.683Z",
+   "renderedText": "",
+   "text": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;0010&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br></div><div>&nbsp; &quot;data&quot;: {<br></div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;2&quot;<br></div><div>&nbsp; &nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;4&quot;<br></div><div>&nbsp; &nbsp; &nbsp; }<br></div><div>&nbsp; &nbsp; ],<br></div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br></div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br></div><div>&nbsp; },<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5c3f1de6-9cc3-4f48-aa7d-ba216fe76240&quot;,<br></div><div>&nbsp; &quot;successful&quot;: true,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;5cff424d9c3331993f9c32cfe29d5a62&quot;<br></div><span>}<br></span><br><br></div>",
+   "version": 1,
+   "workItemId": 97173
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:04.253Z"
+}

@@ -1,0 +1,313 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>existing bug in the v2 </div>",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.ResolvedBy": {
+    "identity": "person-59ea4157"
+   },
+   "Microsoft.VSTS.Common.ResolvedDate": "2026-11-03T04:56:06.307Z",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-03T04:56:06.307Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;productSeqId&quot;: 15877,<br></div><div>&nbsp; &quot;prodPlanSeqId&quot;: 7948,<br></div><div>&nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br></div><div>&nbsp; &quot;multiplePremium&quot;: false,<br></div><div>&nbsp; &quot;planRemarks&quot;: &quot;QA updated&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2da826e1-760a-43f9-9a85-031d98ce87f4&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;f049def7182fe2015fd81f71cdefb8bf&quot;<br> </div><span>}<br></span><br><b>Get Individual Plan configuration details :&nbsp;</b><br><pre><code><span>curl --request GET \\<br></span><span>&nbsp; --url '[internal-url]'<br></span></code></pre>response:&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15877,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;groupRegSeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planPremium&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashBenefitAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitAllowedDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitType&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;multiplePremium&quot;: false,<br> </div><div>&nbsp; &nbsp; &quot;singleDependentPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;twoDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;threeDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fourDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fiveDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sixDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sevenDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;eightDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;nineDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;baseSumInsured&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;relationshipOperator&quot;: &quot;IN&quot;,<br> </div><div>&nbsp; &nbsp; &quot;relationshipCodes&quot;: [],<br> </div><div>&nbsp; &nbsp; &quot;employeeGrade&quot;: &quot;&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;planRemarks&quot;: &quot; QA updated&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;planStatus&quot;: &quot;&quot;<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c871d8e7-ada3-4ec2-9ff4-72dfc5a3889d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;af7d6c7674e37c74d420be4e4556a94c&quot;<br> </div><span>}<br></span><br><br><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:05:42.187Z",
+   "System.ChangedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.ChangedDate": "2026-11-30T11:05:42.187Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-11-02T12:09:05.623Z",
+   "System.Id": 99600,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 85635,
+   "System.PersonId": 282436683,
+   "System.Reason": "Moved to state Rejected",
+   "System.Rev": 5,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Rejected",
+   "System.Tags": "Admin Modernization; existingInV2; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[Administration][Products] | Plan Configuration and Renewal Days || Saving QA updated reads back as \" QA updated\"",
+   "System.Watermark": 1100988,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 99600,
+  "multilineFieldsFormat": {
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   }
+  ],
+  "rev": 5
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T12:09:05.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;productSeqId&quot;: 15877,<br></div><div>&nbsp; &quot;prodPlanSeqId&quot;: 7948,<br></div><div>&nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br></div><div>&nbsp; &quot;multiplePremium&quot;: false,<br></div><div>&nbsp; &quot;planRemarks&quot;: &quot;QA updated&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2da826e1-760a-43f9-9a85-031d98ce87f4&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;f049def7182fe2015fd81f71cdefb8bf&quot;<br> </div><span>}<br></span><br><b>Get Individual Plan configuration details :&nbsp;</b><br><pre><code><span>curl --request GET \\<br></span><span>&nbsp; --url '[internal-url]'<br></span></code></pre>response:&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15877,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;groupRegSeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planPremium&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashBenefitAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitAllowedDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitType&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;multiplePremium&quot;: false,<br> </div><div>&nbsp; &nbsp; &quot;singleDependentPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;twoDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;threeDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fourDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fiveDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sixDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sevenDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;eightDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;nineDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;baseSumInsured&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;relationshipOperator&quot;: &quot;IN&quot;,<br> </div><div>&nbsp; &nbsp; &quot;relationshipCodes&quot;: [],<br> </div><div>&nbsp; &nbsp; &quot;employeeGrade&quot;: &quot;&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;planRemarks&quot;: &quot; QA updated&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;planStatus&quot;: &quot;&quot;<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c871d8e7-ada3-4ec2-9ff4-72dfc5a3889d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;af7d6c7674e37c74d420be4e4556a94c&quot;<br> </div><span>}<br></span><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-02T12:09:05.623Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-02T12:09:05.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] | Plan Configuration and Renewal Days || Saving QA updated reads back as \" QA updated\"",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 99600,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13434257,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T12:09:05.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;productSeqId&quot;: 15877,<br></div><div>&nbsp; &quot;prodPlanSeqId&quot;: 7948,<br></div><div>&nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br></div><div>&nbsp; &quot;multiplePremium&quot;: false,<br></div><div>&nbsp; &quot;planRemarks&quot;: &quot;QA updated&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2da826e1-760a-43f9-9a85-031d98ce87f4&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;f049def7182fe2015fd81f71cdefb8bf&quot;<br> </div><span>}<br></span><br><b>Get Individual Plan configuration details :&nbsp;</b><br><pre><code><span>curl --request GET \\<br></span><span>&nbsp; --url '[internal-url]'<br></span></code></pre>response:&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15877,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;groupRegSeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planPremium&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashBenefitAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitAllowedDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitType&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;multiplePremium&quot;: false,<br> </div><div>&nbsp; &nbsp; &quot;singleDependentPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;twoDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;threeDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fourDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fiveDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sixDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sevenDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;eightDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;nineDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;baseSumInsured&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;relationshipOperator&quot;: &quot;IN&quot;,<br> </div><div>&nbsp; &nbsp; &quot;relationshipCodes&quot;: [],<br> </div><div>&nbsp; &nbsp; &quot;employeeGrade&quot;: &quot;&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;planRemarks&quot;: &quot; QA updated&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;planStatus&quot;: &quot;&quot;<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c871d8e7-ada3-4ec2-9ff4-72dfc5a3889d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;af7d6c7674e37c74d420be4e4556a94c&quot;<br> </div><span>}<br></span><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-03T04:50:09.223Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-02T12:09:05.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>&nbsp;Please check that this leading space is added in vings v2 as well. The same behaviour has been replicated here. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] | Plan Configuration and Renewal Days || Saving QA updated reads back as \" QA updated\"",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 99600,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T12:09:05.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;productSeqId&quot;: 15877,<br></div><div>&nbsp; &quot;prodPlanSeqId&quot;: 7948,<br></div><div>&nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br></div><div>&nbsp; &quot;multiplePremium&quot;: false,<br></div><div>&nbsp; &quot;planRemarks&quot;: &quot;QA updated&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2da826e1-760a-43f9-9a85-031d98ce87f4&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;f049def7182fe2015fd81f71cdefb8bf&quot;<br> </div><span>}<br></span><br><b>Get Individual Plan configuration details :&nbsp;</b><br><pre><code><span>curl --request GET \\<br></span><span>&nbsp; --url '[internal-url]'<br></span></code></pre>response:&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15877,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;groupRegSeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planPremium&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashBenefitAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitAllowedDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitType&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;multiplePremium&quot;: false,<br> </div><div>&nbsp; &nbsp; &quot;singleDependentPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;twoDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;threeDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fourDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fiveDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sixDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sevenDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;eightDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;nineDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;baseSumInsured&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;relationshipOperator&quot;: &quot;IN&quot;,<br> </div><div>&nbsp; &nbsp; &quot;relationshipCodes&quot;: [],<br> </div><div>&nbsp; &nbsp; &quot;employeeGrade&quot;: &quot;&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;planRemarks&quot;: &quot; QA updated&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;planStatus&quot;: &quot;&quot;<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c871d8e7-ada3-4ec2-9ff4-72dfc5a3889d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;af7d6c7674e37c74d420be4e4556a94c&quot;<br> </div><span>}<br></span><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-03T04:55:42.97Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-02T12:09:05.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; existingInV2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] | Plan Configuration and Renewal Days || Saving QA updated reads back as \" QA updated\"",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 99600,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>existing bug in the v2 </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-59ea4157"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-11-03T04:56:06.307Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-03T04:56:06.307Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;productSeqId&quot;: 15877,<br></div><div>&nbsp; &quot;prodPlanSeqId&quot;: 7948,<br></div><div>&nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br></div><div>&nbsp; &quot;multiplePremium&quot;: false,<br></div><div>&nbsp; &quot;planRemarks&quot;: &quot;QA updated&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2da826e1-760a-43f9-9a85-031d98ce87f4&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;f049def7182fe2015fd81f71cdefb8bf&quot;<br> </div><span>}<br></span><br><b>Get Individual Plan configuration details :&nbsp;</b><br><pre><code><span>curl --request GET \\<br></span><span>&nbsp; --url '[internal-url]'<br></span></code></pre>response:&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15877,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;groupRegSeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planPremium&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashBenefitAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitAllowedDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitType&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;multiplePremium&quot;: false,<br> </div><div>&nbsp; &nbsp; &quot;singleDependentPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;twoDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;threeDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fourDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fiveDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sixDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sevenDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;eightDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;nineDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;baseSumInsured&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;relationshipOperator&quot;: &quot;IN&quot;,<br> </div><div>&nbsp; &nbsp; &quot;relationshipCodes&quot;: [],<br> </div><div>&nbsp; &nbsp; &quot;employeeGrade&quot;: &quot;&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;planRemarks&quot;: &quot; QA updated&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;planStatus&quot;: &quot;&quot;<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c871d8e7-ada3-4ec2-9ff4-72dfc5a3889d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;af7d6c7674e37c74d420be4e4556a94c&quot;<br> </div><span>}<br></span><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-03T04:56:06.307Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-02T12:09:05.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state Rejected",
+    "System.State": "Rejected",
+    "System.Tags": "Admin Modernization; existingInV2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] | Plan Configuration and Renewal Days || Saving QA updated reads back as \" QA updated\"",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 99600,
+   "multilineFieldsFormat": {
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>existing bug in the v2 </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-59ea4157"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-11-03T04:56:06.307Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-03T04:56:06.307Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;productSeqId&quot;: 15877,<br></div><div>&nbsp; &quot;prodPlanSeqId&quot;: 7948,<br></div><div>&nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br></div><div>&nbsp; &quot;multiplePremium&quot;: false,<br></div><div>&nbsp; &quot;planRemarks&quot;: &quot;QA updated&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2da826e1-760a-43f9-9a85-031d98ce87f4&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;f049def7182fe2015fd81f71cdefb8bf&quot;<br> </div><span>}<br></span><br><b>Get Individual Plan configuration details :&nbsp;</b><br><pre><code><span>curl --request GET \\<br></span><span>&nbsp; --url '[internal-url]'<br></span></code></pre>response:&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPlanSeqId&quot;: 7948,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;QA Plan A&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15877,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;QAP1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;groupRegSeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planPremium&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashBenefitAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitAllowedDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;benefitType&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;multiplePremium&quot;: false,<br> </div><div>&nbsp; &nbsp; &quot;singleDependentPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;twoDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;threeDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fourDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;fiveDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sixDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;sevenDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;eightDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;nineDependentsPremium&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;baseSumInsured&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;relationshipOperator&quot;: &quot;IN&quot;,<br> </div><div>&nbsp; &nbsp; &quot;relationshipCodes&quot;: [],<br> </div><div>&nbsp; &nbsp; &quot;employeeGrade&quot;: &quot;&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;planRemarks&quot;: &quot; QA updated&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;planStatus&quot;: &quot;&quot;<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c871d8e7-ada3-4ec2-9ff4-72dfc5a3889d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;af7d6c7674e37c74d420be4e4556a94c&quot;<br> </div><span>}<br></span><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:42.187Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-02T12:09:05.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state Rejected",
+    "System.State": "Rejected",
+    "System.Tags": "Admin Modernization; existingInV2; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] | Plan Configuration and Renewal Days || Saving QA updated reads back as \" QA updated\"",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 99600,
+   "multilineFieldsFormat": {
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-11-03T04:50:09.223Z",
+   "format": "html",
+   "id": 13434257,
+   "mentions": [
+    {
+     "artifactId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d",
+     "artifactType": "Person",
+     "commentId": 13434257,
+     "targetId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-11-03T04:50:09.223Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>&nbsp;Please check that this leading space is added in vings v2 as well. The same behaviour has been replicated here. </div>",
+   "version": 1,
+   "workItemId": 99600
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:33.747Z"
+}

@@ -1,0 +1,862 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.QAOwner": {
+    "identity": "person-894af863"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "No",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-3d0a2667"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-10-30T05:38:33.093Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-10-30T05:38:33.093Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-894af863"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-3d0a2667"
+   },
+   "System.AuthorizedDate": "2026-10-30T05:38:33.093Z",
+   "System.ChangedBy": {
+    "identity": "person-3d0a2667"
+   },
+   "System.ChangedDate": "2026-10-30T05:38:33.093Z",
+   "System.CommentCount": 4,
+   "System.CreatedBy": {
+    "identity": "subject"
+   },
+   "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+   "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+   "System.Id": 94588,
+   "System.IterationId": 505,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Oct",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282446833,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "ADHOC; ToBeReleased",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+   "System.Watermark": 1030670,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 94588,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Automated Test Case generated by Spec2Test",
+     "isLocked": false,
+     "name": "Test Case"
+    },
+    "rel": "Microsoft.VSTS.TestCase.SharedStepReferencedBy-Forward"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-14T07:15:58.53Z",
+     "id": 19412550,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-10-14T07:15:58.53Z",
+     "resourceModifiedDate": "2026-10-14T07:15:58.53Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-23T05:50:45.53Z",
+     "id": 19449080,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-10-23T05:50:45.53Z",
+     "resourceModifiedDate": "2026-10-23T05:50:45.53Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T07:07:38.977Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-14T07:07:38.977Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-14T07:14:24.41Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-14T07:15:58.53Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T07:17:56.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-14T07:17:56.863Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13386977,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T07:17:56.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedBy": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedDate": "2026-10-14T10:40:32.657Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Please mention what needs to be tested here </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13389455,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T07:17:56.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-15T09:38:43.627Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9b361870-dc81-6ef0-a1a4-9a73b2b6c159\">@somesh.kamble1 bfhl.in</a>&nbsp;Sanity has to be done for all the file download / preview in new window scenarios across pre auth, claims</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T07:17:56.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedDate": "2026-10-16T06:40:15.23Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T05:18:55.713Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-10-22T05:18:55.713Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13402572,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T05:18:55.713Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-10-22T05:52:02.693Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13403769,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T11:10:09.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-10-22T11:10:09.07Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.History": "<img src=\"[internal-url]\" alt=Image><br><br><div>As discussed with Devanand, a blank tab opening during file download is expected behaviour, provided the file is downloaded with the correct name and extension and opens without errors. For preview, the file is expected to open and display in a new tab.<br><br>Hence marking this as UAT tested as all the functionality is working as expected for terrif documents . </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T11:10:09.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-10-23T05:50:45.53Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T11:10:09.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-10-26T05:51:58.35Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T11:10:09.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d261612b"
+    },
+    "System.ChangedDate": "2026-10-26T17:56:44.51Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><strong>Acceptance Criteria</strong> </p><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><strong>Tariff documents:</strong><span>&nbsp;</span>in Pre-Auth → Tariff Docs List, PDF, Excel (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xlsx</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.xls</code>) and image (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.jpg</code>/<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.png</code>) documents download with the correct extension and open without errors.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing extension:</strong><span>&nbsp;</span>a file name without an extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024</code>) gets the right one added (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff 2024.xlsx</code>).</li><li style=\"unicode-bidi:plaintext;\"><strong>Wrong extension:</strong><span>&nbsp;</span>a file name with the wrong extension (e.g.<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.pdf</code><span>&nbsp;</span>for an Excel file) has it replaced (<code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">Tariff.xlsx</code>), not appended to.</li><li style=\"unicode-bidi:plaintext;\"><strong>Missing name:</strong><span>&nbsp;</span>with no file name, a download from a storage link uses the file's name from the link. If that isn't available either, the file is saved as<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">download.&lt;ext&gt;</code>.</li><li style=\"unicode-bidi:plaintext;\"><strong>No regressions:</strong><span>&nbsp;</span>these existing downloads still work:<ul style=\"\"><li style=\"unicode-bidi:plaintext;\">Claims → Bulk Upload output file</li><li style=\"unicode-bidi:plaintext;\">Insurance → document download</li><li style=\"unicode-bidi:plaintext;\">Document viewer download and open-in-new-tab</li><li style=\"unicode-bidi:plaintext;\">All other storage-link downloads</li></ul></li><li style=\"unicode-bidi:plaintext;\"><strong>Failed download</strong><span>&nbsp;</span>(expired or forbidden link): nothing breaks, the failure is recorded in the browser console, and the download function reports the failure to the screen that called it.</li></ol><br></div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-14T07:14:24.41Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-3d0a2667"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-10-30T05:38:33.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-30T05:38:33.093Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedDate": "2026-10-30T05:38:33.093Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-10-14T07:07:38.977Z",
+    "System.Description": "<div><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\">Downloaded documents are now saved with the correct file type instead of always as PDF. Previously, tariff documents that were Excel or image files were saved with a </span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">.pdf</code><span style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);display:inline !important;\"> extension and could not be opened. The download now works out the real type from the server's response or the file's contents. It adds or corrects the extension, and uses a fallback file name when none is given. The same handling now applies to downloads from storage links (SAS URLs), and the shared download helpers were merged to remove duplicate code.</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core][FE] - Clean Up File Handling Utilities and Add Fallback Mechanisms for Filenames and Extensions",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 94588,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-894af863"
+   },
+   "createdDate": "2026-10-22T11:10:09.07Z",
+   "format": "html",
+   "id": 13403769,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-894af863"
+   },
+   "modifiedDate": "2026-10-22T11:10:09.07Z",
+   "renderedText": "",
+   "text": "<img src=\"[internal-url]\" alt=Image><br><br><div>As discussed with Devanand, a blank tab opening during file download is expected behaviour, provided the file is downloaded with the correct name and extension and opens without errors. For preview, the file is expected to open and display in a new tab.<br><br>Hence marking this as UAT tested as all the functionality is working as expected for terrif documents . </div>",
+   "version": 1,
+   "workItemId": 94588
+  },
+  {
+   "createdBy": {
+    "identity": "person-894af863"
+   },
+   "createdDate": "2026-10-22T05:52:02.693Z",
+   "format": "html",
+   "id": 13402572,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-894af863"
+   },
+   "modifiedDate": "2026-10-22T05:52:02.693Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 94588
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-10-15T09:38:43.627Z",
+   "format": "html",
+   "id": 13389455,
+   "mentions": [
+    {
+     "artifactId": "9b361870-dc81-6ef0-a1a4-9a73b2b6c159",
+     "artifactType": "Person",
+     "commentId": 13389455,
+     "targetId": "9b361870-dc81-6ef0-a1a4-9a73b2b6c159"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-10-15T09:38:43.627Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9b361870-dc81-6ef0-a1a4-9a73b2b6c159\">@somesh.kamble1 bfhl.in</a>&nbsp;Sanity has to be done for all the file download / preview in new window scenarios across pre auth, claims</div>",
+   "version": 1,
+   "workItemId": 94588
+  },
+  {
+   "createdBy": {
+    "identity": "person-3d0a2667"
+   },
+   "createdDate": "2026-10-14T10:40:32.657Z",
+   "format": "html",
+   "id": 13386977,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13386977,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-3d0a2667"
+   },
+   "modifiedDate": "2026-10-14T10:40:32.657Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Please mention what needs to be tested here </div>",
+   "version": 1,
+   "workItemId": 94588
+  }
+ ],
+ "fetched_at": "2026-12-04T18:36:01.918Z"
+}

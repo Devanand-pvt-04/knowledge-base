@@ -1,0 +1,970 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>The V4 Cash Benefit From Date used the shared date picker with its default limits, which accept years only from 1900 to next year and dates at most one year ahead. Legacy V2 has no such limit, so revisions dated after 2027 or before 1900 couldn't be entered in V4. The gap was found by comparing V4 with V2 during user-story testing. PR 95195 added an opt-in &quot;unrestricted&quot; range mode to the date picker and enabled it only for the Cash Benefit From Date, so every other date field keeps its limits. The retest on UAT on 26-Nov-2026 confirmed the fix is deployed and that dates such as 1892, 2028 and 2100 are accepted and saved. PR 95195 still has to be merged.<br> </div>",
+   "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:13:20.57Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e73c61f5"
+   },
+   "System.AuthorizedDate": "2026-12-03T07:38:16.51Z",
+   "System.ChangedBy": {
+    "identity": "person-e73c61f5"
+   },
+   "System.ChangedDate": "2026-12-03T07:38:16.51Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+   "System.Id": 104187,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282595076,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 18,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; KANBAN; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+   "System.Watermark": 1109885,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 104187,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T04:45:30.793Z",
+     "id": 19599006,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-25T04:45:30.793Z",
+     "resourceModifiedDate": "2026-11-25T04:45:30.793Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-12-03T07:38:16.51Z",
+     "id": 19641655,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-12-03T07:38:16.51Z",
+     "resourceModifiedDate": "2026-12-03T07:38:16.51Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 18
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T11:37:35.173Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br><br>In V2 :&nbsp;<br><img src=\"[internal-url]\" alt=Image><br><br><br>In V4 :&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T11:37:35.173Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T11:37:35.173Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T11:39:08.033Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T11:37:35.173Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T12:09:28.73Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T11:37:35.173Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedDate": "2026-11-24T05:17:06.73Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-24T06:28:51.27Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-25T04:45:30.793Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T04:45:48.223Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-25T04:45:48.223Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T04:45:48.223Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-25T05:15:31.4Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492648,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T04:45:48.223Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:33.783Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:00:23.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-26T09:00:23.243Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13497359,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:00:23.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-26T09:10:02.587Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13497359,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:00:23.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-26T09:10:24.13Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13497359,
+    "version": 3
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:00:23.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-26T09:11:37.023Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13497359,
+    "version": 4
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:00:23.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-26T09:12:14.623Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.History": "<div><b>Retest on UAT - 26-Nov-2026 - FIXED<br></b></div><div><b><br></b><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br><br></div><div>Fix: Vidal-fe PR 95195 (dk/bug-104187 -&gt; rs/administration) - &quot;Added unrestricted date range mode to the datepicker&quot;. Environment: V4 UAT <code>[internal-url]</code>, backend <code>[internal-url]</code>.<br><br><b>What changed:</b> the shared Datepicker gets an optional <code>rangeMode</code> ('default' | 'unrestricted', default 'default'). In unrestricted mode the year check (1900 - next year) and the &quot;today + 1 year&quot; check are skipped and the calendar opens 1900 - 2100. Only the Cash Benefit <b>From Date</b> sets <code>rangeMode: 'unrestricted'</code>. In default mode every check is unchanged, so no other date field is affected.<br><br><table style=\"border-collapse:collapse;\"><tbody><tr><th>Check</th><th>Before</th><th>Now (UAT 26-Nov)</th><th>Result</th></tr><tr><td>Cash Benefit From Date - type 23/11/2028 / 23/11/2029</td><td>Refused: &quot;Please enter a year between 1900 and 2027&quot;</td><td>Accepted (no year check in unrestricted mode)</td><td>FIXED</td></tr><tr><td>Cash Benefit From Date - type 23/11/1892</td><td>Refused</td><td>Accepted</td><td>FIXED</td></tr><tr><td>Cash Benefit From Date - calendar</td><td>Dates after today + 1 year disabled</td><td>Calendar 1900 - 2100, no upper-date limit</td><td>FIXED</td></tr><tr><td>Save of such a revision (API)</td><td>-</td><td>200, revision saved and listed</td><td>OK</td></tr><tr><td>Every other date field (133 form-builder fields + 12 direct date pickers in administration, claims, pre-auth, inward-entry, insurance, customer-care)</td><td>1900 - next year</td><td>Unchanged (default mode, same checks as before)</td><td>No regression</td></tr></tbody></table><br><b><u>Proof 1 - the fix is deployed on the V4 UAT frontend</u></b><br>Shared date picker - the year check now runs only in default mode:<pre>curl -s '[internal-url]' | grep -o '.\\{45\\}Please enter a year between.\\{10\\}'</pre>Result (2 lines):<pre>ullYear()&lt;f)return i(&quot;&quot;),w(null),l.oR.error(&quot;Please enter a year between &quot;.concat(\n+1;if(&quot;default&quot;===p&amp;&amp;(r&lt;m||r&gt;n)){s.oR.error(&quot;Please enter a year between &quot;.concat(</pre>The second line is the fixed Datepicker (year check only when rangeMode is &quot;default&quot;); the first line is the separate date-time picker component, not changed by this fix and not used by the From Date.<br><br>Cash Benefit screen - From Date uses the unrestricted mode:<pre>curl -s '[internal-url])/%5Bmenu%5D/%5Btab%5D/page-f996dc05864eae6c.js' | grep -o 'name:&quot;fromDate&quot;[^}]*}'</pre>Result: <code>name:&quot;fromDate&quot;,label:&quot;From Date&quot;,required:!0,readOnly:r,rangeMode:&quot;unrestricted&quot;}</code><br>(chunk names are from the build deployed on 26-Nov; a new build changes them)<br><br><b><u>Proof 2 - the backend saves revisions with these dates</u></b> (QA product 1687475; revisions from 23/11/1892, 23/11/1895, 23/11/2028, 23/11/2029 and 01/01/2100 saved with HTTP 200)<pre>curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>Result (HTTP 200):<pre>{&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:&quot;22/11/1895&quot;},{&quot;fromDate&quot;:&quot;23/11/1895&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:&quot;22/11/2029&quot;},{&quot;fromDate&quot;:&quot;23/11/2029&quot;,&quot;toDate&quot;:&quot;31/12/2099&quot;},{&quot;fromDate&quot;:&quot;01/01/2100&quot;,&quot;toDate&quot;:null}]}</pre><b><u>Steps to verify on the screen</u></b><ol><li>V4 -&gt; Products -&gt; a product -&gt; Configuration -&gt; Cigna Cash Benefit Configuration -&gt; Add.</li><li>From Date: type <b>23/11/2028</b>, fill the 4 basic DCB values, Save. Expected: no &quot;1900 and 2027&quot; toast; the revision is saved and listed.</li><li>Add again with <b>23/11/1892</b>. Expected: accepted and saved.</li><li>Open the calendar and move to 2029 / 2050. Expected: dates can be selected.</li><li>Regression: Products -&gt; Circulars -&gt; add a circular -&gt; Issued Date: type 01/01/2028. Expected: the toast &quot;Please enter a year between 1900 and 2027&quot; still appears (other date fields keep their limit).</li></ol><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The V4 Cash Benefit From Date used the shared date picker with its default limits, which accept years only from 1900 to next year and dates at most one year ahead. Legacy V2 has no such limit, so revisions dated after 2027 or before 1900 couldn't be entered in V4. The gap was found by comparing V4 with V2 during user-story testing. PR 95195 added an opt-in &quot;unrestricted&quot; range mode to the date picker and enabled it only for the Cash Benefit From Date, so every other date field keeps its limits. The retest on UAT on 26-Nov-2026 confirmed the fix is deployed and that dates such as 1892, 2028 and 2100 are accepted and saved. PR 95195 still has to be merged.<br> </div>",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:13:20.57Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-26T09:13:20.57Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The V4 Cash Benefit From Date used the shared date picker with its default limits, which accept years only from 1900 to next year and dates at most one year ahead. Legacy V2 has no such limit, so revisions dated after 2027 or before 1900 couldn't be entered in V4. The gap was found by comparing V4 with V2 during user-story testing. PR 95195 added an opt-in &quot;unrestricted&quot; range mode to the date picker and enabled it only for the Cash Benefit From Date, so every other date field keeps its limits. The retest on UAT on 26-Nov-2026 confirmed the fix is deployed and that dates such as 1892, 2028 and 2100 are accepted and saved. PR 95195 still has to be merged.<br> </div>",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:13:20.57Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:49.21Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The V4 Cash Benefit From Date used the shared date picker with its default limits, which accept years only from 1900 to next year and dates at most one year ahead. Legacy V2 has no such limit, so revisions dated after 2027 or before 1900 couldn't be entered in V4. The gap was found by comparing V4 with V2 during user-story testing. PR 95195 added an opt-in &quot;unrestricted&quot; range mode to the date picker and enabled it only for the Cash Benefit From Date, so every other date field keeps its limits. The retest on UAT on 26-Nov-2026 confirmed the fix is deployed and that dates such as 1892, 2028 and 2100 are accepted and saved. PR 95195 still has to be merged.<br> </div>",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:13:20.57Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed date range for datepicker component </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The V4 Cash Benefit From Date used the shared date picker with its default limits, which accept years only from 1900 to next year and dates at most one year ahead. Legacy V2 has no such limit, so revisions dated after 2027 or before 1900 couldn't be entered in V4. The gap was found by comparing V4 with V2 during user-story testing. PR 95195 added an opt-in &quot;unrestricted&quot; range mode to the date picker and enabled it only for the Cash Benefit From Date, so every other date field keeps its limits. The retest on UAT on 26-Nov-2026 confirmed the fix is deployed and that dates such as 1892, 2028 and 2100 are accepted and saved. PR 95195 still has to be merged.<br> </div>",
+    "Custom.RFTDate": "2026-11-25T04:45:35.66Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T06:28:51.27Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-26T09:13:20.57Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\n<b>Environment:</b><br>\nV4: [internal-url] (Cigna Cash Benefit Configuration)<br>\nV2: [internal-url] → Administration → Products → General → Cigna Cash Benefit Product Rules<br>\nRelated stories: 84975 (FE), 92727 (BE)<br><br>\n\n<b>Description:</b><br>\nIn V4 the From Date of a Cigna Cash Benefit revision accepts only the years 1900 to 2027. Any other year is refused with the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; and the field is cleared.<br>\n<ul>\n<li><b>Above the range:</b> any year after 2027 is refused (for example 23/11/2028). The calendar also disables every date after 23/11/2027. </li>\n<li><b>Below the range:</b> any year before 1900 is refused (for example 23/11/1892). </li>\n</ul>\nIn V2 the same product already has saved revisions from <b>23/11/1892</b>, <b>23/11/2028</b> and <b>23/11/2029</b>, and the backend API accepts these dates too. The limit exists only on the V4 screen.<br><br>\n\n<b>Steps to reproduce:</b>\n<ol>\n<li>Log in to V4 and go to Administration → Products. </li>\n<li>Open the product <b>VED TESTING CONFIG DOMICILIARY2</b> (United India Insurance) → Configuration → <b>Cigna Cash Benefit Configuration</b>. </li>\n<li>Click Add. </li>\n<li>In <b>From Date</b> type <b>23/11/2028</b> and move out of the field. </li>\n<li>Type <b>23/11/1892</b> and move out of the field. </li>\n<li>Open the calendar icon and try to move to a month after November 2027. </li>\n<li>In V2, open the same product → General → Cigna Cash Benefit Product Rules and look at the From Date list. </li>\n</ol>\n\n<b>Expected result:</b><br>\nV4 accepts the same From Dates as V2: 23/11/2028 and 23/11/1892 are accepted and the revision can be saved.<br><br>\n\n<b>Actual result:</b>\n<ul>\n<li>Steps 4 and 5: the toast &quot;Please enter a year between 1900 and 2027 in YYYY format.&quot; is shown, the From Date field is cleared and shows &quot;Please Enter From Date&quot;. </li>\n<li>Step 6: the dates after 23/11/2027 are disabled in the calendar. </li>\n<li>Step 7: V2 shows saved revisions from 23/11/1892, 17/11/2026 (to 22/11/2028), 23/11/2028 (to 22/11/2029) and 23/11/2029. </li>\n</ul>\n\nIn V4:<br><img src=\"[internal-url]\" alt=Image><br><br>\nIn V2:<br><img src=\"[internal-url]\" alt=Image><br><br>\n\n<b>API check - the backend accepts both dates</b> (direct URL, needs VPN):<br>\n1. QA product 1687475 already holds revisions from 23/11/1892 and 23/11/2028, both saved through the API with 200:\n<pre style=\"white-space:pre-wrap;\">curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>\nResponse: <code>&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:null}]</code><br><br>\n2. Save 23/11/2028 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/2028&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n3. Save 23/11/1892 on QA product 1687483 - returns 200:\n<pre style=\"white-space:pre-wrap;\">curl -i -X POST '[internal-url]' -H 'Content-Type: application/json' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' -d '{&quot;prodPolicySeqId&quot;: 1687483, &quot;fromDate&quot;: &quot;23/11/1892&quot;, &quot;selectType&quot;: &quot;NW&quot;, &quot;calculationLogic&quot;: &quot;NOD&quot;, &quot;deductibleDays&quot;: &quot;2&quot;, &quot;basicBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;SHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;AHCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ICCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;WWCB&quot;, &quot;dcbMultiplier&quot;: &quot;1&quot;}], &quot;enhancedBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CVCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMCB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;CMPB&quot;, &quot;cashBenefitType&quot;: &quot;ELD&quot;, &quot;cashBenefitFrequency&quot;: &quot;PCM&quot;}], &quot;optionalBenefits&quot;: [{&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;DTCB&quot;}, {&quot;productSeqId&quot;: 17464, &quot;planSeqId&quot;: null, &quot;benefitCode&quot;: &quot;ADPD&quot;}]}'</pre>\n(If a curl returns 400 &quot;A Cash Benefit revision already exists&quot;, the date was already used on that product: change the day and run it again.)\n</div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e73c61f5"
+    },
+    "System.ChangedDate": "2026-12-03T07:38:16.51Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-23T11:37:35.173Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Cash Benefit Configuration || From Date only accepts years 1900 to 2027 (\"Please enter a year between 1900 and 2027\"), while V2 saves dates outside that range",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104187,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-11-26T09:10:02.587Z",
+   "format": "html",
+   "id": 13497359,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-11-26T09:12:14.623Z",
+   "renderedText": "",
+   "text": "<div><b>Retest on UAT - 26-Nov-2026 - FIXED<br></b></div><div><b><br></b><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br><br></div><div>Fix: Vidal-fe PR 95195 (dk/bug-104187 -&gt; rs/administration) - &quot;Added unrestricted date range mode to the datepicker&quot;. Environment: V4 UAT <code>[internal-url]</code>, backend <code>[internal-url]</code>.<br><br><b>What changed:</b> the shared Datepicker gets an optional <code>rangeMode</code> ('default' | 'unrestricted', default 'default'). In unrestricted mode the year check (1900 - next year) and the &quot;today + 1 year&quot; check are skipped and the calendar opens 1900 - 2100. Only the Cash Benefit <b>From Date</b> sets <code>rangeMode: 'unrestricted'</code>. In default mode every check is unchanged, so no other date field is affected.<br><br><table style=\"border-collapse:collapse;\"><tbody><tr><th>Check</th><th>Before</th><th>Now (UAT 26-Nov)</th><th>Result</th></tr><tr><td>Cash Benefit From Date - type 23/11/2028 / 23/11/2029</td><td>Refused: &quot;Please enter a year between 1900 and 2027&quot;</td><td>Accepted (no year check in unrestricted mode)</td><td>FIXED</td></tr><tr><td>Cash Benefit From Date - type 23/11/1892</td><td>Refused</td><td>Accepted</td><td>FIXED</td></tr><tr><td>Cash Benefit From Date - calendar</td><td>Dates after today + 1 year disabled</td><td>Calendar 1900 - 2100, no upper-date limit</td><td>FIXED</td></tr><tr><td>Save of such a revision (API)</td><td>-</td><td>200, revision saved and listed</td><td>OK</td></tr><tr><td>Every other date field (133 form-builder fields + 12 direct date pickers in administration, claims, pre-auth, inward-entry, insurance, customer-care)</td><td>1900 - next year</td><td>Unchanged (default mode, same checks as before)</td><td>No regression</td></tr></tbody></table><br><b><u>Proof 1 - the fix is deployed on the V4 UAT frontend</u></b><br>Shared date picker - the year check now runs only in default mode:<pre>curl -s '[internal-url]' | grep -o '.\\{45\\}Please enter a year between.\\{10\\}'</pre>Result (2 lines):<pre>ullYear()&lt;f)return i(&quot;&quot;),w(null),l.oR.error(&quot;Please enter a year between &quot;.concat(\n+1;if(&quot;default&quot;===p&amp;&amp;(r&lt;m||r&gt;n)){s.oR.error(&quot;Please enter a year between &quot;.concat(</pre>The second line is the fixed Datepicker (year check only when rangeMode is &quot;default&quot;); the first line is the separate date-time picker component, not changed by this fix and not used by the From Date.<br><br>Cash Benefit screen - From Date uses the unrestricted mode:<pre>curl -s '[internal-url])/%5Bmenu%5D/%5Btab%5D/page-f996dc05864eae6c.js' | grep -o 'name:&quot;fromDate&quot;[^}]*}'</pre>Result: <code>name:&quot;fromDate&quot;,label:&quot;From Date&quot;,required:!0,readOnly:r,rangeMode:&quot;unrestricted&quot;}</code><br>(chunk names are from the build deployed on 26-Nov; a new build changes them)<br><br><b><u>Proof 2 - the backend saves revisions with these dates</u></b> (QA product 1687475; revisions from 23/11/1892, 23/11/1895, 23/11/2028, 23/11/2029 and 01/01/2100 saved with HTTP 200)<pre>curl -i '[internal-url]' -H 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</pre>Result (HTTP 200):<pre>{&quot;data&quot;:[{&quot;fromDate&quot;:&quot;23/11/1892&quot;,&quot;toDate&quot;:&quot;22/11/1895&quot;},{&quot;fromDate&quot;:&quot;23/11/1895&quot;,&quot;toDate&quot;:null},{&quot;fromDate&quot;:&quot;23/11/2028&quot;,&quot;toDate&quot;:&quot;22/11/2029&quot;},{&quot;fromDate&quot;:&quot;23/11/2029&quot;,&quot;toDate&quot;:&quot;31/12/2099&quot;},{&quot;fromDate&quot;:&quot;01/01/2100&quot;,&quot;toDate&quot;:null}]}</pre><b><u>Steps to verify on the screen</u></b><ol><li>V4 -&gt; Products -&gt; a product -&gt; Configuration -&gt; Cigna Cash Benefit Configuration -&gt; Add.</li><li>From Date: type <b>23/11/2028</b>, fill the 4 basic DCB values, Save. Expected: no &quot;1900 and 2027&quot; toast; the revision is saved and listed.</li><li>Add again with <b>23/11/1892</b>. Expected: accepted and saved.</li><li>Open the calendar and move to 2029 / 2050. Expected: dates can be selected.</li><li>Regression: Products -&gt; Circulars -&gt; add a circular -&gt; Issued Date: type 01/01/2028. Expected: the toast &quot;Please enter a year between 1900 and 2027&quot; still appears (other date fields keep their limit).</li></ol><br></div>",
+   "version": 4,
+   "workItemId": 104187
+  },
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:33.783Z",
+   "format": "html",
+   "id": 13492648,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:33.783Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 104187
+  }
+ ],
+ "fetched_at": "2026-12-04T18:38:33.541Z"
+}

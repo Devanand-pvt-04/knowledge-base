@@ -1,0 +1,976 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Spec Defect",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>Spec defect </div>",
+   "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-10-14T11:19:54.64Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T11:19:54.64Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedDate": "2026-10-14T11:19:54.64Z",
+   "System.ChangedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.ChangedDate": "2026-10-14T11:19:54.64Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+   "System.Id": 92122,
+   "System.IterationId": 505,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Oct",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282614557,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 18,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "bug bash",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+   "System.Watermark": 994493,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 92122,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-08T07:08:05.36Z",
+     "id": 19385485,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-10-08T07:08:05.36Z",
+     "resourceModifiedDate": "2026-10-08T07:08:05.36Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-08T09:56:11.957Z",
+     "id": 19386703,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-10-08T09:56:11.957Z",
+     "resourceModifiedDate": "2026-10-08T09:56:11.957Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 18
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T10:05:50.39Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-30T10:05:50.39Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T10:05:50.39Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-30T10:07:48.74Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T10:05:50.39Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d261612b"
+    },
+    "System.ChangedDate": "2026-10-02T18:25:54.513Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13364883,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T10:05:50.39Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-10-06T11:14:51.49Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><br>The doctors dashboard Reconsideration Cases card should not show a View More button. Please remove that button. It calls POST preauth/Processing/DoctorsGetActiveUsersList, and that API does not exist in preauth-backend. Reconsideration is only a count on this dashboard, so leave the card as a count with no View More button.<br>CC: <a href=\"#\" data-vss-mention=\"version:2.0,44b67d89-21d4-6001-b183-2069424d721a\">@Siripireddy Poornachandra Reddy AM BLR Vidal Health TPA</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T10:05:50.39Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-10-06T11:18:26.66Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-08T07:06:27.397Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-08T07:08:05.36Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T07:08:27.57Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-08T07:08:27.57Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:24:05.147Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-08T09:24:05.147Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:24:05.147Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-10-08T09:30:27.607Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13373120,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:24:05.147Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-10-08T09:32:25.917Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13373120,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:24:05.147Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-10-08T09:32:33.39Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.History": "",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Spec defect </div>",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:32:44.923Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-10-08T09:32:44.923Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Spec defect </div>",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:32:56.777Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-10-08T09:32:56.777Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13373124,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Spec defect </div>",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:32:56.777Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-08T09:33:20.56Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br>marking UAT tested</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Spec defect </div>",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:33:38.787Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-08T09:33:38.787Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Spec defect </div>",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-08T09:33:38.787Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-10-08T09:56:11.957Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Remove search type for reconsideration tile on doctors dashboard</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Spec defect </div>",
+    "Custom.RFTDate": "2026-10-08T07:08:18.803Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-08T07:06:27.397Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-10-14T11:19:54.64Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-14T11:19:54.64Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br><br><p><strong><span>Description:</span></strong><br><span>On the Preauth Dashboard, when navigating to </span><strong><span>Doctors → Reconsideration</span></strong><span>, an </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed, and the Reconsideration details cannot be accessed.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Login to the Preauth application.</span> </li><li><span>Navigate to the </span><strong><span>Dashboard</span></strong><span>.</span> </li><li><span>Go to </span><strong><span>Doctors</span></strong><span>.</span> </li><li><span>Select </span><strong><span>Reconsideration</span></strong><span>.</span> </li><li><span>Observe the screen.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An </span><strong><span>“Unexpected Error”</span></strong><span> message is displayed on the Reconsideration page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The </span><strong><span>Reconsideration</span></strong><span> page should load successfully and display the relevant cases/details without any error.</span> </p>curl:<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;154&quot;, &quot;Google Chrome&quot;;v=&quot;154&quot;, &quot;Not A(Brand&quot;;v=&quot;99&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-0926-PA-0222418' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;&quot;,&quot;quickSearchYN&quot;:&quot;N&quot;,&quot;searchType&quot;:&quot;REC&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-14T11:19:54.64Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-30T10:05:50.39Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Dashboard | Doctors – Reconsideration  cases throws an unexpected error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 92122,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-10-08T09:33:20.56Z",
+   "format": "html",
+   "id": 13373124,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-10-08T09:33:20.56Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br>marking UAT tested</div>",
+   "version": 1,
+   "workItemId": 92122
+  },
+  {
+   "createdBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "createdDate": "2026-10-06T11:14:51.49Z",
+   "format": "html",
+   "id": 13364883,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13364883,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    },
+    {
+     "artifactId": "44b67d89-21d4-6001-b183-2069424d721a",
+     "artifactType": "Person",
+     "commentId": 13364883,
+     "targetId": "44b67d89-21d4-6001-b183-2069424d721a"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "modifiedDate": "2026-10-06T11:14:51.49Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><br>The doctors dashboard Reconsideration Cases card should not show a View More button. Please remove that button. It calls POST preauth/Processing/DoctorsGetActiveUsersList, and that API does not exist in preauth-backend. Reconsideration is only a count on this dashboard, so leave the card as a count with no View More button.<br>CC: <a href=\"#\" data-vss-mention=\"version:2.0,44b67d89-21d4-6001-b183-2069424d721a\">@Siripireddy Poornachandra Reddy AM BLR Vidal Health TPA</a> </div>",
+   "version": 1,
+   "workItemId": 92122
+  }
+ ],
+ "fetched_at": "2026-12-04T18:34:52.851Z"
+}

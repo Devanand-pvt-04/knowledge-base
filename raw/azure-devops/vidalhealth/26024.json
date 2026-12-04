@@ -1,0 +1,1199 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 12357295,
+   "version": 1
+  },
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-06-30T12:14:49.67Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-41c99323"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-07-02T05:45:35.303Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-07-02T05:45:35.303Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-f46ed1bf"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-41c99323"
+   },
+   "System.AuthorizedDate": "2025-07-02T05:45:35.303Z",
+   "System.ChangedBy": {
+    "identity": "person-41c99323"
+   },
+   "System.ChangedDate": "2025-07-02T05:45:35.303Z",
+   "System.CommentCount": 7,
+   "System.CreatedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+   "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp;Went live 01/07/2025 </div>",
+   "System.Id": 26024,
+   "System.IterationId": 217,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 7A",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 277194774,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 18,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+   "System.Watermark": 243204,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 26024,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2025-06-30T04:10:30.49Z",
+     "id": 17512059,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-06-30T04:10:30.49Z",
+     "resourceModifiedDate": "2025-06-30T04:10:30.49Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-06-30T04:06:53.547Z",
+     "id": 17512046,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-06-30T04:06:53.547Z",
+     "resourceModifiedDate": "2025-06-30T04:06:53.547Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-06-30T04:13:52.363Z",
+     "id": 17512065,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-06-30T04:13:52.363Z",
+     "resourceModifiedDate": "2025-06-30T04:13:52.363Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-06-27T08:21:44.443Z",
+     "id": 17508448,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-06-27T08:21:44.443Z",
+     "resourceModifiedDate": "2025-06-27T08:21:44.443Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 18
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T07:18:34.847Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-06-27T07:18:34.847Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-27T08:17:10.327Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12339760,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-27T08:20:55.523Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br>Now payload is being sent correctly and correct response is being returned<br><br></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-27T08:21:44.443Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T08:21:59.577Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-27T08:21:59.577Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12339783,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T08:21:59.577Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-27T08:36:27.23Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12339783,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T08:21:59.577Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-27T08:36:46.837Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.History": "<div>The key &quot;ADDRESS&quot; is common for all three addresses no seperate key for&nbsp;<br></div>ADDRESS 1 , ADDRESS 2 and ADDRESS 3 in the backend<br><br><div>c.c: <a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T11:01:16.123Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-06-27T11:01:16.123Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12340866,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T11:05:14.653Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-06-27T11:05:14.653Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a>&nbsp;Its working fine in UAT server, Please move the same changes to stage. </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T11:05:14.653Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5a670859"
+    },
+    "System.ChangedDate": "2025-06-30T04:06:53.547Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T11:05:14.653Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-30T04:10:16.283Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T11:05:14.653Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-30T04:10:30.49Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-27T11:05:14.653Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-30T04:13:52.363Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12343206,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2025-06-30T04:13:52.607Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-30T04:13:52.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-30T04:13:52.607Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.History": "Completing Pull Request 15836 and the associated work items.",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Resolved",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-27T08:17:10.327Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2025-06-30T04:13:52.607Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-30T04:13:52.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-06-30T04:13:52.773Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Resolved",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12353652,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-30T12:14:49.67Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-30T12:14:49.67Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-06-30T12:14:49.67Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp; Its working fine in Stage server. Please move the same changes. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved to state Pre Prod Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 16
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12357096,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-30T12:14:49.67Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-06-30T12:14:49.67Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-07-02T04:51:00.983Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp;Its working fine in Prod server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved to state Pre Prod Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 17
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12357295,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><img src=\"[internal-url]\" alt=Image><br><br>incorrect sortVar key &quot;ADDRESS_1&quot;<br>the correct key is &quot;ADDRESS&quot; </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>when we click on address hyperlink we were getting as Internal Server error. After fix its working fine. </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-06-30T12:14:49.67Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-41c99323"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-07-02T05:45:35.303Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-02T05:45:35.303Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no --BLR-0625-PA-0011767 </div><div><br> </div><div>Steps </div><div>1.Go to Hospital details in General screen&nbsp; </div><div>2.Click on pencil icon and select any state and city&nbsp; </div><div>3.search and click on address hyperlink. </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;137&quot;, &quot;Chromium&quot;;v=&quot;137&quot;, &quot;Not/A)Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; --data-raw '{&quot;empanelNo&quot;:&quot;&quot;,&quot;hospLocation&quot;:&quot;&quot;,&quot;hospName&quot;:&quot;&quot;,&quot;stateID&quot;:&quot;KA&quot;,&quot;cityID&quot;:&quot;397&quot;,&quot;rohiniID&quot;:&quot;&quot;,&quot;sortVar&quot;:&quot;ADDRESS_1&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;startNo&quot;:1,&quot;endNo&quot;:100}'</span><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-41c99323"
+    },
+    "System.ChangedDate": "2025-07-02T05:45:35.303Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2025-06-27T07:18:34.847Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp;Went live 01/07/2025 </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 7A",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "In Hospital details pencil icon if we click on address it is showing as no data found and api is giving 500 Internal server error.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 26024,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 18
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-41c99323"
+   },
+   "createdDate": "2025-07-02T05:45:35.303Z",
+   "format": "html",
+   "id": 12357295,
+   "mentions": [
+    {
+     "artifactId": "92d4155c-c696-616f-abbf-13627ca703d7",
+     "artifactType": "Person",
+     "commentId": 12357295,
+     "targetId": "92d4155c-c696-616f-abbf-13627ca703d7"
+    },
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12357295,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-41c99323"
+   },
+   "modifiedDate": "2025-07-02T05:45:35.303Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp;Went live 01/07/2025 </div>",
+   "version": 1,
+   "workItemId": 26024
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2025-07-02T04:51:00.983Z",
+   "format": "html",
+   "id": 12357096,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12357096,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2025-07-02T04:51:00.983Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp;Its working fine in Prod server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 26024
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2025-06-30T12:14:49.67Z",
+   "format": "html",
+   "id": 12353652,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12353652,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2025-06-30T12:14:49.67Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp; Its working fine in Stage server. Please move the same changes. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 26024
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2025-06-30T04:13:52.607Z",
+   "format": "html",
+   "id": 12343206,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2025-06-30T04:13:52.607Z",
+   "renderedText": "",
+   "text": "Completing Pull Request 15836 and the associated work items.",
+   "version": 1,
+   "workItemId": 26024
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2025-06-27T11:05:14.653Z",
+   "format": "html",
+   "id": 12340866,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12340866,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    },
+    {
+     "artifactId": "9e673add-c406-45b5-af57-3faf92f22790",
+     "artifactType": "Person",
+     "commentId": 12340866,
+     "targetId": "9e673add-c406-45b5-af57-3faf92f22790"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2025-06-27T11:05:14.653Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@devanand.k</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a>&nbsp;Its working fine in UAT server, Please move the same changes to stage. </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div>",
+   "version": 1,
+   "workItemId": 26024
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2025-06-27T08:36:27.23Z",
+   "format": "html",
+   "id": 12339783,
+   "mentions": [
+    {
+     "artifactId": "9e673add-c406-45b5-af57-3faf92f22790",
+     "artifactType": "Person",
+     "commentId": 12339783,
+     "targetId": "9e673add-c406-45b5-af57-3faf92f22790"
+    },
+    {
+     "artifactId": "92d4155c-c696-616f-abbf-13627ca703d7",
+     "artifactType": "Person",
+     "commentId": 12339783,
+     "targetId": "92d4155c-c696-616f-abbf-13627ca703d7"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2025-06-27T08:36:46.837Z",
+   "renderedText": "",
+   "text": "<div>The key &quot;ADDRESS&quot; is common for all three addresses no seperate key for&nbsp;<br></div>ADDRESS 1 , ADDRESS 2 and ADDRESS 3 in the backend<br><br><div>c.c: <a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a> </div>",
+   "version": 2,
+   "workItemId": 26024
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2025-06-27T08:20:55.523Z",
+   "format": "html",
+   "id": 12339760,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2025-06-27T08:20:55.523Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br>Now payload is being sent correctly and correct response is being returned<br><br></div>",
+   "version": 1,
+   "workItemId": 26024
+  }
+ ],
+ "fetched_at": "2026-12-04T18:02:25.102Z"
+}

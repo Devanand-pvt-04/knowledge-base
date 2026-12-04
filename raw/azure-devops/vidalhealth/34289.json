@@ -1,0 +1,1006 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>Not for All the preauth </div>",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-09-03T18:09:12.57Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T18:09:12.57Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-62ff3c71"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-f0224b81"
+   },
+   "System.AuthorizedDate": "2025-09-25T11:25:45.41Z",
+   "System.ChangedBy": {
+    "identity": "person-f0224b81"
+   },
+   "System.ChangedDate": "2025-09-25T11:25:45.41Z",
+   "System.CommentCount": 5,
+   "System.CreatedBy": {
+    "identity": "person-e81bc65a"
+   },
+   "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+   "System.Id": 34289,
+   "System.IterationId": 279,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 9C",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 279488769,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 17,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "elk; elk-errors-v4; TCNA; V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+   "System.Watermark": 372336,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 34289,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-03T17:00:33.633Z",
+     "id": 17767630,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-09-03T17:00:33.633Z",
+     "resourceModifiedDate": "2025-09-03T17:00:33.633Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-02T09:37:59.277Z",
+     "id": 17755801,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-09-02T09:37:59.277Z",
+     "resourceModifiedDate": "2025-09-02T09:37:59.277Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 17
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-01T08:06:07.073Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.ChangedDate": "2025-09-01T08:06:07.073Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-02T08:21:58.19Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-02T09:37:59.277Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-02T09:40:50.21Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-02T09:40:50.21Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-02T09:40:50.21Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-02T10:05:15.81Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-02T09:40:50.21Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-09-03T01:17:42.833Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T06:36:29.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T06:36:29.517Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12516932,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T06:36:29.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T07:04:16.533Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.History": "<div>API giving 200&nbsp;</div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'content-type: application/json' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'priority: u=1, i' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br></div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br></div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br></div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-timestamp: 1756883006067' \\<br></div><div>&nbsp; -H 'x-transaction-id: 70fb5571-c5e8-44a9-9835-f4b0442d8f1d' \\<br></div><span>&nbsp; --data-raw '{&quot;refNo&quot;:&quot;REF0309250030677&quot;}'</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12516943,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T06:36:29.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T07:05:40.227Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.History": "<div>provider portal PA&nbsp;</div><div><img src=\"[internal-url]\" alt=Image><br></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12518990,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T06:36:29.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T16:58:41.993Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.History": "<div>Uat tested&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1756918687006' \\<br> </div><div>&nbsp; -H 'x-transaction-id: c977cf48-c3d4-4a1f-a0c0-ab278f4e9496' \\<br> </div><span>&nbsp; --data-raw '{&quot;refNo&quot;:&quot;REF0309250030661&quot;}'</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Not for All the preauth </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T16:59:09.327Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T16:59:09.327Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Not for All the preauth </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T16:59:09.327Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T17:00:33.633Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12518993,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Not for All the preauth </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T16:59:09.327Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T17:01:23.827Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.History": "<div>Stag tested&nbsp; </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1756918849922' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2c9ea9d3-4671-405e-a5fb-7ee8fc8df9ce' \\<br> </div><span>&nbsp; --data-raw '{&quot;refNo&quot;:&quot;REF0309250005140&quot;}'</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Not for All the preauth </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T17:01:30.997Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T17:01:30.997Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12519033,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Not for All the preauth </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T17:01:30.997Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T18:09:07.563Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.History": "<div>prod tested&nbsp; </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1756922907295' \\<br> </div><div>&nbsp; -H 'x-transaction-id: e7aebebb-dc47-4469-8c5f-e9b89c494759' \\<br> </div><span>&nbsp; --data-raw '{&quot;refNo&quot;:&quot;REF0309250382176&quot;,&quot;tagName&quot;:&quot;p&quot;,&quot;fileType&quot;:&quot;ONE&quot;}'</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Not for All the preauth </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-09-03T18:09:12.57Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T18:09:12.57Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-03T18:09:12.57Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Checks have been added to only call the GetFilesCountv2 api if the reference number is present, preventing blank ref numbers and empty payloads </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Not for All the preauth </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-02T08:21:58.19Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-09-03T18:09:12.57Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T18:09:12.57Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><span>For the following endpoint, api is giving 400 bad request, because refNo is being sent as empty string(&quot;&quot;)<br></span> </div><div><span>/preauth/Processing/General/GetFilesCountList/v2<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f0224b81"
+    },
+    "System.ChangedDate": "2025-09-25T11:25:45.41Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.CreatedDate": "2025-09-01T08:06:07.073Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "elk; elk-errors-v4; TCNA; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Preauth] - PreauthGeneralController#getFilesCountv2 API is failing with 400, empty refNo",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 34289,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-03T18:09:07.563Z",
+   "format": "html",
+   "id": 12519033,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-03T18:09:07.563Z",
+   "renderedText": "",
+   "text": "<div>prod tested&nbsp; </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1756922907295' \\<br> </div><div>&nbsp; -H 'x-transaction-id: e7aebebb-dc47-4469-8c5f-e9b89c494759' \\<br> </div><span>&nbsp; --data-raw '{&quot;refNo&quot;:&quot;REF0309250382176&quot;,&quot;tagName&quot;:&quot;p&quot;,&quot;fileType&quot;:&quot;ONE&quot;}'</span><br> </div>",
+   "version": 1,
+   "workItemId": 34289
+  },
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-03T17:01:23.827Z",
+   "format": "html",
+   "id": 12518993,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-03T17:01:23.827Z",
+   "renderedText": "",
+   "text": "<div>Stag tested&nbsp; </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1756918849922' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2c9ea9d3-4671-405e-a5fb-7ee8fc8df9ce' \\<br> </div><span>&nbsp; --data-raw '{&quot;refNo&quot;:&quot;REF0309250005140&quot;}'</span><br> </div>",
+   "version": 1,
+   "workItemId": 34289
+  },
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-03T16:58:41.993Z",
+   "format": "html",
+   "id": 12518990,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-03T16:58:41.993Z",
+   "renderedText": "",
+   "text": "<div>Uat tested&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1756918687006' \\<br> </div><div>&nbsp; -H 'x-transaction-id: c977cf48-c3d4-4a1f-a0c0-ab278f4e9496' \\<br> </div><span>&nbsp; --data-raw '{&quot;refNo&quot;:&quot;REF0309250030661&quot;}'</span><br> </div>",
+   "version": 1,
+   "workItemId": 34289
+  },
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-03T07:05:40.227Z",
+   "format": "html",
+   "id": 12516943,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-03T07:05:40.227Z",
+   "renderedText": "",
+   "text": "<div>provider portal PA&nbsp;</div><div><img src=\"[internal-url]\" alt=Image><br></div>",
+   "version": 1,
+   "workItemId": 34289
+  },
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-03T07:04:16.533Z",
+   "format": "html",
+   "id": 12516932,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-03T07:04:16.533Z",
+   "renderedText": "",
+   "text": "<div>API giving 200&nbsp;</div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'content-type: application/json' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'priority: u=1, i' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br></div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br></div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br></div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-timestamp: 1756883006067' \\<br></div><div>&nbsp; -H 'x-transaction-id: 70fb5571-c5e8-44a9-9835-f4b0442d8f1d' \\<br></div><span>&nbsp; --data-raw '{&quot;refNo&quot;:&quot;REF0309250030677&quot;}'</span><br></div>",
+   "version": 1,
+   "workItemId": 34289
+  }
+ ],
+ "fetched_at": "2026-12-04T18:05:30.712Z"
+}

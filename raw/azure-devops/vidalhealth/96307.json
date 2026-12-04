@@ -1,0 +1,827 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>validation added&nbsp; </div>",
+   "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:37:31.367Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:11:59.973Z",
+   "System.ChangedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+   "System.Id": 96307,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 92721,
+   "System.PersonId": 282473841,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; KANBAN; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+   "System.Watermark": 1101059,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 96307,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-23T08:39:07.46Z",
+     "id": 19450457,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-10-23T08:39:07.46Z",
+     "resourceModifiedDate": "2026-10-23T08:39:07.46Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-23T04:10:52.857Z",
+     "id": 19448411,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-10-23T04:10:52.857Z",
+     "resourceModifiedDate": "2026-10-23T04:10:52.857Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T12:41:34.593Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-22T12:41:34.593Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13404648,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T12:41:34.593Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e73c61f5"
+    },
+    "System.ChangedDate": "2026-10-22T18:32:11.987Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;i feel the error is with the wrong key for enrollmentId provided, and the error messages is not passed through from DB. Please check on all config that all errror messages and validations from DB is passed through. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T03:59:33.573Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T04:10:52.857Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T04:28:07.113Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T04:28:07.113Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:31:43.433Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T06:31:43.433Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13405408,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:31:43.433Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T06:37:19.343Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.History": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br></div><div>&nbsp; &quot;message&quot;: &quot;enrolTypeID must be an enrollmentType lookup id&quot;,<br></div><div>&nbsp; &quot;failures&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;prodPolicyLimits[0].enrolTypeID&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;enrolTypeID must be an enrollmentType lookup id&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;type&quot;: &quot;BAD_REQUEST&quot;,<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_035c0778-edf8-4022-bbcd-0ee550a826da&quot;,<br></div><div>&nbsp; &quot;successful&quot;: false,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;f69ae1681d759bbab023858bad85cf0c&quot;<br></div><span>}</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added&nbsp; </div>",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:37:31.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T06:37:31.367Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added&nbsp; </div>",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:37:31.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T08:39:07.46Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added&nbsp; </div>",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:37:31.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T09:14:43.373Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added&nbsp; </div>",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:37:31.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d261612b"
+    },
+    "System.ChangedDate": "2026-10-30T06:00:35.42Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492179,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added&nbsp; </div>",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:37:31.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:17.453Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added&nbsp; </div>",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:37:31.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:32.76Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"display:inline !important;\">Added error validation</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added&nbsp; </div>",
+    "Custom.RFTDate": "2026-10-23T04:28:00.943Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:59:33.573Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:37:31.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br> </div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ]<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bf994db2-867b-4e9c-96a2-5d1f604ccb94&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a1478a6156ae1b0d6669c7073a8e0333&quot;<br> </div><span>}</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:41:34.593Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || config/saveConfigRenewalDays getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96307,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:17.453Z",
+   "format": "html",
+   "id": 13492179,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:17.453Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 96307
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-10-23T06:37:19.343Z",
+   "format": "html",
+   "id": 13405408,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-10-23T06:37:19.343Z",
+   "renderedText": "",
+   "text": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;prodPolicyLimits&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;ING&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;enrolTypeID&quot;: &quot;COR&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;flag&quot;: &quot;N&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;renewalDays&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br></div><div>&nbsp; &quot;message&quot;: &quot;enrolTypeID must be an enrollmentType lookup id&quot;,<br></div><div>&nbsp; &quot;failures&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;prodPolicyLimits[0].enrolTypeID&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;enrolTypeID must be an enrollmentType lookup id&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;type&quot;: &quot;BAD_REQUEST&quot;,<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_035c0778-edf8-4022-bbcd-0ee550a826da&quot;,<br></div><div>&nbsp; &quot;successful&quot;: false,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;f69ae1681d759bbab023858bad85cf0c&quot;<br></div><span>}</span><br></div>",
+   "version": 1,
+   "workItemId": 96307
+  },
+  {
+   "createdBy": {
+    "identity": "person-e73c61f5"
+   },
+   "createdDate": "2026-10-22T18:32:11.987Z",
+   "format": "html",
+   "id": 13404648,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13404648,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e73c61f5"
+   },
+   "modifiedDate": "2026-10-22T18:32:11.987Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;i feel the error is with the wrong key for enrollmentId provided, and the error messages is not passed through from DB. Please check on all config that all errror messages and validations from DB is passed through. </div>",
+   "version": 1,
+   "workItemId": 96307
+  }
+ ],
+ "fetched_at": "2026-12-04T18:36:34.355Z"
+}

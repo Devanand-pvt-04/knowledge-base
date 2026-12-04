@@ -1,0 +1,470 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Fixed form reset on close </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div><p>The issue has been verified after the fix. The form is now reset correctly when the Medical Information page is closed after a Save error.<br>Upon reopening the page, unsaved values are no longer retained, and only previously saved data is displayed.<br>The issue is <strong>resolved and working as expected</strong>. QA verification is completed successfully. </p><br> </div>",
+   "Custom.RFTDate": "2026-09-11T04:40:14.61Z",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-11T04:39:58.38Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-4d3c3fda"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-12T17:12:00.267Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-12T17:12:00.267Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Description:</strong> </p><p>In the Medical Information page, for the <strong>PED – Date of Contraction less than Date of Inception</strong> scenario, when the user enters/selects data in the following three fields: </p><ol><li><p><strong>Since When</strong> </p> </li><li><p><strong>Type</strong> </p> </li><li><p><strong>Date</strong> </p> </li> </ol><p>and clicks the <strong>Save</strong> button, an error pop-up is displayed. </p><p>After clicking&nbsp;on the error pop-up, the Medical Information page is closed. When the user opens the Medical Information page again, the previously entered values in all three fields are still displayed. </p><p>However, the data was <strong>not successfully saved</strong>. The issue is that the <strong>unsaved data is still being displayed after reopening the Medical Information page</strong>. </p><p><strong>Expected Result:</strong> </p><p>If the Save operation is unsuccessful and the data is not saved, the entered values should not be retained/displayed as saved data when the Medical Information page is reopened. The page should display only the previously saved data. </p><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-9ee41413"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-2233ba2a"
+   },
+   "System.AuthorizedDate": "2026-10-06T05:49:50.8Z",
+   "System.ChangedBy": {
+    "identity": "person-2233ba2a"
+   },
+   "System.ChangedDate": "2026-10-06T05:49:50.8Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-4d3c3fda"
+   },
+   "System.CreatedDate": "2026-09-10T14:07:06.143Z",
+   "System.Id": 89251,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.Parent": 48499,
+   "System.PersonId": 277264655,
+   "System.Reason": "Moved out of state RFT",
+   "System.Rev": 7,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Medical Information – Unsaved Data Retained After Save Error",
+   "System.Watermark": 975843,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 89251,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Affects"
+    },
+    "rel": "Microsoft.VSTS.Common.Affects-Forward"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-06T05:49:50.8Z",
+     "id": 19367256,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-10-06T05:49:50.8Z",
+     "resourceModifiedDate": "2026-10-06T05:49:50.8Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-11T04:40:09.147Z",
+     "id": 19250493,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-09-11T04:40:09.147Z",
+     "resourceModifiedDate": "2026-09-11T04:40:09.147Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 7
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-10T14:07:06.143Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Description:</strong> </p><p>In the Medical Information page, for the <strong>PED – Date of Contraction less than Date of Inception</strong> scenario, when the user enters/selects data in the following three fields: </p><ol><li><p><strong>Since When</strong> </p> </li><li><p><strong>Type</strong> </p> </li><li><p><strong>Date</strong> </p> </li> </ol><p>and clicks the <strong>Save</strong> button, an error pop-up is displayed. </p><p>After clicking&nbsp;on the error pop-up, the Medical Information page is closed. When the user opens the Medical Information page again, the previously entered values in all three fields are still displayed. </p><p>However, the data was <strong>not successfully saved</strong>. The issue is that the <strong>unsaved data is still being displayed after reopening the Medical Information page</strong>. </p><p><strong>Expected Result:</strong> </p><p>If the Save operation is unsuccessful and the data is not saved, the entered values should not be retained/displayed as saved data when the Medical Information page is reopened. The page should display only the previously saved data. </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.ChangedDate": "2026-09-10T14:07:06.143Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.CreatedDate": "2026-09-10T14:07:06.143Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Medical Information – Unsaved Data Retained After Save Error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89251,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-11T04:39:58.38Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-11T04:39:58.38Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Description:</strong> </p><p>In the Medical Information page, for the <strong>PED – Date of Contraction less than Date of Inception</strong> scenario, when the user enters/selects data in the following three fields: </p><ol><li><p><strong>Since When</strong> </p> </li><li><p><strong>Type</strong> </p> </li><li><p><strong>Date</strong> </p> </li> </ol><p>and clicks the <strong>Save</strong> button, an error pop-up is displayed. </p><p>After clicking&nbsp;on the error pop-up, the Medical Information page is closed. When the user opens the Medical Information page again, the previously entered values in all three fields are still displayed. </p><p>However, the data was <strong>not successfully saved</strong>. The issue is that the <strong>unsaved data is still being displayed after reopening the Medical Information page</strong>. </p><p><strong>Expected Result:</strong> </p><p>If the Save operation is unsuccessful and the data is not saved, the entered values should not be retained/displayed as saved data when the Medical Information page is reopened. The page should display only the previously saved data. </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-11T04:39:58.38Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.CreatedDate": "2026-09-10T14:07:06.143Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Medical Information – Unsaved Data Retained After Save Error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89251,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-11T04:39:58.38Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-11T04:39:58.38Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Description:</strong> </p><p>In the Medical Information page, for the <strong>PED – Date of Contraction less than Date of Inception</strong> scenario, when the user enters/selects data in the following three fields: </p><ol><li><p><strong>Since When</strong> </p> </li><li><p><strong>Type</strong> </p> </li><li><p><strong>Date</strong> </p> </li> </ol><p>and clicks the <strong>Save</strong> button, an error pop-up is displayed. </p><p>After clicking&nbsp;on the error pop-up, the Medical Information page is closed. When the user opens the Medical Information page again, the previously entered values in all three fields are still displayed. </p><p>However, the data was <strong>not successfully saved</strong>. The issue is that the <strong>unsaved data is still being displayed after reopening the Medical Information page</strong>. </p><p><strong>Expected Result:</strong> </p><p>If the Save operation is unsuccessful and the data is not saved, the entered values should not be retained/displayed as saved data when the Medical Information page is reopened. The page should display only the previously saved data. </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-11T04:40:09.147Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.CreatedDate": "2026-09-10T14:07:06.143Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Medical Information – Unsaved Data Retained After Save Error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89251,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed form reset on close </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-11T04:40:14.61Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-11T04:39:58.38Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-11T04:40:30.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Description:</strong> </p><p>In the Medical Information page, for the <strong>PED – Date of Contraction less than Date of Inception</strong> scenario, when the user enters/selects data in the following three fields: </p><ol><li><p><strong>Since When</strong> </p> </li><li><p><strong>Type</strong> </p> </li><li><p><strong>Date</strong> </p> </li> </ol><p>and clicks the <strong>Save</strong> button, an error pop-up is displayed. </p><p>After clicking&nbsp;on the error pop-up, the Medical Information page is closed. When the user opens the Medical Information page again, the previously entered values in all three fields are still displayed. </p><p>However, the data was <strong>not successfully saved</strong>. The issue is that the <strong>unsaved data is still being displayed after reopening the Medical Information page</strong>. </p><p><strong>Expected Result:</strong> </p><p>If the Save operation is unsuccessful and the data is not saved, the entered values should not be retained/displayed as saved data when the Medical Information page is reopened. The page should display only the previously saved data. </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-9ee41413"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-11T04:40:30.243Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.CreatedDate": "2026-09-10T14:07:06.143Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Medical Information – Unsaved Data Retained After Save Error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89251,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13315262,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed form reset on close </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-11T04:40:14.61Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-11T04:39:58.38Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-11T04:40:30.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Description:</strong> </p><p>In the Medical Information page, for the <strong>PED – Date of Contraction less than Date of Inception</strong> scenario, when the user enters/selects data in the following three fields: </p><ol><li><p><strong>Since When</strong> </p> </li><li><p><strong>Type</strong> </p> </li><li><p><strong>Date</strong> </p> </li> </ol><p>and clicks the <strong>Save</strong> button, an error pop-up is displayed. </p><p>After clicking&nbsp;on the error pop-up, the Medical Information page is closed. When the user opens the Medical Information page again, the previously entered values in all three fields are still displayed. </p><p>However, the data was <strong>not successfully saved</strong>. The issue is that the <strong>unsaved data is still being displayed after reopening the Medical Information page</strong>. </p><p><strong>Expected Result:</strong> </p><p>If the Save operation is unsuccessful and the data is not saved, the entered values should not be retained/displayed as saved data when the Medical Information page is reopened. The page should display only the previously saved data. </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-9ee41413"
+    },
+    "System.ChangedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.ChangedDate": "2026-09-12T17:10:53.26Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.CreatedDate": "2026-09-10T14:07:06.143Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br>Working fine hence closing this bug<br><img src=\"[internal-url]\" alt=Image><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Medical Information – Unsaved Data Retained After Save Error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89251,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed form reset on close </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div><p>The issue has been verified after the fix. The form is now reset correctly when the Medical Information page is closed after a Save error.<br>Upon reopening the page, unsaved values are no longer retained, and only previously saved data is displayed.<br>The issue is <strong>resolved and working as expected</strong>. QA verification is completed successfully. </p><br> </div>",
+    "Custom.RFTDate": "2026-09-11T04:40:14.61Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-11T04:39:58.38Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-12T17:12:00.267Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-12T17:12:00.267Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Description:</strong> </p><p>In the Medical Information page, for the <strong>PED – Date of Contraction less than Date of Inception</strong> scenario, when the user enters/selects data in the following three fields: </p><ol><li><p><strong>Since When</strong> </p> </li><li><p><strong>Type</strong> </p> </li><li><p><strong>Date</strong> </p> </li> </ol><p>and clicks the <strong>Save</strong> button, an error pop-up is displayed. </p><p>After clicking&nbsp;on the error pop-up, the Medical Information page is closed. When the user opens the Medical Information page again, the previously entered values in all three fields are still displayed. </p><p>However, the data was <strong>not successfully saved</strong>. The issue is that the <strong>unsaved data is still being displayed after reopening the Medical Information page</strong>. </p><p><strong>Expected Result:</strong> </p><p>If the Save operation is unsuccessful and the data is not saved, the entered values should not be retained/displayed as saved data when the Medical Information page is reopened. The page should display only the previously saved data. </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-9ee41413"
+    },
+    "System.ChangedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.ChangedDate": "2026-09-12T17:12:00.267Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.CreatedDate": "2026-09-10T14:07:06.143Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Medical Information – Unsaved Data Retained After Save Error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89251,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed form reset on close </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div><p>The issue has been verified after the fix. The form is now reset correctly when the Medical Information page is closed after a Save error.<br>Upon reopening the page, unsaved values are no longer retained, and only previously saved data is displayed.<br>The issue is <strong>resolved and working as expected</strong>. QA verification is completed successfully. </p><br> </div>",
+    "Custom.RFTDate": "2026-09-11T04:40:14.61Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-11T04:39:58.38Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-12T17:12:00.267Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-12T17:12:00.267Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Description:</strong> </p><p>In the Medical Information page, for the <strong>PED – Date of Contraction less than Date of Inception</strong> scenario, when the user enters/selects data in the following three fields: </p><ol><li><p><strong>Since When</strong> </p> </li><li><p><strong>Type</strong> </p> </li><li><p><strong>Date</strong> </p> </li> </ol><p>and clicks the <strong>Save</strong> button, an error pop-up is displayed. </p><p>After clicking&nbsp;on the error pop-up, the Medical Information page is closed. When the user opens the Medical Information page again, the previously entered values in all three fields are still displayed. </p><p>However, the data was <strong>not successfully saved</strong>. The issue is that the <strong>unsaved data is still being displayed after reopening the Medical Information page</strong>. </p><p><strong>Expected Result:</strong> </p><p>If the Save operation is unsuccessful and the data is not saved, the entered values should not be retained/displayed as saved data when the Medical Information page is reopened. The page should display only the previously saved data. </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-9ee41413"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2233ba2a"
+    },
+    "System.ChangedDate": "2026-10-06T05:49:50.8Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4d3c3fda"
+    },
+    "System.CreatedDate": "2026-09-10T14:07:06.143Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Medical Information – Unsaved Data Retained After Save Error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89251,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-4d3c3fda"
+   },
+   "createdDate": "2026-09-12T17:10:53.26Z",
+   "format": "html",
+   "id": 13315262,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13315262,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-4d3c3fda"
+   },
+   "modifiedDate": "2026-09-12T17:10:53.26Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br>Working fine hence closing this bug<br><img src=\"[internal-url]\" alt=Image><br></div>",
+   "version": 1,
+   "workItemId": 89251
+  }
+ ],
+ "fetched_at": "2026-12-04T18:34:14.125Z"
+}

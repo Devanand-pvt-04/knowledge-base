@@ -1,0 +1,530 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 13492057,
+   "version": 1
+  },
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Made since when and waiting period mandatory </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>. </div>",
+   "Custom.RFTDate": "2026-11-16T06:32:49.79Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:33:28.367Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:51:20.657Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-894af863"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.AuthorizedDate": "2026-11-25T11:21:09.04Z",
+   "System.ChangedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-894af863"
+   },
+   "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+   "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "System.Id": 102448,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.Parent": 68273,
+   "System.PersonId": 282621650,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 8,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+   "System.Watermark": 1087815,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 102448,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-16T09:09:04.813Z",
+     "id": 19553806,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-16T09:09:04.813Z",
+     "resourceModifiedDate": "2026-11-16T09:09:04.813Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 8
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:39:11.037Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-11-13T10:39:11.037Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102448,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13457984,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:39:11.037Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-13T13:00:18.457Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+    "System.History": "<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><div>Fe made the ped fields non mandatory.<br>But the prd mentioned to make thos fields non mandatory only in enrollment level, NOt in preauth and claims level.<br>So please make it back to mandatory. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102448,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Made since when and waiting period mandatory </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T06:32:49.79Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:33:28.367Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:33:28.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T06:33:28.367Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102448,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Made since when and waiting period mandatory </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T06:32:49.79Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:33:28.367Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:47:09.59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-16T06:47:09.59Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102448,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13463231,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Made since when and waiting period mandatory </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T06:32:49.79Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:33:28.367Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:51:20.657Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-16T06:51:20.657Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><br><img src=\"[internal-url]\" alt=Image><br><br><img src=\"[internal-url]\" alt=Image><br><br>wroking as expected markin UAT tested </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102448,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Made since when and waiting period mandatory </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T06:32:49.79Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:33:28.367Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:51:20.657Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T09:09:04.813Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102448,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Made since when and waiting period mandatory </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T06:32:49.79Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:33:28.367Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:51:20.657Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-11-19T05:30:00.747Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102448,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492057,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Made since when and waiting period mandatory </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T06:32:49.79Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:33:28.367Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:51:20.657Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br>\nWhen adding a new PED in PA Medical Details with only the ICD Code and Ailment Type filled (the only field marked mandatory is Ailment Type), the system shows <strong>“Medical Details Updated Successfully...!”</strong>, but the PED is <strong>not added</strong> to the Pre-existing Diseases table. The PED is added only when <strong>all</strong> fields are filled (ICD Code, Ailment Type, Since, Waiting Period and Remarks/Description).<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Select an <strong>ICD Code</strong> and an <strong>Ailment Type</strong>. </li><li>Leave <strong>Since</strong>, <strong>Waiting Period</strong> and <strong>Remarks/Description</strong> empty. </li><li>Click <strong>Save</strong>. </li><li>Check the Pre-existing Diseases table. </li><li>Repeat with <strong>all</strong> fields filled. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>As per the PRD, Since, Waiting Period and Remarks/Description are <strong>non-mandatory</strong>, and the screen shows only Ailment Type as mandatory (*). </li><li>The new PED is added to the table with just the ICD Code and Ailment Type filled. </li><li><strong>Or</strong>, if any field is actually required, a <strong>validation message</strong> names the missing field and no success message appears. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The success message <strong>“Medical Details Updated Successfully...!”</strong> appears. </li><li>The new PED is <strong>not added</strong> to the table, and no error or validation message is shown. </li><li>The PED is added only when every field is filled. </li> </ul><br><br><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:39:11.037Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a new PED with only ICD Code and Ailment Type shows “Updated Successfully” but is not added to the PED table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102448,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:09.04Z",
+   "format": "html",
+   "id": 13492057,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:09.04Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 102448
+  },
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-11-16T06:51:20.657Z",
+   "format": "html",
+   "id": 13463231,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-11-16T06:51:20.657Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><br><img src=\"[internal-url]\" alt=Image><br><br><img src=\"[internal-url]\" alt=Image><br><br>wroking as expected markin UAT tested </div>",
+   "version": 1,
+   "workItemId": 102448
+  },
+  {
+   "createdBy": {
+    "identity": "person-e7fefcc9"
+   },
+   "createdDate": "2026-11-13T13:00:18.457Z",
+   "format": "html",
+   "id": 13457984,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13457984,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e7fefcc9"
+   },
+   "modifiedDate": "2026-11-13T13:00:18.457Z",
+   "renderedText": "",
+   "text": "<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><div>Fe made the ped fields non mandatory.<br>But the prd mentioned to make thos fields non mandatory only in enrollment level, NOt in preauth and claims level.<br>So please make it back to mandatory. </div>",
+   "version": 1,
+   "workItemId": 102448
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:50.945Z"
+}

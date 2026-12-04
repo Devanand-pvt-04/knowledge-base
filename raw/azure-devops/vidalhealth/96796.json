@@ -1,0 +1,2604 @@
+{
+ "item": {
+  "fields": {
+   "Custom.AccountLead": "Ashok Kumar",
+   "Custom.Businessowner": {
+    "identity": "person-a5336725"
+   },
+   "Custom.CRCategory": "Operations",
+   "Custom.CRImpact": "Commercial and Process Improvement",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.EmergencyCR": "No",
+   "Custom.EstimatedImpact": "cOMPLIANCE",
+   "Custom.Module": "Administration",
+   "Custom.PartnerName": "Internal",
+   "Custom.QAOwner": {
+    "identity": "person-57b3f2d2"
+   },
+   "Custom.Source": "Backend",
+   "Custom.StackRanking": "1",
+   "Custom.TypeofCR": "Internal",
+   "Custom.TypeofRequirement": "Change Request",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T05:32:33.59Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-894af863"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-9b27c458"
+   },
+   "System.AuthorizedDate": "2026-11-26T06:40:08.057Z",
+   "System.ChangedBy": {
+    "identity": "person-9b27c458"
+   },
+   "System.ChangedDate": "2026-11-26T06:40:08.057Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+   "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+   "System.Id": 96796,
+   "System.IterationId": 506,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Nov",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 68273,
+   "System.PersonId": 282613930,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 37,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+   "System.Watermark": 1089560,
+   "System.WorkItemType": "User Story",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+   "WEF_588C6349A4524739B2011B30C2D6B08B_System.ExtensionMarker": false
+  },
+  "id": 96796,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-25T05:53:05.663Z",
+     "id": 19455604,
+     "name": "PED upload feature PRD v2.docx",
+     "resourceCreatedDate": "2026-10-25T05:52:50.467Z",
+     "resourceModifiedDate": "2026-10-25T05:52:50.467Z",
+     "resourceSize": 4160478,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-25T05:53:05.663Z",
+     "id": 19455609,
+     "name": "UPDATED_UIIC_OIC_&_HDFC-Life_Retail_Upload_Template.xlsx",
+     "resourceCreatedDate": "2026-10-25T05:52:50.467Z",
+     "resourceModifiedDate": "2026-10-25T05:52:50.467Z",
+     "resourceSize": 10600,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-03T05:26:22.513Z",
+     "id": 19501266,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-03T05:26:22.513Z",
+     "resourceModifiedDate": "2026-11-03T05:26:22.513Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-25T05:53:05.663Z",
+     "id": 19455602,
+     "name": "NC_Upload Template.xlsx",
+     "resourceCreatedDate": "2026-10-25T05:52:50.467Z",
+     "resourceModifiedDate": "2026-10-25T05:52:50.467Z",
+     "resourceSize": 12075,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-25T05:53:05.663Z",
+     "id": 19455605,
+     "name": "PED upload feature PRD v5.docx",
+     "resourceCreatedDate": "2026-10-25T05:52:50.467Z",
+     "resourceModifiedDate": "2026-10-25T05:52:50.467Z",
+     "resourceSize": 5502093,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-12T06:41:53.653Z",
+     "comment": "updated 2026-11-12",
+     "id": 19540412,
+     "name": "68273_fe_handover.pdf",
+     "resourceCreatedDate": "2026-11-12T06:41:53.653Z",
+     "resourceModifiedDate": "2026-11-12T06:41:53.653Z",
+     "resourceSize": 235485,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-25T05:53:05.663Z",
+     "id": 19455608,
+     "name": "UPDATED_NIA_Retail_Upload_Template.xlsx",
+     "resourceCreatedDate": "2026-10-25T05:52:50.467Z",
+     "resourceModifiedDate": "2026-10-25T05:52:50.467Z",
+     "resourceSize": 11211,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-01T14:35:16.71Z",
+     "comment": "Test Cases Generated by Spec2Test",
+     "id": 19493112,
+     "name": "96796_generated_testcases_Module to add and upload PEDs at Enrollm.xlsx",
+     "resourceCreatedDate": "2026-11-01T14:35:16.71Z",
+     "resourceModifiedDate": "2026-11-01T14:35:16.71Z",
+     "resourceSize": 24145,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-25T05:53:05.663Z",
+     "id": 19455606,
+     "name": "UIIC_OIC_&_HDFC-Life_Retail_Upload_Template.xlsx",
+     "resourceCreatedDate": "2026-10-25T05:52:50.467Z",
+     "resourceModifiedDate": "2026-10-25T05:52:50.467Z",
+     "resourceSize": 10618,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-25T05:53:05.663Z",
+     "id": 19455607,
+     "name": "UPDATED_NC_Upload Template.xlsx",
+     "resourceCreatedDate": "2026-10-25T05:52:50.467Z",
+     "resourceModifiedDate": "2026-10-25T05:52:50.467Z",
+     "resourceSize": 12156,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-25T05:53:05.663Z",
+     "id": 19455603,
+     "name": "NIA_Retail_Upload_Template.xlsx",
+     "resourceCreatedDate": "2026-10-25T05:52:50.467Z",
+     "resourceModifiedDate": "2026-10-25T05:52:50.467Z",
+     "resourceSize": 11197,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   }
+  ],
+  "rev": 37
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13408401,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-10-25T05:53:05.663Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.History": "Copied with all attachments and links from #96787",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-10-27T10:53:47.14Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-9b27c458"
+    },
+    "System.ChangedDate": "2026-10-28T07:03:44.793Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-01T14:35:16.71Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-03T05:26:22.513Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-03T08:42:34.417Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-03T08:56:13.117Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-03T10:57:33.61Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T07:23:21.99Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13452541,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T07:23:22.963Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13452541,
+    "version": 2
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T07:31:23.983Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T07:31:25.357Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13452541,
+    "version": 3
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T07:46:03.237Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T07:46:07.967Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T07:46:13.733Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T07:53:22.457Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T08:23:18.17Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T08:54:48.903Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 18
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13452541,
+    "version": 4
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T08:54:50.367Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 19
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T10:27:41.137Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 20
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13452960,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T10:27:41.33Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T11:23:45.853Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T11:52:24.783Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 23
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13453184,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T11:52:24.997Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<div>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal <br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 24
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T12:54:22.447Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 25
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13452541,
+    "version": 5
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T13:23:11.773Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 26
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13452960,
+    "version": 2
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T13:23:11.953Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 27
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13453184,
+    "version": 2
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-25T05:53:05.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-11T13:23:12.123Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.History": "",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 28
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-12T05:45:55.68Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 29
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-12T06:41:53.653Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 30
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-12T07:32:11.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-12T07:32:11.26Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 31
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-e0003faa"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-12T07:32:11.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-13T07:08:02.3Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 32
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-12T07:32:11.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-13T07:08:07.743Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 33
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T07:08:13.943Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-13T07:08:13.943Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 34
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T05:32:33.59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-23T05:32:33.59Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 35
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492160,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T05:32:33.59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:17.453Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 36
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Ashok Kumar",
+    "Custom.Businessowner": {
+     "identity": "person-a5336725"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Commercial and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "cOMPLIANCE",
+    "Custom.Module": "Administration",
+    "Custom.PartnerName": "Internal",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-12T05:45:55.68Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T05:32:33.59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-9b27c458"
+    },
+    "System.ChangedDate": "2026-11-26T06:40:08.057Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-10-25T05:53:05.663Z",
+    "System.Description": "<p>Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal </p><h3>API changes (Pre-auth) </h3><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase, <code>Y</code> only for an uploaded enrollment PED with no ICD). For these rows <code>icdCode</code> is <code>&quot;&quot;</code>. Warning text is in <code>result.warningMessages</code>. </li><li><b>No new save endpoint.</b> The FE opens the ICD picker for rows with <code>icdEditYN = &quot;Y&quot;</code>, puts the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and sends the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996. </li><li>Add <code>diseaseName</code> and <code>icdEditYN</code> to the form schema for <code>pedList</code> items, otherwise validation drops them from the payload. </li> </ul><h3>FE behaviour </h3><ul><li>PED table: add a Disease column, remove Since. ICD picker only on rows with <code>icdEditYN = &quot;Y&quot;</code>; once saved the row is locked. </li> </ul><h3>Samples </h3><p>Pre-auth <code>BLR-1126-PA-0021144</code> (PED rule, blocker), <code>BLR-1126-PA-0021174</code> (no rule, warning, in progress). See the attached handover PDF for samples. </p><h3>Backend branches (already deployed schema, nothing to run) </h3><ul><li><code>claims-backend</code> and <code>preauth-backend</code>: branch <code>feature/feat_68273_stage</code>. Deploy it to a free uat slot using schema <code>FEAT_68273_STAGE</code> (pre-auth: set <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>). </li><li>DB: <code>domestic-db</code> PR 92654 (<code>pc/feat_68273_stage_updates</code>); the packages are already compiled in <code>FEAT_68273_STAGE</code>. </li> </ul><h3>Warning vs blocker (no new fields, no extra API call) </h3><ul><li><b>Warning</b>: uploaded PED(s) without ICD and the policy has <b>no</b> PED rule. The text is returned in the existing <code>warningMessages</code> array of the Medical View response. Show it as a dismissible warning and do not block the user. </li><li><b>Blocker</b>: uploaded PED(s) without ICD and the policy <b>has</b> the PED rule. The backend rejects the Medical Save (error code ORA-20994) with the same text; show it as an error. Pre-auth Tariff Save (ORA-20636) and claims Bills page also reject with the existing mandatory-fields message. </li><li>Text for both: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; </li><li>Once every uploaded PED has an ICD the warning is no longer returned and the Save goes through. </li> </ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DOMESTIC CHANGE MANAGEMENT; Grooming-Nov26; Pre Auth; Prioritized; SOG_26 Sprint 6C; SOG_Spillover; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Module to add and upload PEDs at Enrollment while corporate onboarding/ renewal - FE-Preauth",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 96796,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 37
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:17.453Z",
+   "format": "html",
+   "id": 13492160,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:17.453Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 96796
+  },
+  {
+   "createdBy": {
+    "identity": "person-e7fefcc9"
+   },
+   "createdDate": "2026-11-11T07:23:22.963Z",
+   "format": "html",
+   "id": 13452541,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13452541,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e7fefcc9"
+   },
+   "modifiedDate": "2026-11-11T13:23:11.773Z",
+   "renderedText": "",
+   "text": "<p><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>: handover for FE-Preauth is attached (<b>68273_fe_handover.pdf</b>, with samples).</p><ul><li><code>POST /preauth/Processing/Medical/View</code>: each <code>pedList</code> item gains <code>diseaseName</code> and <code>icdEditYN</code> (camelCase). For ICD-editable rows <code>icdCode</code> is now empty (it used to be turned into &quot;UNK&quot;). Gate the ICD-only edit on <code>icdEditYN === 'Y'</code>, not <code>editYN</code>. Add both keys to the <code>pedList</code> form schema, or validation drops them from the payload.</li><li>No new save endpoint: put the picked <code>icdCode</code> and <code>pedCodeID</code> into that row of <code>pedList</code> and send the whole <code>pedList</code> in the existing <code>POST /preauth/Processing/Medical/SaveAilmentDtls</code>. The backend updates those ICDs first, then runs the blocker check, and returns the refreshed <code>medicalDetails</code> (<code>pedList</code> flags and <code>warningMessages</code>). Rows already coded are ignored; an invalid ICD fails the save with ORA-20996.</li><li>Add a Disease column and drop Since in the PED table; ICD picker only on <code>icdEditYN = &quot;Y&quot;</code> rows, locked after saving.</li><li>The Tariff page save is also blocked in the blocker case (existing &quot;mandatory fields in Medical Details&quot; error).</li></ul><p><b>Warning vs blocker</b> (no new fields, no extra API call): uploaded PED(s) without ICD and the policy has <b>no</b> PED rule give a <b>warning</b>: the text is in the existing <code>warningMessages</code> array of the Medical View response, show it dismissible and do not block. If the policy <b>has</b> the PED rule it is a <b>blocker</b>: the backend rejects the Medical Save (error code ORA-20994, same text), show it as an error. Text: &quot;Please update the ICD codes of pre existing diseases before proceeding. Click on Pre Existing Diseases button to update.&quot; Both clear once every uploaded PED has an ICD.</p><p><b>Sample pre-auths</b>: BLR-1126-PA-0021144 (PED rule, blocker), BLR-1126-PA-0021174 (no rule, warning, in progress).</p><p><b>Before developing</b>: nothing to run on the database (schema <code>FEAT_68273_STAGE</code> already has the packages, source: domestic-db PR 92654). Deploy <code>claims-backend</code> and <code>preauth-backend</code> branch <code>feature/feat_68273_stage</code> to a free uat slot on schema <code>FEAT_68273_STAGE</code> (pre-auth also needs <code>V3APP_SCHEMA=FEAT_68273_STAGE</code>).</p>",
+   "version": 5,
+   "workItemId": 96796
+  },
+  {
+   "createdBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "createdDate": "2026-10-25T05:53:05.663Z",
+   "format": "html",
+   "id": 13408401,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "modifiedDate": "2026-10-25T05:53:05.663Z",
+   "renderedText": "",
+   "text": "Copied with all attachments and links from #96787",
+   "version": 1,
+   "workItemId": 96796
+  }
+ ],
+ "fetched_at": "2026-12-04T18:36:44.403Z"
+}

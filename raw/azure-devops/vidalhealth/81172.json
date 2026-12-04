@@ -1,0 +1,1070 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><p><strong>ROOT CAUSE:</strong> </p><p>The issue was not detected because there were no validation checks in place to prevent the addition of an empty PCS code in the PCS Coding Table. The testing did not cover scenarios where the user could attempt to add a PCS code without selecting one, leading to the creation of an invalid entry. </p><p><strong>TEST COVERAGE GAPS:</strong> </p><ul><li>Missing test scenarios for adding PCS codes without selection. </li><li>Lack of validation checks to ensure that a PCS code is selected before submission. </li><li>Insufficient integration testing to verify the behavior of the PCS Coding Table when no input is provided. </li> </ul><p><strong>PREVENTIVE ACTIONS:</strong> </p><ul><li>Implement test cases that specifically validate the behavior when attempting to add an empty PCS code. </li><li>Introduce validation checks in the front-end to ensure that a PCS code must be selected before allowing the addition. </li><li>Establish quality gates that require validation tests to pass before code can be merged or deployed. </li> </ul> </div>",
+   "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:21.45Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:21.45Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-1a5c8128"
+   },
+   "System.AuthorizedDate": "2026-09-11T04:41:48.46Z",
+   "System.ChangedBy": {
+    "identity": "person-1a5c8128"
+   },
+   "System.ChangedDate": "2026-09-11T04:41:48.46Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-de3355d7"
+   },
+   "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+   "System.Id": 81172,
+   "System.IterationId": 427,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8D",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 281694026,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 20,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "bug bash; qa-team; Released_26_8D",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+   "System.Watermark": 937197,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 81172,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-11T04:49:25.61Z",
+     "id": 19115509,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-08-11T04:49:25.61Z",
+     "resourceModifiedDate": "2026-08-11T04:49:25.61Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-10T06:48:11Z",
+     "id": 19111771,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-08-10T06:48:11Z",
+     "resourceModifiedDate": "2026-08-10T06:48:11Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 20
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:15:51.113Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-06T10:15:51.113Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:15:51.113Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-06T10:18:24.09Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:15:51.113Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-06T10:18:46.47Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13225319,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:15:51.113Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-07T09:21:17.613Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.History": "<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><div>The processor searched for a PCS code and clicked Add without selecting any code. As a result, an empty PCS code entry was created. Please check and validate this scenario.</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:15:51.113Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-07T09:21:23.387Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-06T10:15:51.113Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T05:49:32.503Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\24 Sprint 8D",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T06:46:43.727Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\24 Sprint 8D",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T06:48:11Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\24 Sprint 8D",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T06:48:30.24Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T06:48:30.24Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\24 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T06:48:30.24Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T07:04:53.55Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13228955,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T06:48:30.24Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-10T09:22:32.15Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.History": "<div>Validation From FE Added.. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Only PCS code selected will get added&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression issue Bug Bash </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T09:23:03.917Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-10T09:23:03.917Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression issue Bug Bash </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T09:23:03.917Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-11T04:49:25.61Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression issue Bug Bash </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-10T09:23:03.917Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-24T05:03:52.61Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression issue Bug Bash </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-26T05:34:21.45Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression issue Bug Bash </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T11:59:58.563Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; Released_26_8D; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression issue Bug Bash </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T12:01:16.1Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Regression issue Bug Bash </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eac4ce3"
+    },
+    "System.ChangedDate": "2026-09-02T10:27:11.347Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Validation for empty PCS Code was not covered during testing, so the issue was not identified. </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T09:28:35.597Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed empty pcs add </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><p><strong>ROOT CAUSE:</strong> </p><p>The issue was not detected because there were no validation checks in place to prevent the addition of an empty PCS code in the PCS Coding Table. The testing did not cover scenarios where the user could attempt to add a PCS code without selecting one, leading to the creation of an invalid entry. </p><p><strong>TEST COVERAGE GAPS:</strong> </p><ul><li>Missing test scenarios for adding PCS codes without selection. </li><li>Lack of validation checks to ensure that a PCS code is selected before submission. </li><li>Insufficient integration testing to verify the behavior of the PCS Coding Table when no input is provided. </li> </ul><p><strong>PREVENTIVE ACTIONS:</strong> </p><ul><li>Implement test cases that specifically validate the behavior when attempting to add an empty PCS code. </li><li>Introduce validation checks in the front-end to ensure that a PCS code must be selected before allowing the addition. </li><li>Establish quality gates that require validation tests to pass before code can be merged or deployed. </li> </ul> </div>",
+    "Custom.RFTDate": "2026-08-10T06:48:16.47Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-10T06:46:43.727Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:34:21.45Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div>Select preauth&nbsp; </div><div>Go to medical details&nbsp; </div><div>go edit&nbsp; </div><div>search PCS code which will give empty suggestion \\ </div><div>click on add button </div><div><br> </div><div><br> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-09-11T04:41:48.46Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-06T10:15:51.113Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth : Able add empty PCS Code in PCS Coding Table",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 81172,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 20
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-08-10T09:22:32.15Z",
+   "format": "html",
+   "id": 13228955,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-08-10T09:22:32.15Z",
+   "renderedText": "",
+   "text": "<div>Validation From FE Added.. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Only PCS code selected will get added&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 81172
+  },
+  {
+   "createdBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "createdDate": "2026-08-07T09:21:17.613Z",
+   "format": "html",
+   "id": 13225319,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13225319,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "modifiedDate": "2026-08-07T09:21:17.613Z",
+   "renderedText": "",
+   "text": "<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><div>The processor searched for a PCS code and clicked Add without selecting any code. As a result, an empty PCS code entry was created. Please check and validate this scenario.</div>",
+   "version": 1,
+   "workItemId": 81172
+  }
+ ],
+ "fetched_at": "2026-12-04T18:31:46.435Z"
+}

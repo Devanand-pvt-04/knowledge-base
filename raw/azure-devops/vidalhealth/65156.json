@@ -1,0 +1,576 @@
+{
+ "item": {
+  "fields": {
+   "Custom.AccountLead": "Tanvir Asad",
+   "Custom.Businessowner": {
+    "identity": "person-8101e517"
+   },
+   "Custom.CRCategory": "Operations",
+   "Custom.CRImpact": "Process Improvement",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.EmergencyCR": "No",
+   "Custom.EstimatedImpact": "0",
+   "Custom.Groomedon": "2026-04-22T18:30:00Z",
+   "Custom.Module": "Pre-Authorization",
+   "Custom.PartnerName": "NA",
+   "Custom.Source": "Web",
+   "Custom.TypeofCR": "Internal",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "No",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2 style=\"box-sizing:border-box;font-weight:600;\">Acceptance Criteria </h2><ol start=1 style=\"box-sizing:border-box;padding-left:40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Activation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Resend OTP option is disabled for the first 60 seconds after OTP generation.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A reverse countdown timer is displayed on screen (e.g., “Resend available in 45 seconds”).</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Attempts</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Maximum of<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">3 resend attempts</strong><span>&nbsp;</span>allowed per user/session.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">On each resend:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">new OTP</strong><span>&nbsp;</span>is generated.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">The<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">previous OTP expires immediately</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">If the user enters an expired OTP, show:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Lockout</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">After 3 resend attempts, the user is locked out for<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">5 minutes</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">During lockout, resend option is disabled.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Display message:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Uniform Implementation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Feature must be consistent across all portals and URLs:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 pre-auth</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 claims</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 inward</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Haryana ESI</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Insurer Portal</span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Error Messages (Generic)</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Incorrect OTP after resend:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Exceeded resend attempts:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li> </ol> </div>",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-05-06T04:08:44.803Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "subject"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-c035bf11"
+   },
+   "System.AuthorizedDate": "2026-05-06T08:48:46.65Z",
+   "System.ChangedBy": {
+    "identity": "person-c035bf11"
+   },
+   "System.ChangedDate": "2026-05-06T08:48:46.65Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-e30067f5"
+   },
+   "System.CreatedDate": "2026-05-05T06:26:35.467Z",
+   "System.Description": "<div>Please find the attached solution document for requirement, AS-IS and TO-BE process.<br> </div><div> </div><div><br>We need to implement the resend feature of the OTP and there could be maximum 3 tries for resent and disable for 5 minutes. </div><div><br> </div><div>Resend OTP must be activated after 60 Seconds with the reverse timer on screen. </div><div><br> </div><div>On each resend OTP must change and previous one must be expired should not be used. </div><div><br> </div><div>This must be activated on all the portal as following: </div><div><br> </div><div><br><ol><li>v4 pre-ath </li><li>v4 claims </li><li>v4 inward </li><li>Haryana ESI </li><li>Insurer Portal <br><br> </li> </ol><br style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Note:</span><br style=\"box-sizing:border-box;\"><ol style=\"box-sizing:border-box;padding-left:40px;\"> </ol><div style=\"box-sizing:border-box;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Ensure countdown timer is visible and accurate.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">OTP resend logic must invalidate old OTPs immediately.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Lockout mechanism should reset after 5 minutes.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Messages must be uniform across all portals.</span> </p> </li> </div><br><ol> </ol> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.Id": 65156,
+   "System.IterationId": 396,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 5C",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 277264662,
+   "System.Reason": "Removed from the backlog",
+   "System.Rev": 7,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Removed",
+   "System.Tags": "6A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[CORE] Resend Option in OTP | FE",
+   "System.Watermark": 704593,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 65156,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #65156 in #65160",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #51723 in #65155",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #51723 in #65155",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #51723 in #65155",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #51723 in #65155",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #51723 in #65155",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #51723 in #65155",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-05-05T06:26:35.467Z",
+     "id": 18719028,
+     "name": "Sol Doc Feature 51723 - Resend Option in OTP.pdf",
+     "resourceCreatedDate": "2026-05-05T06:26:35.353Z",
+     "resourceModifiedDate": "2026-05-05T06:26:35.353Z",
+     "resourceSize": 1721981,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   }
+  ],
+  "rev": 7
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13006304,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Tanvir Asad",
+    "Custom.Businessowner": {
+     "identity": "person-8101e517"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "0",
+    "Custom.Groomedon": "2026-04-22T18:30:00Z",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.PartnerName": "NA",
+    "Custom.Source": "Web",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Resend OTP functionality must be working. </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T06:26:35.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-05T06:26:35.467Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T06:26:35.467Z",
+    "System.Description": "<div>Please find the attached solution document for requirement, AS-IS and TO-BE process.<br> </div><div><br>We need to implement the resend feature of the OTP and there could be maximum 3 tries for resent and disable for 5 minutes. </div><div><br> </div><div>Resend OTP must be activated after 60 Seconds with the reverse timer on screen. </div><div><br> </div><div>On each resend OTP must change and previous one must be expired should not be used. </div><div><br> </div><div>This must be activated on all the portal as following: </div><div><br> </div><div><br><ol><li>v4 pre-ath </li><li>v4 claims </li><li>v4 inward </li><li>Haryana ESI </li><li>Insurer Portal </li> </ol> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.History": "Copied with all attachments and links from #65155",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[CORE] Resend Option in OTP | FE",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65156,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Tanvir Asad",
+    "Custom.Businessowner": {
+     "identity": "person-8101e517"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "0",
+    "Custom.Groomedon": "2026-04-22T18:30:00Z",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.PartnerName": "NA",
+    "Custom.Source": "Web",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2 style=\"box-sizing:border-box;font-weight:600;\">Acceptance Criteria </h2><ol start=1 style=\"box-sizing:border-box;padding-left:40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Activation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Resend OTP option is disabled for the first 60 seconds after OTP generation.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A reverse countdown timer is displayed on screen (e.g., “Resend available in 45 seconds”).</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Attempts</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Maximum of<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">3 resend attempts</strong><span>&nbsp;</span>allowed per user/session.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">On each resend:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">new OTP</strong><span>&nbsp;</span>is generated.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">The<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">previous OTP expires immediately</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">If the user enters an expired OTP, show:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Lockout</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">After 3 resend attempts, the user is locked out for<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">5 minutes</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">During lockout, resend option is disabled.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Display message:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Uniform Implementation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Feature must be consistent across all portals and URLs:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 pre-auth</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 claims</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 inward</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Haryana ESI</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Insurer Portal</span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Error Messages (Generic)</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Incorrect OTP after resend:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Exceeded resend attempts:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li> </ol> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T06:26:35.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-05T08:48:54.757Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T06:26:35.467Z",
+    "System.Description": "<div>Please find the attached solution document for requirement, AS-IS and TO-BE process.<br> </div><div><br>We need to implement the resend feature of the OTP and there could be maximum 3 tries for resent and disable for 5 minutes. </div><div><br> </div><div>Resend OTP must be activated after 60 Seconds with the reverse timer on screen. </div><div><br> </div><div>On each resend OTP must change and previous one must be expired should not be used. </div><div><br> </div><div>This must be activated on all the portal as following: </div><div><br> </div><div><br><ol><li>v4 pre-ath </li><li>v4 claims </li><li>v4 inward </li><li>Haryana ESI </li><li>Insurer Portal </li> </ol> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[CORE] Resend Option in OTP | FE",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65156,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Tanvir Asad",
+    "Custom.Businessowner": {
+     "identity": "person-8101e517"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "0",
+    "Custom.Groomedon": "2026-04-22T18:30:00Z",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.PartnerName": "NA",
+    "Custom.Source": "Web",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2 style=\"box-sizing:border-box;font-weight:600;\">Acceptance Criteria </h2><ol start=1 style=\"box-sizing:border-box;padding-left:40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Activation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Resend OTP option is disabled for the first 60 seconds after OTP generation.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A reverse countdown timer is displayed on screen (e.g., “Resend available in 45 seconds”).</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Attempts</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Maximum of<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">3 resend attempts</strong><span>&nbsp;</span>allowed per user/session.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">On each resend:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">new OTP</strong><span>&nbsp;</span>is generated.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">The<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">previous OTP expires immediately</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">If the user enters an expired OTP, show:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Lockout</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">After 3 resend attempts, the user is locked out for<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">5 minutes</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">During lockout, resend option is disabled.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Display message:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Uniform Implementation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Feature must be consistent across all portals and URLs:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 pre-auth</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 claims</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 inward</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Haryana ESI</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Insurer Portal</span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Error Messages (Generic)</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Incorrect OTP after resend:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Exceeded resend attempts:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li> </ol> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T06:26:35.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-05T08:51:52.907Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T06:26:35.467Z",
+    "System.Description": "<div>Please find the attached solution document for requirement, AS-IS and TO-BE process.<br> </div><div> </div><div><br>We need to implement the resend feature of the OTP and there could be maximum 3 tries for resent and disable for 5 minutes. </div><div><br> </div><div>Resend OTP must be activated after 60 Seconds with the reverse timer on screen. </div><div><br> </div><div>On each resend OTP must change and previous one must be expired should not be used. </div><div><br> </div><div>This must be activated on all the portal as following: </div><div><br> </div><div><br><ol><li>v4 pre-ath </li><li>v4 claims </li><li>v4 inward </li><li>Haryana ESI </li><li>Insurer Portal <br><br> </li> </ol><br style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Note:</span><br style=\"box-sizing:border-box;\"><ol style=\"box-sizing:border-box;padding-left:40px;\"> </ol><div style=\"box-sizing:border-box;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Ensure countdown timer is visible and accurate.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">OTP resend logic must invalidate old OTPs immediately.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Lockout mechanism should reset after 5 minutes.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Messages must be uniform across all portals.</span> </p> </li> </div><br><ol> </ol> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[CORE] Resend Option in OTP | FE",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65156,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Tanvir Asad",
+    "Custom.Businessowner": {
+     "identity": "person-8101e517"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "0",
+    "Custom.Groomedon": "2026-04-22T18:30:00Z",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.PartnerName": "NA",
+    "Custom.Source": "Web",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2 style=\"box-sizing:border-box;font-weight:600;\">Acceptance Criteria </h2><ol start=1 style=\"box-sizing:border-box;padding-left:40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Activation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Resend OTP option is disabled for the first 60 seconds after OTP generation.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A reverse countdown timer is displayed on screen (e.g., “Resend available in 45 seconds”).</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Attempts</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Maximum of<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">3 resend attempts</strong><span>&nbsp;</span>allowed per user/session.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">On each resend:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">new OTP</strong><span>&nbsp;</span>is generated.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">The<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">previous OTP expires immediately</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">If the user enters an expired OTP, show:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Lockout</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">After 3 resend attempts, the user is locked out for<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">5 minutes</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">During lockout, resend option is disabled.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Display message:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Uniform Implementation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Feature must be consistent across all portals and URLs:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 pre-auth</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 claims</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 inward</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Haryana ESI</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Insurer Portal</span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Error Messages (Generic)</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Incorrect OTP after resend:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Exceeded resend attempts:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li> </ol> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T06:26:35.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-06T04:00:46.14Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T06:26:35.467Z",
+    "System.Description": "<div>Please find the attached solution document for requirement, AS-IS and TO-BE process.<br> </div><div> </div><div><br>We need to implement the resend feature of the OTP and there could be maximum 3 tries for resent and disable for 5 minutes. </div><div><br> </div><div>Resend OTP must be activated after 60 Seconds with the reverse timer on screen. </div><div><br> </div><div>On each resend OTP must change and previous one must be expired should not be used. </div><div><br> </div><div>This must be activated on all the portal as following: </div><div><br> </div><div><br><ol><li>v4 pre-ath </li><li>v4 claims </li><li>v4 inward </li><li>Haryana ESI </li><li>Insurer Portal <br><br> </li> </ol><br style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Note:</span><br style=\"box-sizing:border-box;\"><ol style=\"box-sizing:border-box;padding-left:40px;\"> </ol><div style=\"box-sizing:border-box;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Ensure countdown timer is visible and accurate.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">OTP resend logic must invalidate old OTPs immediately.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Lockout mechanism should reset after 5 minutes.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Messages must be uniform across all portals.</span> </p> </li> </div><br><ol> </ol> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[CORE] Resend Option in OTP | FE",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65156,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13008588,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Tanvir Asad",
+    "Custom.Businessowner": {
+     "identity": "person-8101e517"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "0",
+    "Custom.Groomedon": "2026-04-22T18:30:00Z",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.PartnerName": "NA",
+    "Custom.Source": "Web",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2 style=\"box-sizing:border-box;font-weight:600;\">Acceptance Criteria </h2><ol start=1 style=\"box-sizing:border-box;padding-left:40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Activation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Resend OTP option is disabled for the first 60 seconds after OTP generation.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A reverse countdown timer is displayed on screen (e.g., “Resend available in 45 seconds”).</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Attempts</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Maximum of<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">3 resend attempts</strong><span>&nbsp;</span>allowed per user/session.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">On each resend:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">new OTP</strong><span>&nbsp;</span>is generated.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">The<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">previous OTP expires immediately</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">If the user enters an expired OTP, show:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Lockout</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">After 3 resend attempts, the user is locked out for<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">5 minutes</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">During lockout, resend option is disabled.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Display message:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Uniform Implementation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Feature must be consistent across all portals and URLs:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 pre-auth</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 claims</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 inward</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Haryana ESI</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Insurer Portal</span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Error Messages (Generic)</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Incorrect OTP after resend:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Exceeded resend attempts:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li> </ol> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T06:26:35.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-06T04:08:43.397Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T06:26:35.467Z",
+    "System.Description": "<div>Please find the attached solution document for requirement, AS-IS and TO-BE process.<br> </div><div> </div><div><br>We need to implement the resend feature of the OTP and there could be maximum 3 tries for resent and disable for 5 minutes. </div><div><br> </div><div>Resend OTP must be activated after 60 Seconds with the reverse timer on screen. </div><div><br> </div><div>On each resend OTP must change and previous one must be expired should not be used. </div><div><br> </div><div>This must be activated on all the portal as following: </div><div><br> </div><div><br><ol><li>v4 pre-ath </li><li>v4 claims </li><li>v4 inward </li><li>Haryana ESI </li><li>Insurer Portal <br><br> </li> </ol><br style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Note:</span><br style=\"box-sizing:border-box;\"><ol style=\"box-sizing:border-box;padding-left:40px;\"> </ol><div style=\"box-sizing:border-box;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Ensure countdown timer is visible and accurate.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">OTP resend logic must invalidate old OTPs immediately.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Lockout mechanism should reset after 5 minutes.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Messages must be uniform across all portals.</span> </p> </li> </div><br><ol> </ol> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.History": "<div>Duplicate</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[CORE] Resend Option in OTP | FE",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65156,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Tanvir Asad",
+    "Custom.Businessowner": {
+     "identity": "person-8101e517"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "0",
+    "Custom.Groomedon": "2026-04-22T18:30:00Z",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.PartnerName": "NA",
+    "Custom.Source": "Web",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2 style=\"box-sizing:border-box;font-weight:600;\">Acceptance Criteria </h2><ol start=1 style=\"box-sizing:border-box;padding-left:40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Activation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Resend OTP option is disabled for the first 60 seconds after OTP generation.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A reverse countdown timer is displayed on screen (e.g., “Resend available in 45 seconds”).</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Attempts</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Maximum of<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">3 resend attempts</strong><span>&nbsp;</span>allowed per user/session.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">On each resend:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">new OTP</strong><span>&nbsp;</span>is generated.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">The<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">previous OTP expires immediately</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">If the user enters an expired OTP, show:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Lockout</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">After 3 resend attempts, the user is locked out for<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">5 minutes</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">During lockout, resend option is disabled.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Display message:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Uniform Implementation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Feature must be consistent across all portals and URLs:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 pre-auth</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 claims</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 inward</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Haryana ESI</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Insurer Portal</span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Error Messages (Generic)</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Incorrect OTP after resend:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Exceeded resend attempts:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li> </ol> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-06T04:08:44.803Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-06T04:08:44.803Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T06:26:35.467Z",
+    "System.Description": "<div>Please find the attached solution document for requirement, AS-IS and TO-BE process.<br> </div><div> </div><div><br>We need to implement the resend feature of the OTP and there could be maximum 3 tries for resent and disable for 5 minutes. </div><div><br> </div><div>Resend OTP must be activated after 60 Seconds with the reverse timer on screen. </div><div><br> </div><div>On each resend OTP must change and previous one must be expired should not be used. </div><div><br> </div><div>This must be activated on all the portal as following: </div><div><br> </div><div><br><ol><li>v4 pre-ath </li><li>v4 claims </li><li>v4 inward </li><li>Haryana ESI </li><li>Insurer Portal <br><br> </li> </ol><br style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Note:</span><br style=\"box-sizing:border-box;\"><ol style=\"box-sizing:border-box;padding-left:40px;\"> </ol><div style=\"box-sizing:border-box;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Ensure countdown timer is visible and accurate.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">OTP resend logic must invalidate old OTPs immediately.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Lockout mechanism should reset after 5 minutes.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Messages must be uniform across all portals.</span> </p> </li> </div><br><ol> </ol> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Removed from the backlog",
+    "System.State": "Removed",
+    "System.Tags": "6A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[CORE] Resend Option in OTP | FE",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65156,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Tanvir Asad",
+    "Custom.Businessowner": {
+     "identity": "person-8101e517"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "No",
+    "Custom.EstimatedImpact": "0",
+    "Custom.Groomedon": "2026-04-22T18:30:00Z",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.PartnerName": "NA",
+    "Custom.Source": "Web",
+    "Custom.TypeofCR": "Internal",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2 style=\"box-sizing:border-box;font-weight:600;\">Acceptance Criteria </h2><ol start=1 style=\"box-sizing:border-box;padding-left:40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Activation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Resend OTP option is disabled for the first 60 seconds after OTP generation.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A reverse countdown timer is displayed on screen (e.g., “Resend available in 45 seconds”).</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Resend Attempts</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Maximum of<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">3 resend attempts</strong><span>&nbsp;</span>allowed per user/session.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">On each resend:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">A<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">new OTP</strong><span>&nbsp;</span>is generated.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">The<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">previous OTP expires immediately</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">If the user enters an expired OTP, show:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Lockout</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">After 3 resend attempts, the user is locked out for<span>&nbsp;</span><strong style=\"box-sizing:border-box;\">5 minutes</strong>.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">During lockout, resend option is disabled.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Display message:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Uniform Implementation</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Feature must be consistent across all portals and URLs:</span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 pre-auth</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 claims</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">v4 inward</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Haryana ESI</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Insurer Portal</span> </p> </li> </ul> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">Error Messages (Generic)</strong></span> </p><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Incorrect OTP after resend:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“Entered OTP is incorrect, please check and try again.”</em></span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Exceeded resend attempts:<span>&nbsp;</span><em style=\"box-sizing:border-box;\">“You have exceeded the maximum number of OTP resend attempts. Please try again after 5 minutes.”</em></span> </p> </li> </ul> </li> </ol> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-06T04:08:44.803Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c035bf11"
+    },
+    "System.ChangedDate": "2026-05-06T08:48:46.65Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T06:26:35.467Z",
+    "System.Description": "<div>Please find the attached solution document for requirement, AS-IS and TO-BE process.<br> </div><div> </div><div><br>We need to implement the resend feature of the OTP and there could be maximum 3 tries for resent and disable for 5 minutes. </div><div><br> </div><div>Resend OTP must be activated after 60 Seconds with the reverse timer on screen. </div><div><br> </div><div>On each resend OTP must change and previous one must be expired should not be used. </div><div><br> </div><div>This must be activated on all the portal as following: </div><div><br> </div><div><br><ol><li>v4 pre-ath </li><li>v4 claims </li><li>v4 inward </li><li>Haryana ESI </li><li>Insurer Portal <br><br> </li> </ol><br style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Note:</span><br style=\"box-sizing:border-box;\"><ol style=\"box-sizing:border-box;padding-left:40px;\"> </ol><div style=\"box-sizing:border-box;\"><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Ensure countdown timer is visible and accurate.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">OTP resend logic must invalidate old OTPs immediately.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Lockout mechanism should reset after 5 minutes.</span> </p> </li><li style=\"box-sizing:border-box;\"><p style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">Messages must be uniform across all portals.</span> </p> </li> </div><br><ol> </ol> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Removed from the backlog",
+    "System.State": "Removed",
+    "System.Tags": "6A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[CORE] Resend Option in OTP | FE",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65156,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e30067f5"
+   },
+   "createdDate": "2026-05-06T04:08:43.397Z",
+   "format": "html",
+   "id": 13008588,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e30067f5"
+   },
+   "modifiedDate": "2026-05-06T04:08:43.397Z",
+   "renderedText": "",
+   "text": "<div>Duplicate</div>",
+   "version": 1,
+   "workItemId": 65156
+  },
+  {
+   "createdBy": {
+    "identity": "person-e30067f5"
+   },
+   "createdDate": "2026-05-05T06:26:35.467Z",
+   "format": "html",
+   "id": 13006304,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e30067f5"
+   },
+   "modifiedDate": "2026-05-05T06:26:35.467Z",
+   "renderedText": "",
+   "text": "Copied with all attachments and links from #65155",
+   "version": 1,
+   "workItemId": 65156
+  }
+ ],
+ "fetched_at": "2026-12-04T18:27:17.340Z"
+}

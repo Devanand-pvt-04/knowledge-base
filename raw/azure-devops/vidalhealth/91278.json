@@ -1,0 +1,570 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>fixed the toast message condition </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>UAT Issue </div>",
+   "Custom.RFTDate": "2026-09-26T10:54:30.41Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-26T10:54:27.763Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T05:30:25.45Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T05:30:25.45Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedDate": "2026-09-30T05:30:25.45Z",
+   "System.ChangedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.ChangedDate": "2026-09-30T05:30:25.45Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-cbcdabea"
+   },
+   "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+   "System.Id": 91278,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 279488182,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 10,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "Regression_26Sprint Sept",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+   "System.Watermark": 966525,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 91278,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-26T10:54:20.62Z",
+     "id": 19313082,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-09-26T10:54:20.62Z",
+     "resourceModifiedDate": "2026-09-26T10:54:20.62Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-24T11:29:58.41Z",
+     "id": 19305231,
+     "name": "Screen Recording 2026-09-24 at 4.55.35 PM.mov",
+     "resourceCreatedDate": "2026-09-24T11:26:11.227Z",
+     "resourceModifiedDate": "2026-09-24T11:26:11.227Z",
+     "resourceSize": 1578048,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-29T05:00:43.347Z",
+     "id": 19320241,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-09-29T05:00:43.347Z",
+     "resourceModifiedDate": "2026-09-29T05:00:43.347Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 10
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T11:29:58.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-24T11:29:58.41Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T11:29:58.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-24T11:30:01.977Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T11:29:58.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-24T11:30:39.09Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T11:29:58.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-26T10:54:20.62Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-26T10:54:27.763Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-26T10:54:27.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-26T10:54:27.763Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed the toast message condition </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-26T10:54:30.41Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-26T10:54:27.763Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-26T10:54:42.84Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-26T10:54:42.84Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed the toast message condition </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-26T10:54:30.41Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-26T10:54:27.763Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-26T10:54:42.84Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-28T06:23:52.71Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed the toast message condition </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-26T10:54:30.41Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-26T10:54:27.763Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-26T10:54:42.84Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-29T05:00:43.347Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13346305,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed the toast message condition </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>UAT Issue </div>",
+    "Custom.RFTDate": "2026-09-26T10:54:30.41Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-26T10:54:27.763Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T05:46:21.313Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-29T05:46:21.313Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>fixed the toast message condition </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>UAT Issue </div>",
+    "Custom.RFTDate": "2026-09-26T10:54:30.41Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-26T10:54:27.763Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T05:30:25.45Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T05:30:25.45Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><ol style=\"box-sizing:border-box;list-style-type:decimal;margin-bottom:0px;margin-top:0px;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Login to the application. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Open Case No. <strong style=\"box-sizing:border-box;font-weight:600;\">BLR-0926-PA-0018155</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Navigate to the <strong style=\"box-sizing:border-box;font-weight:600;\">Authorisation</strong> tab. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click on <strong style=\"box-sizing:border-box;font-weight:600;\">Reserved</strong>. </p> </li><li style=\"box-sizing:border-box;margin-top:0.5rem;\"><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0px;margin-top:0px;\">Click <strong style=\"box-sizing:border-box;font-weight:600;\">Save</strong>. </p> </li> </ol><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:0.5rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Actual Result:</strong><br style=\"box-sizing:border-box;\">The <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup is not displayed after saving. </p><p dir=ltr style=\"box-sizing:border-box;text-wrap:pretty;margin-bottom:0.25rem;margin-top:1rem;font-family:-apple-system-body, ui-sans-serif, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, &quot;sans-serif&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:16px;\"><strong style=\"box-sizing:border-box;font-weight:600;\">Expected Result:</strong><br style=\"box-sizing:border-box;\">A <strong style=\"box-sizing:border-box;font-weight:600;\">&quot;Successfully&quot;</strong> confirmation popup should be displayed after the Reserved authorization is saved successfully. </p><span style=\"color:rgb(31, 41, 55);\"><br>In Alerts getting logs<br><br><img src=\"[internal-url]\" alt=Image><br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;153&quot;, &quot;Not_A Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;153&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;patGenDtlSeqId&quot;:&quot;6377912&quot;,&quot;reservedRemark&quot;:&quot;2)&quot;}'</span><br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;result&quot;: &quot;Record Updated Successfully&quot;,<br> </div><div>&nbsp; &nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=ee7fd18f407e64288f73742c179ad877&quot;<br> </div><span>}</span><br></span> </div><div><br>I have attached Video Please check </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-30T05:30:25.45Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-24T11:29:58.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "Regression_26Sprint Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "\"Successfully\" Popup Missing After Saving Reserved Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91278,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-09-29T05:46:21.313Z",
+   "format": "html",
+   "id": 13346305,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-09-29T05:46:21.313Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 91278
+  }
+ ],
+ "fetched_at": "2026-12-04T18:34:34.861Z"
+}

@@ -1,0 +1,873 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-05T05:27:56.447Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-05T05:27:56.447Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedDate": "2026-08-05T05:27:56.447Z",
+   "System.ChangedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.ChangedDate": "2026-08-05T05:27:56.447Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+   "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+   "System.Id": 78423,
+   "System.IterationId": 426,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 279488182,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 15,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "ADHOC; TCNA; ToBeReleased",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+   "System.Watermark": 867938,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 78423,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-07-27T06:38:57.07Z",
+     "id": 19055334,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-07-27T06:38:57.07Z",
+     "resourceModifiedDate": "2026-07-27T06:38:57.07Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-04T10:12:19.53Z",
+     "id": 19091512,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-08-04T10:12:19.53Z",
+     "resourceModifiedDate": "2026-08-04T10:12:19.53Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 15
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-27T06:35:46.843Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-07-27T06:35:46.843Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-27T06:35:46.843Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-27T06:38:57.07Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-27T06:40:43.133Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-27T08:17:19.55Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-27T08:39:29.323Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-27T08:39:47.6Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-28T04:37:56.317Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-28T04:37:56.317Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-28T04:37:56.317Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-28T07:11:00.137Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC; Dev spill",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13204444,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-28T04:37:56.317Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-29T05:28:21.467Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.History": "<div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;\"><span style=\"box-sizing:border-box;\"><span tabindex=0 class=\"mention-preview-person font-weight-heavy cursor-pointer\" data-rendered-mention=people style=\"box-sizing:border-box;font-weight:bold;cursor:pointer;color:rgb(16, 110, 190);background-color:rgb(244, 244, 244);\">@Sudhir Mittal <a href=\"#\" data-vss-mention=\"version:2.0,52eea2dd-e51d-4a58-9386-fe559b6f1d9f\">@Mitali Gandhi</a> </span></span>&nbsp;Marked RFT after Code Freeze so it will not be part of this release. </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;\">cc<span>&nbsp;</span><span style=\"box-sizing:border-box;\"><span tabindex=0 class=\"mention-preview-person font-weight-heavy cursor-pointer\" data-rendered-mention=people style=\"box-sizing:border-box;font-weight:bold;cursor:pointer;color:rgb(16, 110, 190);background-color:rgb(244, 244, 244);\">@parul sharma2</span></span> </div><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC; Dev spill",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-28T04:37:56.317Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-08-04T04:50:55.303Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-28T04:37:56.317Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-04T10:12:19.53Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13216821,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T10:33:22.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-04T10:33:22.607Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.History": "<div>Marking as UAT Tested </div><div>No testing required here. </div><div>cc <a href=\"#\" data-vss-mention=\"version:2.0,79b29976-1731-46e9-9203-26adab401658\">@parul sharma2</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,5c3762ee-7a24-4c11-8683-dee074c4065b\">@mohit arora</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13216979,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T10:33:22.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-04T11:18:10.81Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T10:33:22.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-04T12:23:00.773Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; TCNA; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h4>Acceptance Criteria<span></span> </h4><ul><li>\nEnigma Open/Close API is <strong>not invoked</strong> during the Pre-Authorization &amp; Claims flow.\n</li><li>\nNo Enigma Open/Close records are created in MongoDB for Pre-Authorization transactions.\n</li><li>\nExisting Pre-Authorization &amp; Claims functionality remains unaffected after removing the API call.\n</li><li>\nNo impact on claim processing, tracking, or audit logs.\n</li><li>\nApplication logs do not report errors related to the removed API invocation.\n</li><li>\nRegression testing confirms successful Pre-Authorization &amp; Claims processing without the Enigma API call.\n</li> </ul><h4> </h4><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-27T06:40:43.133Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-05T05:27:56.447Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-05T05:27:56.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-05T05:27:56.447Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-07-27T06:35:46.843Z",
+    "System.Description": "<div>stop invoking the Enigma Open/Close API during the Pre-Authorization &amp; Claims flow so that unnecessary data is no longer stored in MongoDB, reducing redundant API calls, database writes, and processing overhead.<br> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; TCNA; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Remove Enigma Open/Close API Calls for Pre-Authorization & Claims",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 78423,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-08-04T11:18:10.81Z",
+   "format": "html",
+   "id": 13216979,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-08-04T11:18:10.81Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 78423
+  },
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-08-04T10:33:22.607Z",
+   "format": "html",
+   "id": 13216821,
+   "mentions": [
+    {
+     "artifactId": "79b29976-1731-46e9-9203-26adab401658",
+     "artifactType": "Person",
+     "commentId": 13216821,
+     "targetId": "79b29976-1731-46e9-9203-26adab401658"
+    },
+    {
+     "artifactId": "5c3762ee-7a24-4c11-8683-dee074c4065b",
+     "artifactType": "Person",
+     "commentId": 13216821,
+     "targetId": "5c3762ee-7a24-4c11-8683-dee074c4065b"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-08-04T10:33:22.607Z",
+   "renderedText": "",
+   "text": "<div>Marking as UAT Tested </div><div>No testing required here. </div><div>cc <a href=\"#\" data-vss-mention=\"version:2.0,79b29976-1731-46e9-9203-26adab401658\">@parul sharma2</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,5c3762ee-7a24-4c11-8683-dee074c4065b\">@mohit arora</a> </div>",
+   "version": 1,
+   "workItemId": 78423
+  },
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-07-29T05:28:21.467Z",
+   "format": "html",
+   "id": 13204444,
+   "mentions": [
+    {
+     "artifactId": "52eea2dd-e51d-4a58-9386-fe559b6f1d9f",
+     "artifactType": "Person",
+     "commentId": 13204444,
+     "targetId": "52eea2dd-e51d-4a58-9386-fe559b6f1d9f"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-07-29T05:28:21.467Z",
+   "renderedText": "",
+   "text": "<div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;\"><span style=\"box-sizing:border-box;\"><span tabindex=0 class=\"mention-preview-person font-weight-heavy cursor-pointer\" data-rendered-mention=people style=\"box-sizing:border-box;font-weight:bold;cursor:pointer;color:rgb(16, 110, 190);background-color:rgb(244, 244, 244);\">@Sudhir Mittal <a href=\"#\" data-vss-mention=\"version:2.0,52eea2dd-e51d-4a58-9386-fe559b6f1d9f\">@Mitali Gandhi</a> </span></span>&nbsp;Marked RFT after Code Freeze so it will not be part of this release. </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;\">cc<span>&nbsp;</span><span style=\"box-sizing:border-box;\"><span tabindex=0 class=\"mention-preview-person font-weight-heavy cursor-pointer\" data-rendered-mention=people style=\"box-sizing:border-box;font-weight:bold;cursor:pointer;color:rgb(16, 110, 190);background-color:rgb(244, 244, 244);\">@parul sharma2</span></span> </div><br> </div>",
+   "version": 1,
+   "workItemId": 78423
+  }
+ ],
+ "fetched_at": "2026-12-04T18:31:04.689Z"
+}

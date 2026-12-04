@@ -1,0 +1,1352 @@
+{
+ "item": {
+  "fields": {
+   "Custom.AccountLead": "Haripriya",
+   "Custom.Businessowner": {
+    "identity": "person-5de8e13c"
+   },
+   "Custom.CRCategory": "Operations",
+   "Custom.CRImpact": "Compliance and Process Improvement",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.EmergencyCR": "Yes",
+   "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+   "Custom.Groomedon": "2026-02-19T10:12:00Z",
+   "Custom.Module": "Claims",
+   "Custom.PartnerName": "Insurer",
+   "Custom.ProdOwner": {
+    "identity": "person-e30067f5"
+   },
+   "Custom.QAOwner": {
+    "identity": "person-f46ed1bf"
+   },
+   "Custom.Source": "Backend",
+   "Custom.StackRanking": "1",
+   "Custom.TypeofCR": "Insurer",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Custom.WorkInvolved": "Backend Only",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-03-26T06:34:56.303Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Risk": "1 - High",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-03-26T06:34:56.303Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-f46ed1bf"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-1eac4ce3"
+   },
+   "System.AuthorizedDate": "2026-09-17T13:39:54.97Z",
+   "System.ChangedBy": {
+    "identity": "person-1eac4ce3"
+   },
+   "System.ChangedDate": "2026-09-17T13:39:54.97Z",
+   "System.CommentCount": 4,
+   "System.CreatedBy": {
+    "identity": "person-dbe13a85"
+   },
+   "System.CreatedDate": "2026-03-09T09:00:09Z",
+   "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+   "System.Id": 57405,
+   "System.IterationId": 367,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 3C",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 90,
+   "System.PersonId": 277194781,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+   "System.Watermark": 945258,
+   "System.WorkItemType": "User Story",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+   "WEF_588C6349A4524739B2011B30C2D6B08B_System.ExtensionMarker": false
+  },
+  "id": 57405,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Sudhir Mittal mentioned work item #57403 in #57404",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Child"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Forward"
+   },
+   {
+    "attributes": {
+     "comment": "Sudhir Mittal mentioned work item #57403 in #57405",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Sudhir Mittal mentioned work item #57403 in #57405",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Child"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Forward"
+   },
+   {
+    "attributes": {
+     "comment": "Sudhir Mittal mentioned work item #54825 in #57403",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Sudhir Mittal mentioned work item #57403 in #57404",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-03-20T04:59:35.833Z",
+     "id": 18529390,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-03-20T04:59:35.833Z",
+     "resourceModifiedDate": "2026-03-20T04:59:35.833Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-03-13T10:45:57.44Z",
+     "id": 18501852,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-03-13T10:45:57.44Z",
+     "resourceModifiedDate": "2026-03-13T10:45:57.44Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-03-09T09:00:09Z",
+     "id": 18480698,
+     "name": "Re_ EMERGENCY CR _ USER STORY 54825_ Critical_ Addition of New Fields in Claims Web Services – Development & UAT Timelines for Compliance  - Outlook.pdf",
+     "resourceCreatedDate": "2026-03-09T08:59:39.02Z",
+     "resourceModifiedDate": "2026-03-09T08:59:39.02Z",
+     "resourceSize": 1562387,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 12894491,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-09T09:00:09Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.ChangedDate": "2026-03-09T09:00:09Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.History": "Copied with all attachments and links from #57403",
+    "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-09T09:00:09Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-03-10T09:11:05.82Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-09T09:00:09Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-03-10T09:11:16.78Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-09T09:00:09Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-10T09:45:48.287Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-13T08:39:56.477Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-13T10:45:57.44Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-13T10:46:09.043Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-13T10:46:09.043Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T05:55:32.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-16T05:55:32.35Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-18T05:47:44.37Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-18T05:47:44.37Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12914519,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-18T05:47:44.37Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-18T05:48:51.77Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine in UAT, Please move the same changes to stage server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Change Request",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-18T05:47:44.37Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-20T04:59:35.833Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-18T05:47:44.37Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c035bf11"
+    },
+    "System.ChangedDate": "2026-03-22T12:04:08.62Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12928467,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-25T05:46:21.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-25T05:46:21.573Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; As discussed this changes should be mandatory only for United India insurance and Its working fine in stage environment, Please move the same changes to prod server. </div><div><br> </div><div>PA no -BLR-1025-PA-0025985 </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12931339,
+    "version": 1
+   },
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-25T05:46:21.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-26T06:34:53.603Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.History": "<div>Went live on 25-03-2025</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-26T06:34:56.303Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-26T06:34:56.303Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-26T06:34:56.303Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.AccountLead": "Haripriya",
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.CRCategory": "Operations",
+    "Custom.CRImpact": "Compliance and Process Improvement",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.EmergencyCR": "Yes",
+    "Custom.EstimatedImpact": "This specific is mandatory for every upload in insurer portal through API",
+    "Custom.Groomedon": "2026-02-19T10:12:00Z",
+    "Custom.Module": "Claims",
+    "Custom.PartnerName": "Insurer",
+    "Custom.ProdOwner": {
+     "identity": "person-e30067f5"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-f46ed1bf"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StackRanking": "1",
+    "Custom.TypeofCR": "Insurer",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Backend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is avaialble in the general screeen should be made mandatory for the OPS team to capture the same.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-13T08:39:56.477Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-26T06:34:56.303Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Risk": "1 - High",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-26T06:34:56.303Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eac4ce3"
+    },
+    "System.ChangedDate": "2026-09-17T13:39:54.97Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-dbe13a85"
+    },
+    "System.CreatedDate": "2026-03-09T09:00:09Z",
+    "System.Description": "<div><span style=\"display:inline !important;\">As per the mail received from UIIC HO, treating doctors name is mandatory for any repudiation or settlement of the claims. Field which is available in the general screen should be made mandatory for the OPS team to capture the same. Please find the requirement and to be solution</span><br> </div><div><span style=\"display:inline !important;\"><br></span> </div><div><span style=\"display:inline !important;\"><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><p style=\"margin:0in;text-align:left;font-family:Aptos, sans-serif;font-size:12pt;\"><span style=\"font-size:11pt;margin:0px;color:black;\">To meet the immediate requirement for United India Insurance (UIIC), we propose hard-coding the&nbsp;<b>Treating Doctor’s Name</b>&nbsp;as a mandatory field. The functional requirements are as follows:</span> </p> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=1 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Scope:</b>&nbsp;The field must be mandatory for all&nbsp;<b>Preauth</b>&nbsp;and&nbsp;<b>Claims</b>&nbsp;subtypes.</span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=2 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Validation Logic:</b>&nbsp;A hard stop must trigger during the &quot;Save&quot; action on the General Page for Preauth, Main Hospitalization, and Pre/Post-Hospitalization claims. If the field is empty, the system must prevent saving and display the error message:&nbsp;<b>&quot;Treating Doctor's Name is required.&quot; Only for UIIC related claims and preauth</b></span> </li> </ol> </div><div style=\"font-size:15px;margin:12pt 0px;color:rgb(36, 36, 36);\"><ol start=3 style=\"margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Preauth to Claim):</b>&nbsp;The &quot;Treating Doctor’s Name&quot; captured during the Preauth stage must automatically carry forward to the Network Claim. - For All Insurer</span> </li> </ol> </div><div style=\"margin:12pt 0px;\"><ol start=4 style=\"color:rgb(36, 36, 36);font-size:15px;margin-bottom:0in;text-align:left;flex-direction:column;display:flex;\"><li style=\"font-family:Aptos, sans-serif;font-size:12pt;color:black;align-self:start;margin:0in;\"><span style=\"font-size:11pt;margin:0px;\"><b>Data Inheritance (Main to Pre-Post):</b>&nbsp;The name captured in the Main Claim (Network or Member) must automatically carry forward to all associated Pre-Post Hospitalization claims. For All Insurers</span> </li> </ol><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock Screen 1 - Claims level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\">Mock screen 2 - Preauth level</span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><img src=\"[internal-url]\" alt=Image><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div><div style=\"\"><font face=\"Aptos, sans-serif\"><span style=\"font-size:14.6667px;\"><br></span></font> </div> </div><br></span> </div><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "4A-Grooming; DOMESTIC CHANGE MANAGEMENT; Solution_SOG",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctor name to be made mandatory in general screen_ Claims and Preauth_UIIC - Preauth - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 57405,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2026-03-26T06:34:53.603Z",
+   "format": "html",
+   "id": 12931339,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2026-03-26T06:34:53.603Z",
+   "renderedText": "",
+   "text": "<div>Went live on 25-03-2025</div>",
+   "version": 1,
+   "workItemId": 57405
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2026-03-25T05:46:21.573Z",
+   "format": "html",
+   "id": 12928467,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12928467,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2026-03-25T05:46:21.573Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; As discussed this changes should be mandatory only for United India insurance and Its working fine in stage environment, Please move the same changes to prod server. </div><div><br> </div><div>PA no -BLR-1025-PA-0025985 </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 57405
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2026-03-18T05:48:51.77Z",
+   "format": "html",
+   "id": 12914519,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12914519,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2026-03-18T05:48:51.77Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine in UAT, Please move the same changes to stage server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 57405
+  },
+  {
+   "createdBy": {
+    "identity": "person-dbe13a85"
+   },
+   "createdDate": "2026-03-09T09:00:09Z",
+   "format": "html",
+   "id": 12894491,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-dbe13a85"
+   },
+   "modifiedDate": "2026-03-09T09:00:09Z",
+   "renderedText": "",
+   "text": "Copied with all attachments and links from #57403",
+   "version": 1,
+   "workItemId": 57405
+  }
+ ],
+ "fetched_at": "2026-12-04T18:24:36.274Z"
+}

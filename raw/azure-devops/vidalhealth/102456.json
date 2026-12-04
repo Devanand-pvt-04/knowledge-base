@@ -1,0 +1,627 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 13492058,
+   "version": 1
+  },
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Fixed table refresh after delete </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>Working as expected&nbsp; </div>",
+   "Custom.RFTDate": "2026-11-16T09:07:51.557Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T09:08:13.52Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T10:01:08.62Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-894af863"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.AuthorizedDate": "2026-11-25T11:21:09.04Z",
+   "System.ChangedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-894af863"
+   },
+   "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+   "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "System.Id": 102456,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.Parent": 68273,
+   "System.PersonId": 282621650,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 10,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+   "System.Watermark": 1087815,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 102456,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-13T10:44:23.733Z",
+     "id": 19546702,
+     "name": "ICD delete bug.mp4",
+     "resourceCreatedDate": "2026-11-13T10:44:09.287Z",
+     "resourceModifiedDate": "2026-11-13T10:44:09.287Z",
+     "resourceSize": 17246130,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-16T09:08:25.693Z",
+     "id": 19553799,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-16T09:08:25.693Z",
+     "resourceModifiedDate": "2026-11-16T09:08:25.693Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 10
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:44:23.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-11-13T10:44:23.733Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13458060,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:44:23.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-13T13:50:44.49Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><span style=\"font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(33, 37, 43);display:inline !important;\">After deleting a PED, the table keeps showing the deleted row. DeletePedDtls returns SUCCESS and the Medical/View call that follows returns a pedList without that row (e.g. delete |13808|Y| on pre-auth 6382638, and View returns only 13551, 7257900 and 7257901). So the data is correct, but the PED table is not re-rendered with the refetched list; it only updates after the popup is closed and reopened.\nPlease check how the table gets its data in use-medical-details-schema.tsx. The table element id is `datatable-${medicalDetails?.pedList}` and always resolves to datatable-[object Object], and the form builder memoizes its rendered content with serialize(uiSchema). It may be reusing a stale table. Please make the id depend on the actual rows, or set the list from the refetch result.</span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 2
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13463255,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:44:23.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T06:58:25.717Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,5b8ef1fe-03e5-65d5-8f52-34de219a4e94\">@Ankush Varute</a>&nbsp;Unable to repro this, can you check once </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed table refresh after delete </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T09:07:51.557Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T09:08:13.52Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed table refresh after delete </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T09:07:51.557Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T09:08:25.693Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed table refresh after delete </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T09:07:51.557Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-16T09:57:09.81Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed table refresh after delete </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T09:07:51.557Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-16T09:57:19.967Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed table refresh after delete </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T09:07:51.557Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T05:18:35.44Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-11-18T05:18:35.44Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed table refresh after delete </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>Working as expected&nbsp; </div>",
+    "Custom.RFTDate": "2026-11-16T09:07:51.557Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T10:01:08.62Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-11-18T10:01:08.62Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492058,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed table refresh after delete </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>Working as expected&nbsp; </div>",
+    "Custom.RFTDate": "2026-11-16T09:07:51.557Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T09:08:13.52Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T10:01:08.62Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><strong>Description:</strong><br> </div><div>\nWhen a PED is deleted from the Pre-existing Diseases table in PA Medical Details, the <strong>“Deleted”</strong> success message appears, but the row stays in the table. It disappears only after the user leaves the Medical Details popup and opens it again. The table doesn’t refresh after a delete.<br><br><p dir=ltr><strong>Steps to Reproduce:</strong> </p><ol dir=ltr><li>Open Pre-Auth <strong>BLR-1126-PA-0021174</strong> and go to the <strong>Medical</strong> tab. </li><li>Click <strong>Medical Details</strong> and scroll to <strong>Pre-existing Diseases</strong>. </li><li>Click the <strong>Delete (bin)</strong> icon on any PED row. </li><li>Check the table after the “Deleted” message appears. </li><li>Close Medical Details, go back to the Medical screen, and open Medical Details again. </li> </ol><p dir=ltr><strong>Expected Result:</strong> </p><ul dir=ltr><li>Right after the “Deleted” message, the row is <strong>removed from the table straight away</strong>, without reopening the screen. </li> </ul><p dir=ltr><strong>Actual Result:</strong> </p><ul dir=ltr><li>The “Deleted” message appears, but the row <strong>is still in the table</strong>. </li><li>The row disappears only after going back to the Medical screen and reopening Medical Details. </li> </ul>Screen recording added for your reference&nbsp; </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:44:23.733Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] PA Medical Details: a deleted PED still shows in the Pre-existing Diseases table after the “Deleted” message, until the Medical screen is reopened",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102456,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:09.04Z",
+   "format": "html",
+   "id": 13492058,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:09.04Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 102456
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-11-16T06:58:25.717Z",
+   "format": "html",
+   "id": 13463255,
+   "mentions": [
+    {
+     "artifactId": "5b8ef1fe-03e5-65d5-8f52-34de219a4e94",
+     "artifactType": "Person",
+     "commentId": 13463255,
+     "targetId": "5b8ef1fe-03e5-65d5-8f52-34de219a4e94"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-11-16T06:58:25.717Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,5b8ef1fe-03e5-65d5-8f52-34de219a4e94\">@Ankush Varute</a>&nbsp;Unable to repro this, can you check once </div>",
+   "version": 1,
+   "workItemId": 102456
+  },
+  {
+   "createdBy": {
+    "identity": "person-e7fefcc9"
+   },
+   "createdDate": "2026-11-13T13:50:44.49Z",
+   "format": "html",
+   "id": 13458060,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13458060,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e7fefcc9"
+   },
+   "modifiedDate": "2026-11-13T13:50:44.49Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><span style=\"font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(33, 37, 43);display:inline !important;\">After deleting a PED, the table keeps showing the deleted row. DeletePedDtls returns SUCCESS and the Medical/View call that follows returns a pedList without that row (e.g. delete |13808|Y| on pre-auth 6382638, and View returns only 13551, 7257900 and 7257901). So the data is correct, but the PED table is not re-rendered with the refetched list; it only updates after the popup is closed and reopened.\nPlease check how the table gets its data in use-medical-details-schema.tsx. The table element id is `datatable-${medicalDetails?.pedList}` and always resolves to datatable-[object Object], and the form builder memoizes its rendered content with serialize(uiSchema). It may be reusing a stale table. Please make the id depend on the actual rows, or set the list from the refetch result.</span> </div>",
+   "version": 1,
+   "workItemId": 102456
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:53.515Z"
+}

@@ -1,0 +1,2127 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>NA </div>",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-12-09T04:50:45.92Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-12-09T04:50:45.92Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-2eddfe22"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-2eddfe22"
+   },
+   "System.AuthorizedDate": "2025-12-09T04:50:45.92Z",
+   "System.ChangedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "System.ChangedDate": "2025-12-09T04:50:45.92Z",
+   "System.CommentCount": 7,
+   "System.CreatedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+   "System.Id": 43686,
+   "System.IterationId": 297,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 12C",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 42821,
+   "System.PersonId": 282285208,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 38,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+   "System.Watermark": 472975,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 43686,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-25T08:49:14.597Z",
+     "id": 18079795,
+     "name": "Bug-43686_History&AlertTabs_Verified.mp4",
+     "resourceCreatedDate": "2025-11-25T08:49:12.613Z",
+     "resourceModifiedDate": "2025-11-25T08:49:12.613Z",
+     "resourceSize": 43754794,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-20T16:26:13.03Z",
+     "id": 18065717,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-11-20T16:26:13.03Z",
+     "resourceModifiedDate": "2025-11-20T16:26:13.03Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-25T08:40:01.933Z",
+     "id": 18079643,
+     "name": "Bug-43686_GeneralTab_Verified.mp4",
+     "resourceCreatedDate": "2025-11-25T08:38:33.327Z",
+     "resourceModifiedDate": "2025-11-25T08:38:33.327Z",
+     "resourceSize": 34266001,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-25T08:40:19.683Z",
+     "id": 18079645,
+     "name": "Bug-43686_MedicalTab_Verified.mp4",
+     "resourceCreatedDate": "2025-11-25T08:40:14Z",
+     "resourceModifiedDate": "2025-11-25T08:40:14Z",
+     "resourceSize": 45784131,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-25T08:45:52.473Z",
+     "id": 18079787,
+     "name": "Bug-43686_SupportDocTab_Verified.mp4",
+     "resourceCreatedDate": "2025-11-25T08:45:50.743Z",
+     "resourceModifiedDate": "2025-11-25T08:45:50.743Z",
+     "resourceSize": 43449912,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-21T11:58:19.88Z",
+     "id": 18069970,
+     "name": "Bug-43686_General_Tab.mp4",
+     "resourceCreatedDate": "2025-11-21T11:57:05.373Z",
+     "resourceModifiedDate": "2025-11-21T11:57:05.373Z",
+     "resourceSize": 36955162,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-25T08:44:11.173Z",
+     "id": 18079780,
+     "name": "Bug-43686_RuleDataTab_Verified.mp4",
+     "resourceCreatedDate": "2025-11-25T08:43:58.48Z",
+     "resourceModifiedDate": "2025-11-25T08:43:58.48Z",
+     "resourceSize": 52270420,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-25T08:51:43.857Z",
+     "id": 18079802,
+     "name": "Bug-43686_ForReferneceNumber_Verified.mp4",
+     "resourceCreatedDate": "2025-11-25T08:51:40.623Z",
+     "resourceModifiedDate": "2025-11-25T08:51:40.623Z",
+     "resourceSize": 58406005,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-28T05:59:18.27Z",
+     "id": 18096905,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-11-28T05:59:18.27Z",
+     "resourceModifiedDate": "2025-11-28T05:59:18.27Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-21T11:58:35.693Z",
+     "id": 18069972,
+     "name": "Bug-43686_Medical_Tab.mp4",
+     "resourceCreatedDate": "2025-11-21T11:58:32.307Z",
+     "resourceModifiedDate": "2025-11-21T11:58:32.307Z",
+     "resourceSize": 40501257,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-25T08:47:34.753Z",
+     "id": 18079791,
+     "name": "Bug-43686_authorizationTab_Verified.mp4",
+     "resourceCreatedDate": "2025-11-25T08:47:32.66Z",
+     "resourceModifiedDate": "2025-11-25T08:47:32.66Z",
+     "resourceSize": 45143700,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-25T08:42:02.677Z",
+     "id": 18079773,
+     "name": "Bug-43686_TariffTab_Verified.mp4",
+     "resourceCreatedDate": "2025-11-25T08:41:57.367Z",
+     "resourceModifiedDate": "2025-11-25T08:41:57.367Z",
+     "resourceSize": 46339108,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-21T09:36:49.54Z",
+     "id": 18068719,
+     "name": "Bug-43686_Still_FacingIssue.mp4",
+     "resourceCreatedDate": "2025-11-21T09:35:51.863Z",
+     "resourceModifiedDate": "2025-11-21T09:35:51.863Z",
+     "resourceSize": 50459400,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   }
+  ],
+  "rev": 38
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-18T07:32:17.063Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Active Tab Not Passed When Opening Enigma from V2 Pre-Auth Rewrite",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-18T07:33:22.013Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Active Tab Not Passed When Opening Enigma from V2 Pre-Auth Rewrite",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-18T07:33:41.3Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-11-19T00:53:47.457Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-19T09:28:49.39Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedDate": "2025-11-20T04:58:13.117Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12683709,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-20T05:29:37.153Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><a href=\"#\" data-vss-mention=\"version:2.0,392bc795-3a4f-624a-812b-b7effc8d82db\">@vineet singh8</a>&nbsp;Getting the active_tab value as blank in the CopiletDtls response, can you check this </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12685398,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedDate": "2025-11-20T13:26:18.957Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;We are not getting activeLink from V4 preauth in payload:<br><img src=\"[internal-url]\" alt=Image><br></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T07:32:17.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedDate": "2025-11-20T13:26:23.893Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-20T16:09:56.933Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-20T16:26:06.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-20T16:26:06.29Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-20T16:26:06.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-20T16:26:13.03Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T06:56:50.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T06:56:50.29Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12687287,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T06:56:50.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T09:36:37.883Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Please check still facing issue PFA</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T09:36:49.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T09:36:49.54Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12687786,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T11:28:42.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-21T11:28:42.35Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,2d2eaebc-cf18-48d4-8615-a8c2c659bf1b\">@Aniket Pawar</a>&nbsp;the pipeline has been deployed on test, please check </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T11:56:13.743Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T11:56:13.743Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T11:56:13.743Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T11:58:19.88Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T11:56:13.743Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T11:58:35.693Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-24T04:44:52.91Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-24T04:44:52.91Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 20
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12689253,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-24T04:44:52.91Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-24T04:47:27.427Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; could you please check this issue on Enigma opening API is getting triggered twice</div><div><br><img src=\"[internal-url]\" alt=Image><br></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-24T04:44:52.91Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-24T04:47:57.31Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 22
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12689486,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-24T05:44:14.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-24T05:44:14.25Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,2d2eaebc-cf18-48d4-8615-a8c2c659bf1b\">@Aniket Pawar</a>&nbsp;Im not able to reproduce this on the same environment, can you check once<img src=\"[internal-url]\" alt=Image><br><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 23
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12692914,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-24T05:44:14.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T06:44:05.55Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; as discussed on call issue is reproducible assigning back please check&nbsp;</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 24
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T06:44:06.847Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T06:44:06.847Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 25
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:28:35.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-25T08:28:35.52Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 26
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:35:46.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:35:46.103Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 27
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:35:46.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:40:01.933Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 28
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:35:46.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:40:19.683Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 29
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:35:46.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:42:02.677Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 30
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:35:46.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:44:11.173Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 31
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:35:46.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:45:52.473Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 32
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:35:46.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:47:34.753Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 33
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:35:46.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:49:14.597Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 34
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:51:43.857Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-25T08:51:43.857Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 35
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:51:43.857Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2025-11-28T05:59:18.27Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 36
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-25T08:51:43.857Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-12-03T00:55:38.6Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 37
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled empty activeLink in enigma url api payload </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T16:09:56.933Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-12-09T04:50:45.92Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-09T04:50:45.92Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3><strong></strong> </h3><h3><strong>Steps to Reproduce:</strong> </h3><ol><li><p>Open Enigma via <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the results table, click on the <strong>Preauth Number</strong>. </p> </li><li><p>You will be redirected to the <strong>General</strong> tab. </p> </li><li><p>Now click on the <strong>Enigma icon</strong> from the header. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong><code>activeTab</code></strong> value is <strong>missing</strong> in the request header. </p> </li><li><p>When opening Enigma from any tab (General, Tariff, Medical, Billing, Support Docs), the system <strong>does not send the current tab name</strong>. </p> </li><li><p>Enigma behaves as if opened from a default tab instead of the actual active tab. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The request header should correctly include:<br><strong><code>activeTab: &lt;currentTabName&gt;</code></strong> </p> </li><li><p>Example </p> </li><ul><li><p>From Tariff → <code>activeTab: &quot;Tariff&quot;</code> </p> </li><li><p>From Medical → <code>activeTab: &quot;Medical&quot;</code> </p> </li><li><p>From Billing → <code>activeTab: &quot;Billing&quot;</code> </p> </li> </ul> </ul><div><font face=monospace>PFA<br><br></font> </div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-12-09T04:50:45.92Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T07:32:17.063Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - When opening Enigma through V2 Pre-Auth Rewrite, the activeTab value is not being passed in the request header.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43686,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 38
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-2eddfe22"
+   },
+   "createdDate": "2025-11-25T06:44:05.55Z",
+   "format": "html",
+   "id": 12692914,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12692914,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "modifiedDate": "2025-11-25T06:44:05.55Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; as discussed on call issue is reproducible assigning back please check&nbsp;</div>",
+   "version": 1,
+   "workItemId": 43686
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2025-11-24T05:44:14.25Z",
+   "format": "html",
+   "id": 12689486,
+   "mentions": [
+    {
+     "artifactId": "2d2eaebc-cf18-48d4-8615-a8c2c659bf1b",
+     "artifactType": "Person",
+     "commentId": 12689486,
+     "targetId": "2d2eaebc-cf18-48d4-8615-a8c2c659bf1b"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2025-11-24T05:44:14.25Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,2d2eaebc-cf18-48d4-8615-a8c2c659bf1b\">@Aniket Pawar</a>&nbsp;Im not able to reproduce this on the same environment, can you check once<img src=\"[internal-url]\" alt=Image><br><br> </div>",
+   "version": 1,
+   "workItemId": 43686
+  },
+  {
+   "createdBy": {
+    "identity": "person-2eddfe22"
+   },
+   "createdDate": "2025-11-24T04:47:27.427Z",
+   "format": "html",
+   "id": 12689253,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12689253,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "modifiedDate": "2025-11-24T04:47:27.427Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; could you please check this issue on Enigma opening API is getting triggered twice</div><div><br><img src=\"[internal-url]\" alt=Image><br></div>",
+   "version": 1,
+   "workItemId": 43686
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2025-11-21T11:28:42.35Z",
+   "format": "html",
+   "id": 12687786,
+   "mentions": [
+    {
+     "artifactId": "2d2eaebc-cf18-48d4-8615-a8c2c659bf1b",
+     "artifactType": "Person",
+     "commentId": 12687786,
+     "targetId": "2d2eaebc-cf18-48d4-8615-a8c2c659bf1b"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2025-11-21T11:28:42.35Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,2d2eaebc-cf18-48d4-8615-a8c2c659bf1b\">@Aniket Pawar</a>&nbsp;the pipeline has been deployed on test, please check </div>",
+   "version": 1,
+   "workItemId": 43686
+  },
+  {
+   "createdBy": {
+    "identity": "person-2eddfe22"
+   },
+   "createdDate": "2025-11-21T09:36:37.883Z",
+   "format": "html",
+   "id": 12687287,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12687287,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "modifiedDate": "2025-11-21T09:36:37.883Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Please check still facing issue PFA</div>",
+   "version": 1,
+   "workItemId": 43686
+  },
+  {
+   "createdBy": {
+    "identity": "person-b2f676d2"
+   },
+   "createdDate": "2025-11-20T13:26:18.957Z",
+   "format": "html",
+   "id": 12685398,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12685398,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-b2f676d2"
+   },
+   "modifiedDate": "2025-11-20T13:26:18.957Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;We are not getting activeLink from V4 preauth in payload:<br><img src=\"[internal-url]\" alt=Image><br></div>",
+   "version": 1,
+   "workItemId": 43686
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2025-11-20T05:29:37.153Z",
+   "format": "html",
+   "id": 12683709,
+   "mentions": [
+    {
+     "artifactId": "392bc795-3a4f-624a-812b-b7effc8d82db",
+     "artifactType": "Person",
+     "commentId": 12683709,
+     "targetId": "392bc795-3a4f-624a-812b-b7effc8d82db"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2025-11-20T05:29:37.153Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><a href=\"#\" data-vss-mention=\"version:2.0,392bc795-3a4f-624a-812b-b7effc8d82db\">@vineet singh8</a>&nbsp;Getting the active_tab value as blank in the CopiletDtls response, can you check this </div>",
+   "version": 1,
+   "workItemId": 43686
+  }
+ ],
+ "fetched_at": "2026-12-04T18:09:12.071Z"
+}

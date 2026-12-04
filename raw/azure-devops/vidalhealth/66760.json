@@ -1,0 +1,1018 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 13079697,
+   "version": 1
+  },
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>Received date formate is throwing internal server error in advance search. due to date formate issue </div>",
+   "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-06-03T05:56:01.603Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-06-03T05:56:01.603Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedDate": "2026-06-03T05:56:01.603Z",
+   "System.ChangedBy": {
+    "identity": "person-14e9e303"
+   },
+   "System.ChangedDate": "2026-06-03T05:56:01.603Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+   "System.History": "<div><span style=\"display:inline !important;\">Moved to prod on 06/03/2026. Hence I am closing this Bug.</span><br> </div>",
+   "System.Id": 66760,
+   "System.IterationId": 401,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 6A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 282478231,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 18,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "elk",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+   "System.Watermark": 752373,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 66760,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-05-28T09:38:02.967Z",
+     "id": 18817317,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-05-28T09:38:02.967Z",
+     "resourceModifiedDate": "2026-05-28T09:38:02.967Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-05-15T04:24:20.063Z",
+     "id": 18764856,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-05-15T04:24:20.063Z",
+     "resourceModifiedDate": "2026-05-15T04:24:20.063Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 18
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T11:13:38.133Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-05-14T11:13:38.133Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T11:13:38.133Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-05-14T11:13:59.75Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-14T11:14:06.957Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T11:14:06.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-05-14T11:14:06.957Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-14T11:14:06.957Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T11:14:06.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-05-14T11:26:18.71Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T11:44:47.6Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-05-14T11:44:47.6Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-15T04:24:02.233Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-15T04:24:20.063Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-15T04:24:42.15Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-15T04:24:42.15Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-15T04:24:42.15Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-15T04:24:57.96Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-15T04:24:42.15Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-41c99323"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-15T04:25:13.22Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-15T04:24:42.15Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-41c99323"
+    },
+    "System.ChangedDate": "2026-05-15T05:13:27.153Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-15T04:24:42.15Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-00938bdb"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-05-15T10:39:55.413Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-16T06:04:40.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-00938bdb"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00938bdb"
+    },
+    "System.ChangedDate": "2026-05-16T06:04:40.517Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13043688,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-16T06:04:40.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00938bdb"
+    },
+    "System.ChangedDate": "2026-05-18T04:36:46.583Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,93906e87-aa99-636d-ae36-98a176fc8bfc\">@Aishwarya P S Team Lead VHITPA</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a>&nbsp;<span>please check thoroughly through the FE where the </span><code dir=ltr><span>GetPreauthList</span></code><span> API gets called and confirm whether the flow is working as expected or not, as the bug was raised due to incorrect date format handling from the FE side.</span><span style=\"display:inline !important;\"></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-16T06:04:40.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-05-20T04:32:31.203Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13069258,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Received date formate is throwing internal server error in advance search. due to date formate issue </div>",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-28T06:49:11.1Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-28T06:49:11.1Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; working as expected in UAT. Kindly&nbsp; Approve the PR.<img src=\"[internal-url]\" alt=Image><img src=\"[internal-url]\" alt=Image><img src=\"[internal-url]\" alt=Image> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Received date formate is throwing internal server error in advance search. due to date formate issue </div>",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-28T06:49:11.1Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-28T09:38:02.967Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13079697,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed date format in advanced search api payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Received date formate is throwing internal server error in advance search. due to date formate issue </div>",
+    "Custom.RFTDate": "2026-05-15T04:24:25.8Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-15T04:24:02.233Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-06-03T05:56:01.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-03T05:56:01.603Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>Date was sending wrongly to DB date format has to send to BE/DB DD/MM/YYYY format now getting wrongly from FE </div><div><br> </div><div><div style=\"box-sizing:border-box;margin:0px 0px 8px;border-width:medium;border-style:none;border-color:currentcolor;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-01861: literal does not match format string ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_PREAUTHGENERAL&quot;, line 293 ORA-06512: at line 1 </div><br> </div><div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\"><br>curl --location '[internal-url]' \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">--header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'accept-language: en-US,en;q=0.9,en-IN;q=0.8' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'origin: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'priority: u=1, i' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;148&quot;, &quot;Microsoft Edge&quot;;v=&quot;148&quot;, &quot;Not/A)Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-dest: empty' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-mode: cors' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'sec-fetch-site: same-site' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-user-detail: {&quot;userId&quot;:&quot;SRAV88681&quot;,&quot;userSeqId&quot;:&quot;6729221221844997&quot;,&quot;legacyUserSeqId&quot;:375738,&quot;username&quot;:&quot;SRAV88681&quot;,&quot;name&quot;:&quot;SRAVANI PREAUTH&quot;,&quot;contactSequenceId&quot;:375738,&quot;roleSeqId&quot;:&quot;5924417498414085&quot;,&quot;branchName&quot;:&quot;BANGALORE&quot;,&quot;modules&quot;:[&quot;pre-authorization&quot;,&quot;claims&quot;,&quot;maintenance&quot;,&quot;preauth&quot;],&quot;loginType&quot;:&quot;VINGS&quot;,&quot;tokenFamily&quot;:&quot;5282f51d-5488-432d-8b5b-8e1b82350330&quot;,&quot;branchId&quot;:1,&quot;userMetadata&quot;:{&quot;userGroups&quot;:[&quot;1416&quot;,&quot;1415&quot;,&quot;1435&quot;],&quot;usersInsurerReviewLevel&quot;:&quot;N&quot;},&quot;email&quot;:&quot;[email]&quot;,&quot;mobile&quot;:&quot;7349642161&quot;,&quot;sub&quot;:&quot;SRAV88681&quot;,&quot;exp&quot;:1778220743,&quot;iat&quot;:1778218943}' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">--data '{<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedFromDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;disDate&quot;: &quot;2026-05-12T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;admiDate&quot;: &quot;2026-05-19T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;receivedToDate&quot;: &quot;2026-04-30T18:30:00.000Z&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate1&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;recievedDate2&quot;: &quot;01/05/2026&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortVar&quot;: &quot;PRE_AUTH_NUMBER&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;sortOrder&quot;: &quot;ASC&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;startNo&quot;: 1,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;endNo&quot;: 100<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"> </div><br> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-06-03T05:56:01.603Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-05-14T11:13:38.133Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moved to prod on 06/03/2026. Hence I am closing this Bug.</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth PreauthGeneralController#getPreauthList Date format issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 66760,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 18
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-06-03T05:56:01.603Z",
+   "format": "html",
+   "id": 13079697,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-06-03T05:56:01.603Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moved to prod on 06/03/2026. Hence I am closing this Bug.</span><br> </div>",
+   "version": 1,
+   "workItemId": 66760
+  },
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-05-28T06:49:11.1Z",
+   "format": "html",
+   "id": 13069258,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13069258,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-05-28T06:49:11.1Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; working as expected in UAT. Kindly&nbsp; Approve the PR.<img src=\"[internal-url]\" alt=Image><img src=\"[internal-url]\" alt=Image><img src=\"[internal-url]\" alt=Image> </div>",
+   "version": 1,
+   "workItemId": 66760
+  },
+  {
+   "createdBy": {
+    "identity": "person-00938bdb"
+   },
+   "createdDate": "2026-05-18T04:36:46.583Z",
+   "format": "html",
+   "id": 13043688,
+   "mentions": [
+    {
+     "artifactId": "93906e87-aa99-636d-ae36-98a176fc8bfc",
+     "artifactType": "Person",
+     "commentId": 13043688,
+     "targetId": "93906e87-aa99-636d-ae36-98a176fc8bfc"
+    },
+    {
+     "artifactId": "92d4155c-c696-616f-abbf-13627ca703d7",
+     "artifactType": "Person",
+     "commentId": 13043688,
+     "targetId": "92d4155c-c696-616f-abbf-13627ca703d7"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-00938bdb"
+   },
+   "modifiedDate": "2026-05-18T04:36:46.583Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,93906e87-aa99-636d-ae36-98a176fc8bfc\">@Aishwarya P S Team Lead VHITPA</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a>&nbsp;<span>please check thoroughly through the FE where the </span><code dir=ltr><span>GetPreauthList</span></code><span> API gets called and confirm whether the flow is working as expected or not, as the bug was raised due to incorrect date format handling from the FE side.</span><span style=\"display:inline !important;\"></span> </div>",
+   "version": 1,
+   "workItemId": 66760
+  }
+ ],
+ "fetched_at": "2026-12-04T18:27:42.031Z"
+}

@@ -1,0 +1,391 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>this is valid </div>",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.ResolvedBy": {
+    "identity": "person-59ea4157"
+   },
+   "Microsoft.VSTS.Common.ResolvedDate": "2026-10-29T09:21:21.79Z",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T09:21:21.79Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>1) config/ convalescence-benefits&nbsp; api -&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre><br>response :&nbsp;<br>{<br><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insConvBenfSeqId&quot;: 343,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 4205,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;sADF&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;Daf&quot;,<br> </div><div>&nbsp; &nbsp; &quot;noOfTimes&quot;: 1,<br> </div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 2,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceAmount&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_33c66177-6c12-4130-a85c-2447b60df28a&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;3a0ca68869cc9d21a0a5f1902ad6c4f7&quot;<br> </div>}<br><br><br>Here&nbsp;<b style=\"box-sizing:border-box;\">schemeId should be return null instead of &quot;&quot;<br></b><br><br>2)&nbsp;<br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Content-Type: application/json' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;, &quot;Google Chrome&quot;;v=&quot;156&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-calling-source: V4ADMINISTRATION' \\<br></div><span>&nbsp; --data-raw '{&quot;prodPolicySeqId&quot;:1678206,&quot;planName&quot;:&quot;qwer&quot;,&quot;planCode&quot;:&quot;wqer&quot;,&quot;noOfTimes&quot;:2,&quot;schemeId&quot;:&quot;wreq&quot;,&quot;fromAge&quot;:1,&quot;toAge&quot;:2,&quot;convalescenceAmount&quot;:2,&quot;convalescenceSumInsuredPercentage&quot;:2,&quot;convalescenceDays&quot;:2}'<br></span></code></pre><br>response :&nbsp;<br>&nbsp;{<br>\n&nbsp;&nbsp;&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;message&quot;: &quot;plan exists with same age band&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;type&quot;: &quot;UNPROCESSABLE_ENTITY&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;trans_id&quot;: &quot;T_ID_0ce8a55d-5e84-4331-adb0-719d3f6cbd7d&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;successful&quot;: false,<br>\n&nbsp;&nbsp;&nbsp; &quot;otel_trace&quot;: &quot;3b5fcaa71e4ae16057ec20d3571d9f9f&quot;<br>\n}<br><br>this api getting&nbsp;<span style=\"display:inline !important;\"><b>UNPROCESSABLE_ENTITY 422 instead of 400</b></span><br><br><br><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:05:38.647Z",
+   "System.ChangedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.ChangedDate": "2026-11-30T11:05:38.647Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-10-28T09:36:21.3Z",
+   "System.Id": 98024,
+   "System.IterationId": 505,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Oct",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 92718,
+   "System.PersonId": 282436683,
+   "System.Reason": "Moved to state Rejected",
+   "System.Rev": 7,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Rejected",
+   "System.Tags": "Admin Modernization; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || Configure Convalescence Benefit || In config/convalescence-benefits api, schemeId field value are getting blank instead of null",
+   "System.Watermark": 1100969,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 98024,
+  "multilineFieldsFormat": {
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   }
+  ],
+  "rev": 7
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-28T09:36:21.3Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>1) config/ convalescence-benefits&nbsp; api -&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre><br>response :&nbsp;<br>{<br><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insConvBenfSeqId&quot;: 343,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 4205,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;sADF&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;Daf&quot;,<br> </div><div>&nbsp; &nbsp; &quot;noOfTimes&quot;: 1,<br> </div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 2,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceAmount&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_33c66177-6c12-4130-a85c-2447b60df28a&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;3a0ca68869cc9d21a0a5f1902ad6c4f7&quot;<br> </div>}<br><br><br>Here&nbsp;<b style=\"box-sizing:border-box;\">schemeId should be return null instead of &quot;&quot;<br></b><br><br>2)&nbsp;<br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Content-Type: application/json' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;, &quot;Google Chrome&quot;;v=&quot;156&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-calling-source: V4ADMINISTRATION' \\<br></div><span>&nbsp; --data-raw '{&quot;prodPolicySeqId&quot;:1678206,&quot;planName&quot;:&quot;qwer&quot;,&quot;planCode&quot;:&quot;wqer&quot;,&quot;noOfTimes&quot;:2,&quot;schemeId&quot;:&quot;wreq&quot;,&quot;fromAge&quot;:1,&quot;toAge&quot;:2,&quot;convalescenceAmount&quot;:2,&quot;convalescenceSumInsuredPercentage&quot;:2,&quot;convalescenceDays&quot;:2}'<br></span></code></pre><br>response :&nbsp;<br>&nbsp;{<br>\n&nbsp;&nbsp;&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;message&quot;: &quot;plan exists with same age band&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;type&quot;: &quot;UNPROCESSABLE_ENTITY&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;trans_id&quot;: &quot;T_ID_0ce8a55d-5e84-4331-adb0-719d3f6cbd7d&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;successful&quot;: false,<br>\n&nbsp;&nbsp;&nbsp; &quot;otel_trace&quot;: &quot;3b5fcaa71e4ae16057ec20d3571d9f9f&quot;<br>\n}<br><br>this api getting&nbsp;<span style=\"display:inline !important;\"><b>UNPROCESSABLE_ENTITY 422 instead of 400</b></span><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-28T09:36:21.3Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-28T09:36:21.3Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Convalescence Benefit || In config/convalescence-benefits api, schemeId field value are getting blank instead of null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98024,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-28T09:36:21.3Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>1) config/ convalescence-benefits&nbsp; api -&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre><br>response :&nbsp;<br>{<br><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insConvBenfSeqId&quot;: 343,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 4205,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;sADF&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;Daf&quot;,<br> </div><div>&nbsp; &nbsp; &quot;noOfTimes&quot;: 1,<br> </div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 2,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceAmount&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_33c66177-6c12-4130-a85c-2447b60df28a&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;3a0ca68869cc9d21a0a5f1902ad6c4f7&quot;<br> </div>}<br><br><br>Here&nbsp;<b style=\"box-sizing:border-box;\">schemeId should be return null instead of &quot;&quot;<br></b><br><br>2)&nbsp;<br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Content-Type: application/json' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;, &quot;Google Chrome&quot;;v=&quot;156&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-calling-source: V4ADMINISTRATION' \\<br></div><span>&nbsp; --data-raw '{&quot;prodPolicySeqId&quot;:1678206,&quot;planName&quot;:&quot;qwer&quot;,&quot;planCode&quot;:&quot;wqer&quot;,&quot;noOfTimes&quot;:2,&quot;schemeId&quot;:&quot;wreq&quot;,&quot;fromAge&quot;:1,&quot;toAge&quot;:2,&quot;convalescenceAmount&quot;:2,&quot;convalescenceSumInsuredPercentage&quot;:2,&quot;convalescenceDays&quot;:2}'<br></span></code></pre><br>response :&nbsp;<br>&nbsp;{<br>\n&nbsp;&nbsp;&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;message&quot;: &quot;plan exists with same age band&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;type&quot;: &quot;UNPROCESSABLE_ENTITY&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;trans_id&quot;: &quot;T_ID_0ce8a55d-5e84-4331-adb0-719d3f6cbd7d&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;successful&quot;: false,<br>\n&nbsp;&nbsp;&nbsp; &quot;otel_trace&quot;: &quot;3b5fcaa71e4ae16057ec20d3571d9f9f&quot;<br>\n}<br><br>this api getting&nbsp;<span style=\"display:inline !important;\"><b>UNPROCESSABLE_ENTITY 422 instead of 400</b></span><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedDate": "2026-10-29T06:58:42.853Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-28T09:36:21.3Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Convalescence Benefit || In config/convalescence-benefits api, schemeId field value are getting blank instead of null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98024,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13422492,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-28T09:36:21.3Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>1) config/ convalescence-benefits&nbsp; api -&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre><br>response :&nbsp;<br>{<br><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insConvBenfSeqId&quot;: 343,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 4205,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;sADF&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;Daf&quot;,<br> </div><div>&nbsp; &nbsp; &quot;noOfTimes&quot;: 1,<br> </div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 2,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceAmount&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_33c66177-6c12-4130-a85c-2447b60df28a&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;3a0ca68869cc9d21a0a5f1902ad6c4f7&quot;<br> </div>}<br><br><br>Here&nbsp;<b style=\"box-sizing:border-box;\">schemeId should be return null instead of &quot;&quot;<br></b><br><br>2)&nbsp;<br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Content-Type: application/json' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;, &quot;Google Chrome&quot;;v=&quot;156&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-calling-source: V4ADMINISTRATION' \\<br></div><span>&nbsp; --data-raw '{&quot;prodPolicySeqId&quot;:1678206,&quot;planName&quot;:&quot;qwer&quot;,&quot;planCode&quot;:&quot;wqer&quot;,&quot;noOfTimes&quot;:2,&quot;schemeId&quot;:&quot;wreq&quot;,&quot;fromAge&quot;:1,&quot;toAge&quot;:2,&quot;convalescenceAmount&quot;:2,&quot;convalescenceSumInsuredPercentage&quot;:2,&quot;convalescenceDays&quot;:2}'<br></span></code></pre><br>response :&nbsp;<br>&nbsp;{<br>\n&nbsp;&nbsp;&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;message&quot;: &quot;plan exists with same age band&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;type&quot;: &quot;UNPROCESSABLE_ENTITY&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;trans_id&quot;: &quot;T_ID_0ce8a55d-5e84-4331-adb0-719d3f6cbd7d&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;successful&quot;: false,<br>\n&nbsp;&nbsp;&nbsp; &quot;otel_trace&quot;: &quot;3b5fcaa71e4ae16057ec20d3571d9f9f&quot;<br>\n}<br><br>this api getting&nbsp;<span style=\"display:inline !important;\"><b>UNPROCESSABLE_ENTITY 422 instead of 400</b></span><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-29T08:31:59.783Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-28T09:36:21.3Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Convalescence Benefit || In config/convalescence-benefits api, schemeId field value are getting blank instead of null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98024,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-28T09:36:21.3Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>1) config/ convalescence-benefits&nbsp; api -&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre><br>response :&nbsp;<br>{<br><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insConvBenfSeqId&quot;: 343,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 4205,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;sADF&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;Daf&quot;,<br> </div><div>&nbsp; &nbsp; &quot;noOfTimes&quot;: 1,<br> </div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 2,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceAmount&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_33c66177-6c12-4130-a85c-2447b60df28a&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;3a0ca68869cc9d21a0a5f1902ad6c4f7&quot;<br> </div>}<br><br><br>Here&nbsp;<b style=\"box-sizing:border-box;\">schemeId should be return null instead of &quot;&quot;<br></b><br><br>2)&nbsp;<br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Content-Type: application/json' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;, &quot;Google Chrome&quot;;v=&quot;156&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-calling-source: V4ADMINISTRATION' \\<br></div><span>&nbsp; --data-raw '{&quot;prodPolicySeqId&quot;:1678206,&quot;planName&quot;:&quot;qwer&quot;,&quot;planCode&quot;:&quot;wqer&quot;,&quot;noOfTimes&quot;:2,&quot;schemeId&quot;:&quot;wreq&quot;,&quot;fromAge&quot;:1,&quot;toAge&quot;:2,&quot;convalescenceAmount&quot;:2,&quot;convalescenceSumInsuredPercentage&quot;:2,&quot;convalescenceDays&quot;:2}'<br></span></code></pre><br>response :&nbsp;<br>&nbsp;{<br>\n&nbsp;&nbsp;&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;message&quot;: &quot;plan exists with same age band&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;type&quot;: &quot;UNPROCESSABLE_ENTITY&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;trans_id&quot;: &quot;T_ID_0ce8a55d-5e84-4331-adb0-719d3f6cbd7d&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;successful&quot;: false,<br>\n&nbsp;&nbsp;&nbsp; &quot;otel_trace&quot;: &quot;3b5fcaa71e4ae16057ec20d3571d9f9f&quot;<br>\n}<br><br>this api getting&nbsp;<span style=\"display:inline !important;\"><b>UNPROCESSABLE_ENTITY 422 instead of 400</b></span><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-29T08:35:37.073Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-28T09:36:21.3Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Convalescence Benefit || In config/convalescence-benefits api, schemeId field value are getting blank instead of null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98024,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13422492,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-28T09:36:21.3Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>1) config/ convalescence-benefits&nbsp; api -&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre><br>response :&nbsp;<br>{<br><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insConvBenfSeqId&quot;: 343,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 4205,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;sADF&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;Daf&quot;,<br> </div><div>&nbsp; &nbsp; &quot;noOfTimes&quot;: 1,<br> </div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 2,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceAmount&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_33c66177-6c12-4130-a85c-2447b60df28a&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;3a0ca68869cc9d21a0a5f1902ad6c4f7&quot;<br> </div>}<br><br><br>Here&nbsp;<b style=\"box-sizing:border-box;\">schemeId should be return null instead of &quot;&quot;<br></b><br><br>2)&nbsp;<br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Content-Type: application/json' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;, &quot;Google Chrome&quot;;v=&quot;156&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-calling-source: V4ADMINISTRATION' \\<br></div><span>&nbsp; --data-raw '{&quot;prodPolicySeqId&quot;:1678206,&quot;planName&quot;:&quot;qwer&quot;,&quot;planCode&quot;:&quot;wqer&quot;,&quot;noOfTimes&quot;:2,&quot;schemeId&quot;:&quot;wreq&quot;,&quot;fromAge&quot;:1,&quot;toAge&quot;:2,&quot;convalescenceAmount&quot;:2,&quot;convalescenceSumInsuredPercentage&quot;:2,&quot;convalescenceDays&quot;:2}'<br></span></code></pre><br>response :&nbsp;<br>&nbsp;{<br>\n&nbsp;&nbsp;&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;message&quot;: &quot;plan exists with same age band&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;type&quot;: &quot;UNPROCESSABLE_ENTITY&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;trans_id&quot;: &quot;T_ID_0ce8a55d-5e84-4331-adb0-719d3f6cbd7d&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;successful&quot;: false,<br>\n&nbsp;&nbsp;&nbsp; &quot;otel_trace&quot;: &quot;3b5fcaa71e4ae16057ec20d3571d9f9f&quot;<br>\n}<br><br>this api getting&nbsp;<span style=\"display:inline !important;\"><b>UNPROCESSABLE_ENTITY 422 instead of 400</b></span><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-29T08:35:55.19Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-28T09:36:21.3Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>  his is a valid 422 scenario not a bad request.<br>And schemaId can be returned as &quot;&quot; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Convalescence Benefit || In config/convalescence-benefits api, schemeId field value are getting blank instead of null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98024,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>this is valid </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-59ea4157"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-10-29T09:21:21.79Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T09:21:21.79Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>1) config/ convalescence-benefits&nbsp; api -&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre><br>response :&nbsp;<br>{<br><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insConvBenfSeqId&quot;: 343,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 4205,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;sADF&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;Daf&quot;,<br> </div><div>&nbsp; &nbsp; &quot;noOfTimes&quot;: 1,<br> </div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 2,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceAmount&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_33c66177-6c12-4130-a85c-2447b60df28a&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;3a0ca68869cc9d21a0a5f1902ad6c4f7&quot;<br> </div>}<br><br><br>Here&nbsp;<b style=\"box-sizing:border-box;\">schemeId should be return null instead of &quot;&quot;<br></b><br><br>2)&nbsp;<br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Content-Type: application/json' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;, &quot;Google Chrome&quot;;v=&quot;156&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-calling-source: V4ADMINISTRATION' \\<br></div><span>&nbsp; --data-raw '{&quot;prodPolicySeqId&quot;:1678206,&quot;planName&quot;:&quot;qwer&quot;,&quot;planCode&quot;:&quot;wqer&quot;,&quot;noOfTimes&quot;:2,&quot;schemeId&quot;:&quot;wreq&quot;,&quot;fromAge&quot;:1,&quot;toAge&quot;:2,&quot;convalescenceAmount&quot;:2,&quot;convalescenceSumInsuredPercentage&quot;:2,&quot;convalescenceDays&quot;:2}'<br></span></code></pre><br>response :&nbsp;<br>&nbsp;{<br>\n&nbsp;&nbsp;&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;message&quot;: &quot;plan exists with same age band&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;type&quot;: &quot;UNPROCESSABLE_ENTITY&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;trans_id&quot;: &quot;T_ID_0ce8a55d-5e84-4331-adb0-719d3f6cbd7d&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;successful&quot;: false,<br>\n&nbsp;&nbsp;&nbsp; &quot;otel_trace&quot;: &quot;3b5fcaa71e4ae16057ec20d3571d9f9f&quot;<br>\n}<br><br>this api getting&nbsp;<span style=\"display:inline !important;\"><b>UNPROCESSABLE_ENTITY 422 instead of 400</b></span><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-29T09:21:21.79Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-28T09:36:21.3Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state Rejected",
+    "System.State": "Rejected",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Convalescence Benefit || In config/convalescence-benefits api, schemeId field value are getting blank instead of null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98024,
+   "multilineFieldsFormat": {
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>this is valid </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-59ea4157"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-10-29T09:21:21.79Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T09:21:21.79Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>1) config/ convalescence-benefits&nbsp; api -&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre><br>response :&nbsp;<br>{<br><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insConvBenfSeqId&quot;: 343,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 4205,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;sADF&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;Daf&quot;,<br> </div><div>&nbsp; &nbsp; &quot;noOfTimes&quot;: 1,<br> </div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,</b><br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 2,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceAmount&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;convalescenceDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_33c66177-6c12-4130-a85c-2447b60df28a&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;3a0ca68869cc9d21a0a5f1902ad6c4f7&quot;<br> </div>}<br><br><br>Here&nbsp;<b style=\"box-sizing:border-box;\">schemeId should be return null instead of &quot;&quot;<br></b><br><br>2)&nbsp;<br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Content-Type: application/json' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;, &quot;Google Chrome&quot;;v=&quot;156&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-calling-source: V4ADMINISTRATION' \\<br></div><span>&nbsp; --data-raw '{&quot;prodPolicySeqId&quot;:1678206,&quot;planName&quot;:&quot;qwer&quot;,&quot;planCode&quot;:&quot;wqer&quot;,&quot;noOfTimes&quot;:2,&quot;schemeId&quot;:&quot;wreq&quot;,&quot;fromAge&quot;:1,&quot;toAge&quot;:2,&quot;convalescenceAmount&quot;:2,&quot;convalescenceSumInsuredPercentage&quot;:2,&quot;convalescenceDays&quot;:2}'<br></span></code></pre><br>response :&nbsp;<br>&nbsp;{<br>\n&nbsp;&nbsp;&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;message&quot;: &quot;plan exists with same age band&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;type&quot;: &quot;UNPROCESSABLE_ENTITY&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;trans_id&quot;: &quot;T_ID_0ce8a55d-5e84-4331-adb0-719d3f6cbd7d&quot;,<br>\n&nbsp;&nbsp;&nbsp; &quot;successful&quot;: false,<br>\n&nbsp;&nbsp;&nbsp; &quot;otel_trace&quot;: &quot;3b5fcaa71e4ae16057ec20d3571d9f9f&quot;<br>\n}<br><br>this api getting&nbsp;<span style=\"display:inline !important;\"><b>UNPROCESSABLE_ENTITY 422 instead of 400</b></span><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:38.647Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-28T09:36:21.3Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state Rejected",
+    "System.State": "Rejected",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Convalescence Benefit || In config/convalescence-benefits api, schemeId field value are getting blank instead of null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98024,
+   "multilineFieldsFormat": {
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-10-29T08:31:59.783Z",
+   "format": "html",
+   "id": 13422492,
+   "mentions": [
+    {
+     "artifactId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d",
+     "artifactType": "Person",
+     "commentId": 13422492,
+     "targetId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-10-29T08:35:55.19Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>  his is a valid 422 scenario not a bad request.<br>And schemaId can be returned as &quot;&quot; </div>",
+   "version": 2,
+   "workItemId": 98024
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:14.166Z"
+}

@@ -1,0 +1,881 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>An empty Scheme Id is returned as &quot;&quot; instead of null </div>",
+   "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T17:38:09.337Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:11:59.973Z",
+   "System.ChangedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+   "System.Id": 103218,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282473841,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 17,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; KANBAN; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+   "System.Watermark": 1101059,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 103218,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T17:49:50.87Z",
+     "id": 19604446,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-25T17:49:50.87Z",
+     "resourceModifiedDate": "2026-11-25T17:49:50.87Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T04:08:00.333Z",
+     "id": 19598870,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-25T04:08:00.333Z",
+     "resourceModifiedDate": "2026-11-25T04:08:00.333Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 17
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:55:47.793Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-18T06:55:47.793Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:55:47.793Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-99bccc48"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T07:01:02.55Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:55:47.793Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-99bccc48"
+    },
+    "System.ChangedDate": "2026-11-23T08:45:19.317Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:55:47.793Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-99bccc48"
+    },
+    "System.ChangedDate": "2026-11-24T08:39:29.41Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:55:47.793Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-99bccc48"
+    },
+    "System.ChangedDate": "2026-11-24T08:39:43.117Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:55:47.793Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedDate": "2026-11-24T08:56:06.813Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:55:47.793Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-25T04:05:42.473Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-25T04:07:32.59Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-25T04:08:00.333Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T04:08:24.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-25T04:08:24.957Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T10:53:25.997Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-25T10:53:25.997Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13494152,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T10:53:25.997Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:22:34.41Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13495266,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T10:53:25.997Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-25T17:37:12.97Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.History": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 25,<br></div><div>&nbsp; &quot;toAge&quot;: 26<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br></div><div>&nbsp; &quot;data&quot;: {<br></div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2127,<br></div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br></div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br></div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: null,</b><br></div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 25,<br></div><div>&nbsp; &nbsp; &quot;toAge&quot;: 26,<br></div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br></div><div>&nbsp; },<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_e549c355-d5de-4380-a6c0-a3dfe953a84f&quot;,<br></div><div>&nbsp; &quot;successful&quot;: true,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;a851d261a0fa8cfebb308d8585bb309c&quot;<br></div><span>}<br></span><br><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br></div><div>&nbsp; &quot;data&quot;: {<br></div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br></div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br></div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; <b>&nbsp; &quot;schemeId&quot;: null,</b><br></div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br></div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br></div><div>&nbsp; },<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a241e0cc-1c56-408f-ae39-9ef73809a1c9&quot;,<br></div><div>&nbsp; &quot;successful&quot;: true,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;5480be21d5a8460cffaef2932cec46cd&quot;<br></div><span>}</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>An empty Scheme Id is returned as &quot;&quot; instead of null </div>",
+    "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T17:38:09.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-25T17:38:09.337Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>An empty Scheme Id is returned as &quot;&quot; instead of null </div>",
+    "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T17:38:09.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-25T17:49:50.87Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>An empty Scheme Id is returned as &quot;&quot; instead of null </div>",
+    "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T17:38:09.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:47.95Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return null for empty schemeId</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>An empty Scheme Id is returned as &quot;&quot; instead of null </div>",
+    "Custom.RFTDate": "2026-11-25T04:08:14.637Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-25T04:07:32.59Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T17:38:09.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">1) Save a plan with both schemeId and icuAmount empty, on QA product 1685565 (QA GEN CASH, insurer United India): </p><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &quot;toAge&quot;: 21<br></div><span>}'<br></span></code></pre>response :&nbsp;201<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_44522cb5-b365-4bec-b997-60cb35a96aa9&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;8890c1ebc13e38c09cf42e6f0433892e&quot;<br> </div><span>}</span><br> </div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;icuAmount&quot;: null, (correct)</b> </p><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><b>&quot;schemeId&quot;: &quot;&quot;, (wrong)</b><br> </p><br><div style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response : 200<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br> </div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br> </div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br> </div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br> </div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br> </div><div>&nbsp; &nbsp; &quot;schemeId&quot;: &quot;&quot;,<br> </div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br> </div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br> </div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5fe9c5d1-49ab-42cb-a35a-a40015752e31&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;80f03b9edd21cc2eacc7b50223722216&quot;<br> </div><span>}</span><br> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><br><b>&quot;icuAmount&quot;: null (correct)&nbsp;<br>&nbsp;&quot;schemeId&quot;: &quot;&quot; (wrong).</b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Actual result: both fields are stored as NULL. The API returns ICU Amount as null, which is correct, but Scheme Id as &quot;&quot;. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;\"><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Expected result: an empty Scheme Id is returned as &quot;schemeId&quot;: null, the same as ICU Amount and the other unset fields. </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T06:55:47.793Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Cash Benefit || An empty Scheme Id is returned as \"\" instead of null (stored NULL), while an empty amount is correctly returned as null",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103218,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-11-25T17:37:12.97Z",
+   "format": "html",
+   "id": 13495266,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-11-25T17:37:12.97Z",
+   "renderedText": "",
+   "text": "<div><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1685565,<br></div><div>&nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; &quot;schemeId&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;icuAmount&quot;: &quot;&quot;,<br></div><div>&nbsp; &quot;fromAge&quot;: 25,<br></div><div>&nbsp; &quot;toAge&quot;: 26<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br></div><div>&nbsp; &quot;data&quot;: {<br></div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2127,<br></div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br></div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br></div><div><b>&nbsp; &nbsp; &quot;schemeId&quot;: null,</b><br></div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 25,<br></div><div>&nbsp; &nbsp; &quot;toAge&quot;: 26,<br></div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br></div><div>&nbsp; },<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_e549c355-d5de-4380-a6c0-a3dfe953a84f&quot;,<br></div><div>&nbsp; &quot;successful&quot;: true,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;a851d261a0fa8cfebb308d8585bb309c&quot;<br></div><span>}<br></span><br><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br></div><div>&nbsp; &quot;data&quot;: {<br></div><div>&nbsp; &nbsp; &quot;insCashBenefitSeqId&quot;: 2050,<br></div><div>&nbsp; &nbsp; &quot;productSeqId&quot;: 15527,<br></div><div>&nbsp; &nbsp; &quot;policySeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;planName&quot;: &quot;Empty Both&quot;,<br></div><div>&nbsp; &nbsp; &quot;planCode&quot;: &quot;EB1&quot;,<br></div><div>&nbsp; &nbsp; &quot;policyDays&quot;: 1,<br></div><div>&nbsp; <b>&nbsp; &quot;schemeId&quot;: null,</b><br></div><div>&nbsp; &nbsp; &quot;fromAge&quot;: 20,<br></div><div>&nbsp; &nbsp; &quot;toAge&quot;: 21,<br></div><div>&nbsp; &nbsp; &quot;roomAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;roomSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;roomDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;accidentDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuSumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;icuDays&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDayAmount&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDaySumInsuredPercentage&quot;: null,<br></div><div>&nbsp; &nbsp; &quot;cashPerDayDays&quot;: null<br></div><div>&nbsp; },<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a241e0cc-1c56-408f-ae39-9ef73809a1c9&quot;,<br></div><div>&nbsp; &quot;successful&quot;: true,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;5480be21d5a8460cffaef2932cec46cd&quot;<br></div><span>}</span><br></div>",
+   "version": 1,
+   "workItemId": 103218
+  },
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:22:34.41Z",
+   "format": "html",
+   "id": 13494152,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:22:34.41Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 103218
+  }
+ ],
+ "fetched_at": "2026-12-04T18:38:21.106Z"
+}

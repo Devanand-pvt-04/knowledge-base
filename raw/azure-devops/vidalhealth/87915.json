@@ -1,0 +1,896 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>Support tab development is not done in SF </div>",
+   "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.ResolvedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "Microsoft.VSTS.Common.ResolvedDate": "2026-09-09T06:07:38.083Z",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-09T06:07:38.083Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedAs": {
+    "identity": "subject"
+   },
+   "System.AuthorizedDate": "2026-09-09T06:51:09.1Z",
+   "System.ChangedBy": {
+    "identity": "subject"
+   },
+   "System.ChangedDate": "2026-09-09T06:51:09.1Z",
+   "System.CommentCount": 4,
+   "System.CreatedBy": {
+    "identity": "person-4a4a6f29"
+   },
+   "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+   "System.Id": 87915,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282380669,
+   "System.Reason": "Moved out of state WOD",
+   "System.Rev": 15,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Rejected",
+   "System.Tags": "bug bash",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+   "System.Watermark": 933075,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 87915,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "rev": 15
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T06:20:16.58Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.ChangedDate": "2026-09-05T06:20:16.58Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T06:20:16.58Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Partner Integration",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.ChangedDate": "2026-09-05T06:20:56.16Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T06:20:16.58Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.ChangedDate": "2026-09-05T06:42:28.22Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T05:07:05.197Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T05:07:17.45Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T05:07:53.72Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T05:07:53.72Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13302834,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T05:07:53.72Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-08T04:23:09.7Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,32009210-2922-6d78-bbb4-23d20a3cfc89\">@Shamshon Kale</a>&nbsp;pls check </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T05:07:53.72Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d261612b"
+    },
+    "System.ChangedDate": "2026-09-08T09:15:31.497Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T10:09:39.777Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-09-08T10:09:39.777Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T11:12:54.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-09-08T11:12:54.54Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "WOD",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13304923,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T11:12:54.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-09-08T11:14:34.757Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,5b8ef1fe-03e5-65d5-8f52-34de219a4e94\">@Ankush Varute</a>&nbsp;On UAT under user role there is no support tab present so not able to check this bug&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "WOD",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13306223,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T11:12:54.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-09T04:18:54.93Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,32009210-2922-6d78-bbb4-23d20a3cfc89\">@Shamshon Kale</a>&nbsp;this bug is not specific to SF and is Common to both TPA and SF. Hence, you would be able to repro this using TPA credentials and verify the fix as well. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "WOD",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Support tab development is not done in SF </div>",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-09-09T06:07:38.083Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-09T06:07:38.083Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-09-09T06:07:38.083Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state WOD",
+    "System.State": "Rejected",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13306764,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Support tab development is not done in SF </div>",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-09-09T06:07:38.083Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-09T06:07:38.083Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-09-09T06:09:30.883Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;For SF development is not done for Support tab. For this new user story will create hence rejecting this bug&nbsp;<br><br>CC: <a href=\"#\" data-vss-mention=\"version:2.0,15df76f9-070a-655f-abcb-bd053d4a8722\">@Alampur Ravikiran Singh BLR Vidal Health</a>&nbsp;sir, <a href=\"#\" data-vss-mention=\"version:2.0,cad835e8-37f4-65c7-9d32-ca59c4558611\">@Pavithra Mani BA Selfund VHM</a>&nbsp;Mam </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state WOD",
+    "System.State": "Rejected",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled loading state correctly for support tab </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Support tab development is not done in SF </div>",
+    "Custom.RFTDate": "2026-09-07T05:07:38.98Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:07:05.197Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-09-09T06:07:38.083Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-09T06:07:38.083Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><div style=\"font-family:'Segoe UI';\"><p>When a user enters a Pre-Auth Number exceeding the allowed character limit and initiates a search from the Support page, the backend API correctly rejects the request with a validation error (<strong>HTTP 400</strong>) and displays the message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong>. However, the frontend continues to display the <strong>&quot;Searching preauths...&quot;</strong> loading popup indefinitely and does not dismiss the loader after the failed request. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li>Navigate to the <strong>Support</strong> section in VINGS. </li><li>Enter a Pre-Auth Number exceeding 60 characters in the search field. </li><li>Click the Search button. </li><li>Observe the validation message and loader behavior. </li> </ol><p><strong>Actual Result:</strong> </p><ul><li>API returns <strong>HTTP 400 Bad Request</strong> due to input length validation. </li><li>Validation message <strong>&quot;Pre-Auth Number cannot exceed 60 characters&quot;</strong> is displayed. </li><li>The <strong>&quot;Searching preauths...&quot;</strong> loading popup continues to be displayed indefinitely and does not get dismissed. </li> </ul><p><strong>Expected Result:</strong> </p><ul><li>Upon receiving the validation error response, the application should stop the search process and immediately close the <strong>&quot;Searching preauths...&quot;</strong> loader. </li><li>Only the validation error message should remain visible to the user. </li><li>No loading indicator should persist after the request has failed. </li> </ul> </div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-09T06:51:09.1Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-4a4a6f29"
+    },
+    "System.CreatedDate": "2026-09-05T06:20:16.58Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state WOD",
+    "System.State": "Rejected",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreauthSf | Support page remains stuck on \"Searching preauths...\" loader when Pre-Auth Number validation fails for excessive input length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87915,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-09-09T06:09:30.883Z",
+   "format": "html",
+   "id": 13306764,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13306764,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    },
+    {
+     "artifactId": "15df76f9-070a-655f-abcb-bd053d4a8722",
+     "artifactType": "Person",
+     "commentId": 13306764,
+     "targetId": "15df76f9-070a-655f-abcb-bd053d4a8722"
+    },
+    {
+     "artifactId": "cad835e8-37f4-65c7-9d32-ca59c4558611",
+     "artifactType": "Person",
+     "commentId": 13306764,
+     "targetId": "cad835e8-37f4-65c7-9d32-ca59c4558611"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-09-09T06:09:30.883Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;For SF development is not done for Support tab. For this new user story will create hence rejecting this bug&nbsp;<br><br>CC: <a href=\"#\" data-vss-mention=\"version:2.0,15df76f9-070a-655f-abcb-bd053d4a8722\">@Alampur Ravikiran Singh BLR Vidal Health</a>&nbsp;sir, <a href=\"#\" data-vss-mention=\"version:2.0,cad835e8-37f4-65c7-9d32-ca59c4558611\">@Pavithra Mani BA Selfund VHM</a>&nbsp;Mam </div>",
+   "version": 1,
+   "workItemId": 87915
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-09-09T04:18:54.93Z",
+   "format": "html",
+   "id": 13306223,
+   "mentions": [
+    {
+     "artifactId": "32009210-2922-6d78-bbb4-23d20a3cfc89",
+     "artifactType": "Person",
+     "commentId": 13306223,
+     "targetId": "32009210-2922-6d78-bbb4-23d20a3cfc89"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-09-09T04:18:54.93Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,32009210-2922-6d78-bbb4-23d20a3cfc89\">@Shamshon Kale</a>&nbsp;this bug is not specific to SF and is Common to both TPA and SF. Hence, you would be able to repro this using TPA credentials and verify the fix as well. </div>",
+   "version": 1,
+   "workItemId": 87915
+  },
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-09-08T11:14:34.757Z",
+   "format": "html",
+   "id": 13304923,
+   "mentions": [
+    {
+     "artifactId": "5b8ef1fe-03e5-65d5-8f52-34de219a4e94",
+     "artifactType": "Person",
+     "commentId": 13304923,
+     "targetId": "5b8ef1fe-03e5-65d5-8f52-34de219a4e94"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-09-08T11:14:34.757Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,5b8ef1fe-03e5-65d5-8f52-34de219a4e94\">@Ankush Varute</a>&nbsp;On UAT under user role there is no support tab present so not able to check this bug&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 87915
+  },
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-09-08T04:23:09.7Z",
+   "format": "html",
+   "id": 13302834,
+   "mentions": [
+    {
+     "artifactId": "32009210-2922-6d78-bbb4-23d20a3cfc89",
+     "artifactType": "Person",
+     "commentId": 13302834,
+     "targetId": "32009210-2922-6d78-bbb4-23d20a3cfc89"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-09-08T04:23:09.7Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,32009210-2922-6d78-bbb4-23d20a3cfc89\">@Shamshon Kale</a>&nbsp;pls check </div>",
+   "version": 1,
+   "workItemId": 87915
+  }
+ ],
+ "fetched_at": "2026-12-04T18:33:48.590Z"
+}

@@ -1,0 +1,1012 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><p><strong>ROOT CAUSE:</strong> </p><p>The issue was not detected because the test cases did not account for the key name change from &quot;policyNo&quot; to &quot;policyNbr&quot; in the API response. This discrepancy between the frontend expectations and the backend API response led to the policy number not being displayed in the search table, despite it being present in the API. </p><p><strong>TEST COVERAGE GAPS:</strong> </p><ul><li>Missing test scenarios that validate the correct mapping of API response keys to frontend expectations, specifically for policy history. </li><li>Lack of validation checks to ensure that the frontend is correctly consuming updated API keys. </li><li>No integration tests to verify the end-to-end functionality of the search feature in the History Tab. </li> </ul><p><strong>PREVENTIVE ACTIONS:</strong> </p><ul><li>Implement test planning improvements to include checks for API response key changes in the test cases, especially when there are known backend updates. </li><li>Add validation checks in the test suite to confirm that the frontend is aligned with the latest API specifications. </li><li>Establish quality gates that require verification of API contract changes before deployment, ensuring that frontend and backend teams are synchronized. </li> </ul> </div>",
+   "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T10:55:33.95Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T10:55:33.95Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-1a5c8128"
+   },
+   "System.AuthorizedDate": "2026-09-11T04:40:21.41Z",
+   "System.ChangedBy": {
+    "identity": "person-1a5c8128"
+   },
+   "System.ChangedDate": "2026-09-11T04:40:21.41Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+   "System.Id": 79758,
+   "System.IterationId": 427,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8D",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 281694026,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 19,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "bug bash; qa-team",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+   "System.Watermark": 937188,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 79758,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-12T04:20:57.57Z",
+     "id": 19122250,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-08-12T04:20:57.57Z",
+     "resourceModifiedDate": "2026-08-12T04:20:57.57Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-12T09:20:09.437Z",
+     "id": 19124295,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-08-12T09:20:09.437Z",
+     "resourceModifiedDate": "2026-08-12T09:20:09.437Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 19
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "Dev",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-01T05:15:55.07Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "Dev",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-01T05:33:57.63Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-01T08:42:32.957Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-01T09:47:44.477Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13219286,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-05T09:41:23.827Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,8168ae70-7090-6e9a-a932-371fb67d8b7a\">@Prajwal P</a>&nbsp;the key we are expecting for policy no from frontend is policyNbr not policyNo. This change has been implemented several months back, hence we need to check if there has been any key change from BE side or we have been consuming the key incorrectly from FE. Could you check this from your end </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13233083,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedDate": "2026-08-11T14:09:21.593Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedDate": "2026-08-11T14:09:32.19Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13233083,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedDate": "2026-08-11T14:09:58.663Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.History": "@<655A064A-6B59-603A-896B-BB598BA2B8F4> From backend the response body for the api hasnt been updated from 2024 in release please verify once Processing/History/Search endpoint ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "markdown"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T05:15:55.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-12T03:55:18.1Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-12T04:17:30.237Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-12T04:20:57.57Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-12T04:21:03.523Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-12T04:21:03.523Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13235652,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-12T08:45:47.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-08-12T08:45:47.517Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><br>i have verfied that the Policy number visible </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-12T08:45:47.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-08-12T09:20:09.437Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-08-26T10:55:33.95Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eac4ce3"
+    },
+    "System.ChangedDate": "2026-09-02T10:27:40.513Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "The Policy No. was initially displayed correctly, but after the accessor key was changed, the UI display was not revalidated against the API response, resulting in the issue.<br>",
+    "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T10:07:52.84Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The Policy No. was initially displayed correctly, but after the accessor key was changed, the UI display was not revalidated against the API response, resulting in the issue<br> </div>",
+    "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T10:09:35.427Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>correct accessor key for policy history<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><p><strong>ROOT CAUSE:</strong> </p><p>The issue was not detected because the test cases did not account for the key name change from &quot;policyNo&quot; to &quot;policyNbr&quot; in the API response. This discrepancy between the frontend expectations and the backend API response led to the policy number not being displayed in the search table, despite it being present in the API. </p><p><strong>TEST COVERAGE GAPS:</strong> </p><ul><li>Missing test scenarios that validate the correct mapping of API response keys to frontend expectations, specifically for policy history. </li><li>Lack of validation checks to ensure that the frontend is correctly consuming updated API keys. </li><li>No integration tests to verify the end-to-end functionality of the search feature in the History Tab. </li> </ul><p><strong>PREVENTIVE ACTIONS:</strong> </p><ul><li>Implement test planning improvements to include checks for API response key changes in the test cases, especially when there are known backend updates. </li><li>Add validation checks in the test suite to confirm that the frontend is aligned with the latest API specifications. </li><li>Establish quality gates that require verification of API contract changes before deployment, ensuring that frontend and backend teams are synchronized. </li> </ul> </div>",
+    "Custom.RFTDate": "2026-08-12T04:20:42.01Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-12T04:17:30.237Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T10:55:33.95Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>V4 PA--History Tab--Type&gt;Policy History&gt; After search policy no is not displayed in search table---API it is present<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Curl-- </div><div><br> </div><div><span>curl --url ^&quot;[internal-url] ^<br></span><div>&nbsp; -H ^&quot;accept: application/json, text/plain, */*^&quot; ^<br> </div><div>&nbsp; -H ^&quot;accept-language: en-US,en;q=0.9^&quot; ^<br> </div><div>&nbsp; -H ^&quot;content-type: application/json^&quot; ^<br> </div><div>&nbsp; -H ^&quot;ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab^&quot; ^<br> </div><div>&nbsp; -H ^&quot;origin: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;priority: u=1, i^&quot; ^<br> </div><div>&nbsp; -H ^&quot;referer: [internal-url] ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua: ^\\^&quot;Not=A?Brand^\\^&quot;;v=^\\^&quot;99^\\^&quot;, ^\\^&quot;Google Chrome^\\^&quot;;v=^\\^&quot;151^\\^&quot;, ^\\^&quot;Chromium^\\^&quot;;v=^\\^&quot;151^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-mobile: ?0^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-ch-ua-platform: ^\\^&quot;Windows^\\^&quot;^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-dest: empty^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-mode: cors^&quot; ^<br> </div><div>&nbsp; -H ^&quot;sec-fetch-site: same-site^&quot; ^<br> </div><div>&nbsp; -H ^&quot;user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-authorization: [REDACTED-SECRET]^&quot; ^<br> </div><div>&nbsp; -H ^&quot;x-calling-source: V4PREAUTH^&quot; ^<br> </div><span>&nbsp; --data-raw ^&quot;^{^\\^&quot;historyType^\\^&quot;:^\\^&quot;POL^\\^&quot;,^\\^&quot;seqID^\\^&quot;:^\\^&quot;4814114^\\^&quot;,^\\^&quot;enrollmentID^\\^&quot;:^\\^&quot;BLR-UI-3007-21326-0025811-B^\\^&quot;,^\\^&quot;familyIndividualFlag^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;startDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;endDate^\\^&quot;:^\\^&quot;^\\^&quot;,^\\^&quot;familyYn^\\^&quot;:^\\^&quot;N^\\^&quot;,^\\^&quot;sortOrder^\\^&quot;:^\\^&quot;DESC^\\^&quot;,^\\^&quot;sortVar^\\^&quot;:^\\^&quot;POLICY_NUMBER^\\^&quot;,^\\^&quot;startNum^\\^&quot;:^\\^&quot;1^\\^&quot;,^\\^&quot;endNum^\\^&quot;:^\\^&quot;100^\\^&quot;^}^&quot;</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-09-11T04:40:21.41Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-08-01T05:15:55.07Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--History Tab--Type>Policy History> After search policy no is not displayed in search table---API it is present",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79758,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-08-12T08:45:47.517Z",
+   "format": "html",
+   "id": 13235652,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-08-12T08:45:47.517Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><br>i have verfied that the Policy number visible </div>",
+   "version": 1,
+   "workItemId": 79758
+  },
+  {
+   "createdBy": {
+    "identity": "person-35c7a239"
+   },
+   "createdDate": "2026-08-11T14:09:21.593Z",
+   "format": "markdown",
+   "id": 13233083,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-35c7a239"
+   },
+   "modifiedDate": "2026-08-11T14:09:58.663Z",
+   "renderedText": "",
+   "text": "@<655A064A-6B59-603A-896B-BB598BA2B8F4> From backend the response body for the api hasnt been updated from 2024 in release please verify once Processing/History/Search endpoint ",
+   "version": 2,
+   "workItemId": 79758
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-08-05T09:41:23.827Z",
+   "format": "html",
+   "id": 13219286,
+   "mentions": [
+    {
+     "artifactId": "8168ae70-7090-6e9a-a932-371fb67d8b7a",
+     "artifactType": "Person",
+     "commentId": 13219286,
+     "targetId": "8168ae70-7090-6e9a-a932-371fb67d8b7a"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-08-05T09:41:23.827Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,8168ae70-7090-6e9a-a932-371fb67d8b7a\">@Prajwal P</a>&nbsp;the key we are expecting for policy no from frontend is policyNbr not policyNo. This change has been implemented several months back, hence we need to check if there has been any key change from BE side or we have been consuming the key incorrectly from FE. Could you check this from your end </div>",
+   "version": 1,
+   "workItemId": 79758
+  }
+ ],
+ "fetched_at": "2026-12-04T18:31:17.017Z"
+}

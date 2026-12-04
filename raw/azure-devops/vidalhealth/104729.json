@@ -1,0 +1,1535 @@
+{
+ "item": {
+  "fields": {
+   "Custom.Businessowner": {
+    "identity": "person-5de8e13c"
+   },
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.ProdOwner": {
+    "identity": "person-c6cf0b68"
+   },
+   "Custom.QAOwner": {
+    "identity": "person-3d0a2667"
+   },
+   "Custom.Source": "Backend",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-12-04T05:04:42.907Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-894af863"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-00ce626f"
+   },
+   "System.AuthorizedDate": "2026-12-04T07:25:46.8Z",
+   "System.ChangedBy": {
+    "identity": "person-00ce626f"
+   },
+   "System.ChangedDate": "2026-12-04T07:25:46.8Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-3a5e953e"
+   },
+   "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+   "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+   "System.Id": 104729,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 97989,
+   "System.PersonId": 282546344,
+   "System.Reason": "Moved out of state CheckedIn",
+   "System.Rev": 25,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "RFT",
+   "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+   "System.Watermark": 1112342,
+   "System.WorkItemType": "User Story",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+   "WEF_588C6349A4524739B2011B30C2D6B08B_System.ExtensionMarker": false,
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false,
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_System.ExtensionMarker": false
+  },
+  "id": 104729,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "comment": "Automated Test Case generated by Spec2Test",
+     "isLocked": false,
+     "name": "Test Case"
+    },
+    "rel": "Microsoft.VSTS.TestCase.SharedStepReferencedBy-Forward"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T14:03:16.907Z",
+     "id": 19603499,
+     "name": "Sol Doc - Feature 97989 Deduction Group - List Default non editable selection for Specific Account heads for Disallowance.docx",
+     "resourceCreatedDate": "2026-11-25T14:02:16.8Z",
+     "resourceModifiedDate": "2026-11-25T14:02:16.8Z",
+     "resourceSize": 1600728,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T14:01:56.933Z",
+     "id": 19603496,
+     "name": "Active Account Head Details- with selected deduction group_Updated.xlsx",
+     "resourceCreatedDate": "2026-11-25T14:01:38.187Z",
+     "resourceModifiedDate": "2026-11-25T14:01:38.187Z",
+     "resourceSize": 27229,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-12-01T05:26:52.133Z",
+     "id": 19631052,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-12-01T05:26:52.133Z",
+     "resourceModifiedDate": "2026-12-01T05:26:52.133Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 25
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T13:25:03.377Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Deduction Group — Claim bill line-item screen",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T13:25:04.377Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Deduction Group — Claim bill line-item screen",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T13:25:04.583Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Deduction Group — Claim bill line-item screen",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T13:28:12.907Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Claims-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T13:32:00.41Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Claims-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T13:35:04.32Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Claims-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T13:44:15.633Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth and Claims-Claims-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T13:46:18.423Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth and Claims-Claims-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T13:48:40.467Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth and Claims-Claims-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T14:01:02.35Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T14:01:48.423Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T14:01:56.933Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T14:03:16.907Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T14:50:55.07Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-9b27c458"
+    },
+    "System.ChangedDate": "2026-11-26T06:53:10.78Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-9b27c458"
+    },
+    "System.ChangedDate": "2026-11-26T06:53:50.7Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T13:25:03.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-26T11:04:48.887Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-12-01T05:24:50.65Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-12-01T05:26:52.133Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 19
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-02T05:34:49.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-12-02T05:34:49.74Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 20
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13513719,
+    "version": 1
+   },
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-02T05:34:49.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-a19c0a1d"
+    },
+    "System.ChangedDate": "2026-12-03T12:55:19.547Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>, as discussed:</div><div><br></div><div><span style=\"display:inline !important;\"></span></div><span>Two new fields:<br></span><div>- associatedDeductionGroupId: default group code for the head (&quot;&quot; if none)<br></div><div>- disableDeductionGroup: true when the head is locked, false otherwise<br></div><div><br></div><div>Returned by:<br></div><div>- Claims /getConfiguredDiscount (APIVER=2 gives one object; without it, the array with the fields on each row)<br></div><div>- Pre-auth Tariff/AccountHeadCfgDiscount<br></div><div>- Bill lines in pre-auth and claims bill lists (not tested yet)<br></div><div><br></div><div>FE to do:<br></div><div>- Show associatedDeductionGroupId as the selected Deduction Group when a deduction exists (requested &gt; allowed + discount).<br></div><div>- Disable the Deduction Group field when disableDeductionGroup is true.<br></div><div>- Clear the group when the deduction goes away.<br></div><div><br></div><div>The account head list is unchanged.<br></div><span>Locked head: the database overwrites the group. Editable head with a deduction and a blank group: the database sets the default.</span>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-04T05:04:42.907Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-12-04T05:04:42.907Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "RFT",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-04T05:04:42.907Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-12-04T06:40:00.22Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "RFT",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 23
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-04T05:04:42.907Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedBy": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedDate": "2026-12-04T06:43:59.927Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "RFT",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 24
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c6cf0b68"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T05:24:50.65Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-04T05:04:42.907Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedDate": "2026-12-04T07:25:46.8Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T13:25:03.377Z",
+    "System.Description": "<p>As a claims processor, I want the Deduction Group dropdown to be automatically pre-selected and read-only when I enter a disallowed amount on a line item whose account head has a configured default, so that I don't have to remember the mapping and cannot accidentally select the wrong group. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>When the disallowed (rejected) amount becomes non-zero on a claim bill line item, the frontend checks the account head against the configuration (via the backend lookup). </li><li>If a default Deduction Group is configured, the dropdown is pre-selected with that value and becomes read-only (non-editable). </li><li>If the configuration also marks the remark as mandatory for that account head, the Remarks field is required (as it already is when a disallowance exists). </li><li>If the disallowed amount is changed back to zero, the Deduction Group selection is cleared and the field becomes editable again. </li><li>For account heads without a configured default, the existing behaviour (editable dropdown, required when disallowed &gt; 0) is unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Test that entering a disallowed amount on a configured account head pre-selects and locks the Deduction Group. </li><li>Test that clearing the disallowed amount to zero clears the selection and unlocks the field. </li><li>Test that an unconfigured account head remains editable. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "RFT",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 97989-Deduction Group - List Default non editable selection for Specific Account heads for Disallowance-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104729,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 25
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-a19c0a1d"
+   },
+   "createdDate": "2026-12-03T12:55:19.547Z",
+   "format": "html",
+   "id": 13513719,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13513719,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-a19c0a1d"
+   },
+   "modifiedDate": "2026-12-03T12:55:19.547Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>, as discussed:</div><div><br></div><div><span style=\"display:inline !important;\"></span></div><span>Two new fields:<br></span><div>- associatedDeductionGroupId: default group code for the head (&quot;&quot; if none)<br></div><div>- disableDeductionGroup: true when the head is locked, false otherwise<br></div><div><br></div><div>Returned by:<br></div><div>- Claims /getConfiguredDiscount (APIVER=2 gives one object; without it, the array with the fields on each row)<br></div><div>- Pre-auth Tariff/AccountHeadCfgDiscount<br></div><div>- Bill lines in pre-auth and claims bill lists (not tested yet)<br></div><div><br></div><div>FE to do:<br></div><div>- Show associatedDeductionGroupId as the selected Deduction Group when a deduction exists (requested &gt; allowed + discount).<br></div><div>- Disable the Deduction Group field when disableDeductionGroup is true.<br></div><div>- Clear the group when the deduction goes away.<br></div><div><br></div><div>The account head list is unchanged.<br></div><span>Locked head: the database overwrites the group. Editable head with a deduction and a blank group: the database sets the default.</span>",
+   "version": 1,
+   "workItemId": 104729
+  }
+ ],
+ "fetched_at": "2026-12-04T18:38:53.464Z"
+}

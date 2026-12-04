@@ -1,0 +1,488 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Env": "UAT",
+   "Custom.Source": "Backend",
+   "Custom.TestingSource": "Automation",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T06:14:59Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+   "System.AreaId": 91,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaPath": "Vidal Domestic\\Vings",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:05:44.443Z",
+   "System.ChangedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.ChangedDate": "2026-11-30T11:05:44.443Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-476716ef"
+   },
+   "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+   "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+   "System.Id": 101567,
+   "System.IterationId": 505,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Oct",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+   "System.NodeName": "Vings",
+   "System.PersonId": 282436683,
+   "System.Reason": "Moved to state Duplicate",
+   "System.Rev": 9,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Duplicate",
+   "System.Tags": "Admin Modernization; found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; TBDL; vings-backend-uat",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+   "System.Watermark": 1101000,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 101567,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.Description": "html"
+  },
+  "rev": 9
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-08T01:12:58.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.ChangedDate": "2026-11-08T01:12:58.227Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-08T01:12:58.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedDate": "2026-11-10T06:03:11.107Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-08T01:12:58.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-47e1bdac"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedDate": "2026-11-11T08:47:30.013Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13463457,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-08T01:12:58.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedBy": {
+     "identity": "person-47e1bdac"
+    },
+    "System.ChangedDate": "2026-11-16T07:51:18.33Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.History": "<div><div>Please do assign to the respective spoc of this api <a href=\"[internal-url]\" data-vss-mention=\"version:2.0,fd522ed7-2714-6c5c-93d5-258b085e3d74\">@Sukhada Kulkarni</a> </div><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-08T01:12:58.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedDate": "2026-11-16T08:18:28.393Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-08T01:12:58.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedDate": "2026-11-25T06:12:06.767Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13490481,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T06:14:59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-25T06:14:59Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.History": "<div>duplicate on bug -&nbsp;<br><br><a href=\"[internal-url]\" tabindex=0 style=\"box-sizing:border-box;color:rgb(0, 90, 158);border-radius:2px;cursor:pointer;outline:transparent;text-decoration:underline;transition:color 80ms cubic-bezier(0.165, 0.84, 0.44, 1), background 80ms linear;\">Bug 103093</a><span style=\"display:inline !important;\">: Admin Modernization || Products || Cash Benefit Configuration - Not able to save</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state Duplicate",
+    "System.State": "Duplicate",
+    "System.Tags": "found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T06:14:59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T05:41:51.3Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state Duplicate",
+    "System.State": "Duplicate",
+    "System.Tags": "Admin Modernization; found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T06:14:59Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:44.443Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-08T01:12:58.227Z",
+    "System.Description": "<p><b>Environment:</b> UAT, vings-backend admin products. Found by Track B from code while answering Task #101239 (2026-11-08). </p><p>Repro: GET /api/admin/products/config/cash-benefit-rules/configuration?prodPolicySeqId=&lt;product with no cash-benefit revision&gt;&amp;selectType=NW<br>-&gt; rows with planSeqId null, same productSeqId; POST the same rows back to /configuration (selectType NW) -&gt; 400. </p><p>Cause: CashBenefitConfigurationSaveRequestDto.planSeqId is @NotNull @Positive and SaveCashBenefitConfigurationService<br>requires distinct productSeqIds, while PR_CSHBEN_SELECT returns NULL BEN_PLAN_SEQ_ID / one PRODUCT_SEQ_ID for NW and<br>PR_CSHBEN_SAVE allocates BEN_PLAN_SEQ_ID for a new row. Expected: an NW save with the template's rows is accepted (201/200). </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state Duplicate",
+    "System.State": "Duplicate",
+    "System.Tags": "Admin Modernization; found from code; NW cash-benefit configuration save always rejected (400) - DTO vs procedure mismatch; qaagent-api-bug; TBDL; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "UAT: vings-backend admin: POST cash-benefit-rules/configuration rejects every NW (first) configuration - template rows carry planSeqId null and one productSeqId",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101567,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-11-25T06:14:59Z",
+   "format": "html",
+   "id": 13490481,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-11-25T06:14:59Z",
+   "renderedText": "",
+   "text": "<div>duplicate on bug -&nbsp;<br><br><a href=\"[internal-url]\" tabindex=0 style=\"box-sizing:border-box;color:rgb(0, 90, 158);border-radius:2px;cursor:pointer;outline:transparent;text-decoration:underline;transition:color 80ms cubic-bezier(0.165, 0.84, 0.44, 1), background 80ms linear;\">Bug 103093</a><span style=\"display:inline !important;\">: Admin Modernization || Products || Cash Benefit Configuration - Not able to save</span><br> </div>",
+   "version": 1,
+   "workItemId": 101567
+  },
+  {
+   "createdBy": {
+    "identity": "person-47e1bdac"
+   },
+   "createdDate": "2026-11-16T07:51:18.33Z",
+   "format": "html",
+   "id": 13463457,
+   "mentions": [
+    {
+     "artifactId": "fd522ed7-2714-6c5c-93d5-258b085e3d74",
+     "artifactType": "Person",
+     "commentId": 13463457,
+     "targetId": "fd522ed7-2714-6c5c-93d5-258b085e3d74"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-47e1bdac"
+   },
+   "modifiedDate": "2026-11-16T07:51:18.33Z",
+   "renderedText": "",
+   "text": "<div><div>Please do assign to the respective spoc of this api <a href=\"[internal-url]\" data-vss-mention=\"version:2.0,fd522ed7-2714-6c5c-93d5-258b085e3d74\">@Sukhada Kulkarni</a> </div><br> </div>",
+   "version": 1,
+   "workItemId": 101567
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:43.420Z"
+}

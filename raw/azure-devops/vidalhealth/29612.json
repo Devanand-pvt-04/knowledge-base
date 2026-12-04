@@ -1,0 +1,1401 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-08-07T14:27:00.54Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-08-07T14:27:00.54Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-09be1921"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e81bc65a"
+   },
+   "System.AuthorizedDate": "2025-08-08T04:57:40.543Z",
+   "System.ChangedBy": {
+    "identity": "person-e81bc65a"
+   },
+   "System.ChangedDate": "2025-08-08T04:57:40.543Z",
+   "System.CommentCount": 5,
+   "System.CreatedBy": {
+    "identity": "person-09be1921"
+   },
+   "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+   "System.Id": 29612,
+   "System.IterationId": 267,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 8C",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 279249368,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 24,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "elk; elk-errors-v4",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+   "System.Watermark": 297558,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 29612,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2025-08-07T08:39:28.57Z",
+     "id": 17662594,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-08-07T08:39:28.57Z",
+     "resourceModifiedDate": "2025-08-07T08:39:28.57Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-08-07T08:39:08.013Z",
+     "id": 17662593,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-08-07T08:39:08.013Z",
+     "resourceModifiedDate": "2025-08-07T08:39:08.013Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-07-25T09:35:25.93Z",
+     "id": 17615651,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-07-25T09:35:25.93Z",
+     "resourceModifiedDate": "2025-07-25T09:35:25.93Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-08-07T08:29:46.15Z",
+     "id": 17662564,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-08-07T08:29:46.15Z",
+     "resourceModifiedDate": "2025-08-07T08:29:46.15Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-08-07T13:07:42.177Z",
+     "id": 17664458,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-08-07T13:07:42.177Z",
+     "resourceModifiedDate": "2025-08-07T13:07:42.177Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 24
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-25T05:23:02.587Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Automation",
+    "System.AssignedTo": {
+     "identity": "person-e81bc65a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-07-25T05:23:02.587Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-25T05:23:02.587Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Automation",
+    "System.AssignedTo": {
+     "identity": "person-0a5f4b97"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-07-25T05:24:20.823Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-25T05:23:02.587Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-0a5f4b97"
+    },
+    "System.ChangedDate": "2025-07-25T08:42:45.31Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-07-25T09:08:52.193Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-07-25T09:34:42.78Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-07-25T09:35:25.93Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-28T03:51:41.28Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-07-28T03:51:41.28Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-28T03:51:41.28Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-07-28T10:32:00.38Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-28T10:32:04.22Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-07-28T10:32:04.22Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12427652,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-28T10:32:04.22Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-07-29T09:40:00.2Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.History": "<div>As discussed <a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>, we have to check prod elk logs after this bug goes live, marking as UAT tested. <a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a>&nbsp;FYI</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-07-29T09:40:47.35Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-08-06T00:25:23.107Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12460693,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-08-07T08:25:33.527Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12460698,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-08-07T08:27:16.797Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12460698,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-08-07T08:29:27.8Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,90a778ad-9f83-44c9-a2ab-c88b9a8a3a81\">@sameer sawakare</a>&nbsp;<br>As after deployment will monitor logs for same, for same 4xx validation errors.<br></div><div><a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a></div><div><br></div><div><a href=\"[internal-url]\">[internal-url]</a><br></div><div>curl --location '[internal-url] --location '[internal-url]' --header 'Accept: application/json, text/plain, */*' --header 'Accept-Language: en-US,en;q=0.9' --header 'Cache-Control: no-cache' --header 'Connection: keep-alive' --header 'Content-Type: application/json' --header 'Origin: [internal-url]' --header 'Pragma: no-cache' --header 'Referer: [internal-url]' --header 'Sec-Fetch-Dest: empty' --header 'Sec-Fetch-Mode: cors' --header 'Sec-Fetch-Site: same-site' --header 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36' --header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' --header 'sec-ch-ua: &quot;Not)A;Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;138&quot;, &quot;Google Chrome&quot;;v=&quot;138&quot;' --header 'sec-ch-ua-mobile: ?0' --header 'sec-ch-ua-platform: &quot;Windows&quot;' --header 'x-authorization: [REDACTED-SECRET]' --data '{&quot;historyChange&quot;:&quot;ID&quot;,&quot;enrollmentID&quot;:&quot;BLR-RL-3007-693-0000005-J&quot;}'lhealthtpa.com/preauth/Processing/SupportDoc/GetPolicyHistory' --header 'Accept: application/json, text/plain, */*' --header 'Accept-Language: en-US,en;q=0.9' --header 'Cache-Control: no-cache' --header 'Connection: keep-alive' --header 'Content-Type: application/json' --header 'Origin: [internal-url]' --header 'Pragma: no-cache' --header 'Referer: [internal-url]' --header 'Sec-Fetch-Dest: empty' --header 'Sec-Fetch-Mode: cors' --header 'Sec-Fetch-Site: same-site' --header 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36' --header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' --header 'sec-ch-ua: &quot;Not)A;Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;138&quot;, &quot;Google Chrome&quot;;v=&quot;138&quot;' --header 'sec-ch-ua-mobile: ?0' --header 'sec-ch-ua-platform: &quot;Windows&quot;' --header 'x-authorization: [REDACTED-SECRET]' --data '{&quot;historyChange&quot;:&quot;ID&quot;,&quot;enrollmentID&quot;:&quot;BLR-RL-3007-693-0000005-J&quot;}'</div><div><img src=\"[internal-url]\" alt=Image><br></div><div><br></div><div><br></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5a670859"
+    },
+    "System.ChangedDate": "2025-08-07T08:29:46.15Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-08-07T08:39:08.013Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-08-07T08:39:28.57Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12460835,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-07-29T09:40:47.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2025-08-07T09:07:06.833Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.History": "<div>stage tested:<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 19
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-07T09:08:42.48Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-08-07T09:08:42.48Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-07T09:08:42.48Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-08-07T13:07:42.177Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 21
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12462193,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-07T09:08:42.48Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-08-07T14:26:53.04Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.History": "<div>prod&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-08-07T14:27:00.54Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-07T14:27:00.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-08-07T14:27:00.54Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "elk",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 23
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added an or condition to get enrollmentID from claimantDtls if enrollmentID1 and enrollmentID2 are empty<br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">more 4xx occurances, as API rejects the request due to validation failure with error:</span><br style=\"box-sizing:border-box;\"><span style=\"display:inline !important;\">&quot;enrollmentID is mandatory&quot;.</span><br style=\"box-sizing:border-box;\"><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-07-25T09:08:52.193Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-08-07T14:27:00.54Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-07T14:27:00.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>/vapat/Processing/SupportDoc/GetPolicyHistory<br><br>Backend rejects the request due to validation failure with error:<br>&quot;enrollmentID is mandatory&quot;<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><br><br><span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.vidal.dto.ResponseVO&lt;java.util.ArrayList&lt;com.vidal.dto.processing.SupportVO&gt;&gt;&gt; com.vidal.controller.processing.SupportDocController.getPolicyHistoryList(com.vidal.dto.processing.SupportDoc.PolicyHistoryListInVO) throws java.lang.Exception: [Field error in object 'policyHistoryListInVO' on field 'enrollmentID': rejected value [null]; codes [NotEmpty.policyHistoryListInVO.enrollmentID,NotEmpty.enrollmentID,NotEmpty.java.lang.String,NotEmpty]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [policyHistoryListInVO.enrollmentID,enrollmentID]; arguments []; default message [enrollmentID]]; default message [enrollmentID is mandatory]]<br></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.ChangedDate": "2025-08-08T04:57:40.543Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2025-07-25T05:23:02.587Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "elk; elk-errors-v4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 preauth missing FE Validation Causing 400 Errors",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 29612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 24
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-08-07T14:26:53.04Z",
+   "format": "html",
+   "id": 12462193,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-08-07T14:26:53.04Z",
+   "renderedText": "",
+   "text": "<div>prod&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 29612
+  },
+  {
+   "createdBy": {
+    "identity": "person-09be1921"
+   },
+   "createdDate": "2025-08-07T09:07:06.833Z",
+   "format": "html",
+   "id": 12460835,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-09be1921"
+   },
+   "modifiedDate": "2025-08-07T09:07:06.833Z",
+   "renderedText": "",
+   "text": "<div>stage tested:<br><br> </div><div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 29612
+  },
+  {
+   "createdBy": {
+    "identity": "person-09be1921"
+   },
+   "createdDate": "2025-08-07T08:27:16.797Z",
+   "format": "html",
+   "id": 12460698,
+   "mentions": [
+    {
+     "artifactId": "4a831782-9435-459e-ac0f-d1a2da06ed4d",
+     "artifactType": "Person",
+     "commentId": 12460698,
+     "targetId": "4a831782-9435-459e-ac0f-d1a2da06ed4d"
+    },
+    {
+     "artifactId": "90a778ad-9f83-44c9-a2ab-c88b9a8a3a81",
+     "artifactType": "Person",
+     "commentId": 12460698,
+     "targetId": "90a778ad-9f83-44c9-a2ab-c88b9a8a3a81"
+    },
+    {
+     "artifactId": "9e673add-c406-45b5-af57-3faf92f22790",
+     "artifactType": "Person",
+     "commentId": 12460698,
+     "targetId": "9e673add-c406-45b5-af57-3faf92f22790"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-09be1921"
+   },
+   "modifiedDate": "2025-08-07T08:29:27.8Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,90a778ad-9f83-44c9-a2ab-c88b9a8a3a81\">@sameer sawakare</a>&nbsp;<br>As after deployment will monitor logs for same, for same 4xx validation errors.<br></div><div><a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a></div><div><br></div><div><a href=\"[internal-url]\">[internal-url]</a><br></div><div>curl --location '[internal-url] --location '[internal-url]' --header 'Accept: application/json, text/plain, */*' --header 'Accept-Language: en-US,en;q=0.9' --header 'Cache-Control: no-cache' --header 'Connection: keep-alive' --header 'Content-Type: application/json' --header 'Origin: [internal-url]' --header 'Pragma: no-cache' --header 'Referer: [internal-url]' --header 'Sec-Fetch-Dest: empty' --header 'Sec-Fetch-Mode: cors' --header 'Sec-Fetch-Site: same-site' --header 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36' --header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' --header 'sec-ch-ua: &quot;Not)A;Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;138&quot;, &quot;Google Chrome&quot;;v=&quot;138&quot;' --header 'sec-ch-ua-mobile: ?0' --header 'sec-ch-ua-platform: &quot;Windows&quot;' --header 'x-authorization: [REDACTED-SECRET]' --data '{&quot;historyChange&quot;:&quot;ID&quot;,&quot;enrollmentID&quot;:&quot;BLR-RL-3007-693-0000005-J&quot;}'lhealthtpa.com/preauth/Processing/SupportDoc/GetPolicyHistory' --header 'Accept: application/json, text/plain, */*' --header 'Accept-Language: en-US,en;q=0.9' --header 'Cache-Control: no-cache' --header 'Connection: keep-alive' --header 'Content-Type: application/json' --header 'Origin: [internal-url]' --header 'Pragma: no-cache' --header 'Referer: [internal-url]' --header 'Sec-Fetch-Dest: empty' --header 'Sec-Fetch-Mode: cors' --header 'Sec-Fetch-Site: same-site' --header 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36' --header 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' --header 'sec-ch-ua: &quot;Not)A;Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;138&quot;, &quot;Google Chrome&quot;;v=&quot;138&quot;' --header 'sec-ch-ua-mobile: ?0' --header 'sec-ch-ua-platform: &quot;Windows&quot;' --header 'x-authorization: [REDACTED-SECRET]' --data '{&quot;historyChange&quot;:&quot;ID&quot;,&quot;enrollmentID&quot;:&quot;BLR-RL-3007-693-0000005-J&quot;}'</div><div><img src=\"[internal-url]\" alt=Image><br></div><div><br></div><div><br></div>",
+   "version": 2,
+   "workItemId": 29612
+  },
+  {
+   "createdBy": {
+    "identity": "person-09be1921"
+   },
+   "createdDate": "2025-08-07T08:25:33.527Z",
+   "format": "html",
+   "id": 12460693,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-09be1921"
+   },
+   "modifiedDate": "2025-08-07T08:25:33.527Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br></div>",
+   "version": 1,
+   "workItemId": 29612
+  },
+  {
+   "createdBy": {
+    "identity": "person-09be1921"
+   },
+   "createdDate": "2025-07-29T09:40:00.2Z",
+   "format": "html",
+   "id": 12427652,
+   "mentions": [
+    {
+     "artifactId": "9e673add-c406-45b5-af57-3faf92f22790",
+     "artifactType": "Person",
+     "commentId": 12427652,
+     "targetId": "9e673add-c406-45b5-af57-3faf92f22790"
+    },
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12427652,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    },
+    {
+     "artifactId": "4a831782-9435-459e-ac0f-d1a2da06ed4d",
+     "artifactType": "Person",
+     "commentId": 12427652,
+     "targetId": "4a831782-9435-459e-ac0f-d1a2da06ed4d"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-09be1921"
+   },
+   "modifiedDate": "2025-07-29T09:40:00.2Z",
+   "renderedText": "",
+   "text": "<div>As discussed <a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>, we have to check prod elk logs after this bug goes live, marking as UAT tested. <a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a>&nbsp;FYI</div>",
+   "version": 1,
+   "workItemId": 29612
+  }
+ ],
+ "fetched_at": "2026-12-04T18:02:45.061Z"
+}

@@ -1,0 +1,1661 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<span><p>The issue occurs during the initial tariff calculation, where the remaining discounted amount after applying the overall discount is incorrectly added to the Rejected Amount field. However, after saving the preauth/tariff details, the system recalculates the values and reflects the correct amounts in the respective fields. </p><p>Since the Allowed Amount remains unchanged and there is no observed impact on the final payable amount, no excess payment or additional financial liability is observed in the validated scenario. </p><p>The issue is therefore considered a calculation/display inconsistency during the initial calculation rather than an actual financial impact. </p></span><br>",
+   "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+   "Custom.Source": "App",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T07:07:44.703Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-11-19T07:07:58.703Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-19T07:07:58.703Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-2b26cef9"
+   },
+   "System.AuthorizedDate": "2026-11-20T06:32:37.54Z",
+   "System.ChangedBy": {
+    "identity": "person-2b26cef9"
+   },
+   "System.ChangedDate": "2026-11-20T06:32:37.54Z",
+   "System.CommentCount": 6,
+   "System.CreatedBy": {
+    "identity": "person-34b7b804"
+   },
+   "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+   "System.Id": 102806,
+   "System.IterationId": 506,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Nov",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 282598779,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 27,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "PSETeam; qa-team; Released_26_NOV_OOB; V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+   "System.Watermark": 1076349,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 102806,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-20T06:32:37.54Z",
+     "id": 19578599,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-20T06:32:37.54Z",
+     "resourceModifiedDate": "2026-11-20T06:32:37.54Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-17T13:23:44.717Z",
+     "id": 19562326,
+     "name": "AFTER SAVE WORKING FINE.mp4",
+     "resourceCreatedDate": "2026-11-17T13:23:43.12Z",
+     "resourceModifiedDate": "2026-11-17T13:23:43.12Z",
+     "resourceSize": 19744833,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-17T13:07:23.497Z",
+     "id": 19562189,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-17T13:07:23.497Z",
+     "resourceModifiedDate": "2026-11-17T13:07:23.497Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-16T10:11:34.77Z",
+     "id": 19554406,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-16T10:11:34.77Z",
+     "resourceModifiedDate": "2026-11-16T10:11:34.77Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-17T12:51:15.647Z",
+     "id": 19562080,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-17T12:51:15.647Z",
+     "resourceModifiedDate": "2026-11-17T12:51:15.647Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-17T12:51:41.883Z",
+     "id": 19562081,
+     "name": "Branch",
+     "resourceCreatedDate": "2026-11-17T12:51:41.883Z",
+     "resourceModifiedDate": "2026-11-17T12:51:41.883Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-17T12:51:59.287Z",
+     "id": 19562085,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-17T12:51:59.287Z",
+     "resourceModifiedDate": "2026-11-17T12:51:59.287Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-20T06:18:35.663Z",
+     "id": 19578494,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-20T06:18:35.663Z",
+     "resourceModifiedDate": "2026-11-20T06:18:35.663Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 27
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13463970,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T10:02:52.223Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.ChangedDate": "2026-11-16T10:02:52.223Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.History": "@<F096C61F-6919-442E-9ACF-5E3E5DE476DB> @<8AFA3F00-C47A-6E3A-B974-B217C41F4CB7> @<FB71E2B1-A2B5-643E-9839-91B9349083F0> @<407B56B6-43CD-4957-B93E-9A643A4EB5C1> @<44B67D89-21D4-6001-B183-2069424D721A> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "PSETeam; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T10:11:17.08Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "PSETeam; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T10:11:34.77Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "PSETeam; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T10:12:08.353Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T10:12:08.353Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "PSETeam; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T10:12:08.353Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-16T10:22:52.64Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "PSETeam; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T10:12:08.353Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-11-17T06:07:12.96Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "PSETeam; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T06:49:18.067Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-11-17T06:49:18.067Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "PSETeam; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T06:49:18.067Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d261612b"
+    },
+    "System.ChangedDate": "2026-11-17T07:25:57.233Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13467576,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T06:49:18.067Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-11-17T09:17:10.727Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.History": "<div><p><span>Downgrading the priority from P0 to P1. Although the Rejected Amount is incorrectly displayed during the initial calculation, after saving the preauth/tarrif save, the correct amount is reflected in the respective fields. Additionally, the Allowed Amount remains unchanged. Hence, there is no observed impact on the final payable amount, and reducing priority would be appropriate based on the current impact.</span> </p><p><span>cc <a href=\"#\" data-vss-mention=\"version:2.0,79b29976-1731-46e9-9203-26adab401658\">@parul sharma2</a> </span> </p><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13468348,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T06:49:18.067Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-17T10:50:09.457Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.History": "<div><span><span><br>Body:<br>{<br></span><div>&nbsp; &quot;lineItemNbr&quot;: &quot;&quot;,<br> </div><div>&nbsp; &quot;accountHeadTypeId&quot;: &quot;ROO#Y&quot;,<br> </div><div>&nbsp; &quot;requestedAmt&quot;: 2000,<br> </div><div>&nbsp; &quot;ucrDeduAmt&quot;: 0,<br> </div><div>&nbsp; &quot;propDeduAmt&quot;: 0,<br> </div><div>&nbsp; &quot;allowedAmt&quot;: 1500,<br> </div><div>&nbsp; &quot;vidalCfgDistPercent&quot;: 10,<br> </div><div>&nbsp; &quot;nbrofDays&quot;: 1,<br> </div><div>&nbsp; &quot;implantUnit&quot;: 0,<br> </div><div>&nbsp; &quot;allowyn&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &quot;remarks&quot;: &quot;test&quot;,<br> </div><div>&nbsp; &quot;nonMedicalExpen&quot;: &quot;&quot;,<br> </div><div>&nbsp; &quot;deductionGroup&quot;: &quot;PPT&quot;,<br> </div><div>&nbsp; &quot;nbrOfBallons&quot;: 0,<br> </div><div>&nbsp; &quot;preauthSeqId&quot;: &quot;6383400&quot;,<br> </div><div>&nbsp; &quot;lineBillSeqid&quot;: &quot;207700&quot;,<br> </div><div>&nbsp; &quot;aprRejType&quot;: &quot;REJ&quot;,<br> </div><div>&nbsp; &quot;vidalCfgDist&quot;: 200,<br> </div><div>&nbsp; &quot;discDeduAmt&quot;: 400<br> </div><span>}</span><br><br>response:<br><br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;result&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;errorMessages&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;warningMessages&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;rejdAmt&quot;: 100,<br> </div><div>&nbsp; &nbsp; &quot;ucrAmt&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;propDedAmt&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;allowedAmt&quot;: 1500,<br> </div><div>&nbsp; &nbsp; &quot;vidalCfgDist&quot;: 200<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6323048844ce8399d9b3424a66084567&quot;<br> </div><span>}</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13468570,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-17T11:33:45.52Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><br>Marking as UAT tested </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-17T12:20:55.537Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13468968,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-17T12:22:01.423Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9f7defd9-98a5-4399-a28b-3e1f63cc6687\">@gaurav kumbhar</a>&nbsp;Please don not change priority since it's getting affected processors and calculation going wrongly and Preauth approved amount getting approved higer </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-17T12:51:15.647Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-17T12:51:41.883Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-17T12:51:59.287Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-11-17T13:07:23.497Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-17T13:09:22.19Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; ToBeReleased; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-11-17T13:23:44.717Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; ToBeReleased; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13470107,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-17T11:33:45.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-17T13:51:23.02Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><br>on prod </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; ToBeReleased; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-11-18T09:39:52.283Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T09:39:52.283Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-18T09:39:52.283Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "PSETeam; qa-team; ToBeReleased; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-11-18T09:39:52.283Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T09:39:52.283Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-18T09:43:02.38Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "PSETeam; qa-team; Released_26_NOV_OOB; ToBeReleased; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T10:11:17.08Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-11-18T09:39:52.283Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T09:39:52.283Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-18T09:43:08.363Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "PSETeam; qa-team; Released_26_NOV_OOB; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 23
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T07:07:44.703Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-19T07:07:44.703Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-19T07:07:44.703Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state UAT Tested",
+    "System.State": "UAT Tested",
+    "System.Tags": "PSETeam; qa-team; Released_26_NOV_OOB; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 24
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<span><p>The issue occurs during the initial tariff calculation, where the remaining discounted amount after applying the overall discount is incorrectly added to the Rejected Amount field. However, after saving the preauth/tariff details, the system recalculates the values and reflects the correct amounts in the respective fields. </p><p>Since the Allowed Amount remains unchanged and there is no observed impact on the final payable amount, no excess payment or additional financial liability is observed in the validated scenario. </p><p>The issue is therefore considered a calculation/display inconsistency during the initial calculation rather than an actual financial impact. </p></span><br>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T07:07:44.703Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-11-19T07:07:58.703Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-19T07:07:58.703Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-19T07:07:58.703Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "PSETeam; qa-team; Released_26_NOV_OOB; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 25
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<span><p>The issue occurs during the initial tariff calculation, where the remaining discounted amount after applying the overall discount is incorrectly added to the Rejected Amount field. However, after saving the preauth/tariff details, the system recalculates the values and reflects the correct amounts in the respective fields. </p><p>Since the Allowed Amount remains unchanged and there is no observed impact on the final payable amount, no excess payment or additional financial liability is observed in the validated scenario. </p><p>The issue is therefore considered a calculation/display inconsistency during the initial calculation rather than an actual financial impact. </p></span><br>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T07:07:44.703Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-11-19T07:07:58.703Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-19T07:07:58.703Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2b26cef9"
+    },
+    "System.ChangedDate": "2026-11-20T06:18:35.663Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "PSETeam; qa-team; Released_26_NOV_OOB; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 26
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Send DiscDeduAmt in payload of LineItemAmounts </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<span><p>The issue occurs during the initial tariff calculation, where the remaining discounted amount after applying the overall discount is incorrectly added to the Rejected Amount field. However, after saving the preauth/tariff details, the system recalculates the values and reflects the correct amounts in the respective fields. </p><p>Since the Allowed Amount remains unchanged and there is no observed impact on the final payable amount, no excess payment or additional financial liability is observed in the validated scenario. </p><p>The issue is therefore considered a calculation/display inconsistency during the initial calculation rather than an actual financial impact. </p></span><br>",
+    "Custom.RFTDate": "2026-11-16T10:11:40.5Z",
+    "Custom.Source": "App",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T07:07:44.703Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-11-19T07:07:58.703Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-19T07:07:58.703Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div style=\"font-family:'Segoe UI';\"><p><strong>Preauth Number:</strong> GUR-1126-PA-0214520 </p><p><strong>Description:</strong>\nAs observed in preauth <strong>GUR-1126-PA-0214520</strong>, at the tariff level, after applying the overall discount, the remaining discounted amount is incorrectly getting added to the <strong>Rejected Amount</strong>. </p><p>Due to this issue, the system is calculating a higher <strong>Approved Amount</strong>, resulting in excess payment to the hospital and increased liability for the TPA. </p><p><br> </p><p>UAT preauth :&nbsp;<span><span>BLR-1126-PA-0021643</span></span> </p> </div><br>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2b26cef9"
+    },
+    "System.ChangedDate": "2026-11-20T06:32:37.54Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-34b7b804"
+    },
+    "System.CreatedDate": "2026-11-16T10:02:52.223Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "PSETeam; qa-team; Released_26_NOV_OOB; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PSE: Incorrect Rejection Amount Calculation After Overall Discount in Preauth",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102806,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 27
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-11-17T13:51:23.02Z",
+   "format": "html",
+   "id": 13470107,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-11-17T13:51:23.02Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><br>on prod </div>",
+   "version": 1,
+   "workItemId": 102806
+  },
+  {
+   "createdBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "createdDate": "2026-11-17T12:22:01.423Z",
+   "format": "html",
+   "id": 13468968,
+   "mentions": [
+    {
+     "artifactId": "9f7defd9-98a5-4399-a28b-3e1f63cc6687",
+     "artifactType": "Person",
+     "commentId": 13468968,
+     "targetId": "9f7defd9-98a5-4399-a28b-3e1f63cc6687"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "modifiedDate": "2026-11-17T12:22:01.423Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9f7defd9-98a5-4399-a28b-3e1f63cc6687\">@gaurav kumbhar</a>&nbsp;Please don not change priority since it's getting affected processors and calculation going wrongly and Preauth approved amount getting approved higer </div>",
+   "version": 1,
+   "workItemId": 102806
+  },
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-11-17T11:33:45.52Z",
+   "format": "html",
+   "id": 13468570,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-11-17T11:33:45.52Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><br>Marking as UAT tested </div>",
+   "version": 1,
+   "workItemId": 102806
+  },
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-11-17T10:50:09.457Z",
+   "format": "html",
+   "id": 13468348,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-11-17T10:50:09.457Z",
+   "renderedText": "",
+   "text": "<div><span><span><br>Body:<br>{<br></span><div>&nbsp; &quot;lineItemNbr&quot;: &quot;&quot;,<br> </div><div>&nbsp; &quot;accountHeadTypeId&quot;: &quot;ROO#Y&quot;,<br> </div><div>&nbsp; &quot;requestedAmt&quot;: 2000,<br> </div><div>&nbsp; &quot;ucrDeduAmt&quot;: 0,<br> </div><div>&nbsp; &quot;propDeduAmt&quot;: 0,<br> </div><div>&nbsp; &quot;allowedAmt&quot;: 1500,<br> </div><div>&nbsp; &quot;vidalCfgDistPercent&quot;: 10,<br> </div><div>&nbsp; &quot;nbrofDays&quot;: 1,<br> </div><div>&nbsp; &quot;implantUnit&quot;: 0,<br> </div><div>&nbsp; &quot;allowyn&quot;: &quot;N&quot;,<br> </div><div>&nbsp; &quot;remarks&quot;: &quot;test&quot;,<br> </div><div>&nbsp; &quot;nonMedicalExpen&quot;: &quot;&quot;,<br> </div><div>&nbsp; &quot;deductionGroup&quot;: &quot;PPT&quot;,<br> </div><div>&nbsp; &quot;nbrOfBallons&quot;: 0,<br> </div><div>&nbsp; &quot;preauthSeqId&quot;: &quot;6383400&quot;,<br> </div><div>&nbsp; &quot;lineBillSeqid&quot;: &quot;207700&quot;,<br> </div><div>&nbsp; &quot;aprRejType&quot;: &quot;REJ&quot;,<br> </div><div>&nbsp; &quot;vidalCfgDist&quot;: 200,<br> </div><div>&nbsp; &quot;discDeduAmt&quot;: 400<br> </div><span>}</span><br><br>response:<br><br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;result&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;errorMessages&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;warningMessages&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;rejdAmt&quot;: 100,<br> </div><div>&nbsp; &nbsp; &quot;ucrAmt&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;propDedAmt&quot;: 0,<br> </div><div>&nbsp; &nbsp; &quot;allowedAmt&quot;: 1500,<br> </div><div>&nbsp; &nbsp; &quot;vidalCfgDist&quot;: 200<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6323048844ce8399d9b3424a66084567&quot;<br> </div><span>}</span><br> </div>",
+   "version": 1,
+   "workItemId": 102806
+  },
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-11-17T09:17:10.727Z",
+   "format": "html",
+   "id": 13467576,
+   "mentions": [
+    {
+     "artifactId": "79b29976-1731-46e9-9203-26adab401658",
+     "artifactType": "Person",
+     "commentId": 13467576,
+     "targetId": "79b29976-1731-46e9-9203-26adab401658"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-11-17T09:17:10.727Z",
+   "renderedText": "",
+   "text": "<div><p><span>Downgrading the priority from P0 to P1. Although the Rejected Amount is incorrectly displayed during the initial calculation, after saving the preauth/tarrif save, the correct amount is reflected in the respective fields. Additionally, the Allowed Amount remains unchanged. Hence, there is no observed impact on the final payable amount, and reducing priority would be appropriate based on the current impact.</span> </p><p><span>cc <a href=\"#\" data-vss-mention=\"version:2.0,79b29976-1731-46e9-9203-26adab401658\">@parul sharma2</a> </span> </p><br> </div>",
+   "version": 1,
+   "workItemId": 102806
+  },
+  {
+   "createdBy": {
+    "identity": "person-34b7b804"
+   },
+   "createdDate": "2026-11-16T10:02:52.223Z",
+   "format": "markdown",
+   "id": 13463970,
+   "mentions": [
+    {
+     "artifactId": "F096C61F-6919-442E-9ACF-5E3E5DE476DB",
+     "artifactType": "Person",
+     "commentId": 13463970,
+     "targetId": "F096C61F-6919-442E-9ACF-5E3E5DE476DB"
+    },
+    {
+     "artifactId": "8AFA3F00-C47A-6E3A-B974-B217C41F4CB7",
+     "artifactType": "Person",
+     "commentId": 13463970,
+     "targetId": "8AFA3F00-C47A-6E3A-B974-B217C41F4CB7"
+    },
+    {
+     "artifactId": "FB71E2B1-A2B5-643E-9839-91B9349083F0",
+     "artifactType": "Person",
+     "commentId": 13463970,
+     "targetId": "FB71E2B1-A2B5-643E-9839-91B9349083F0"
+    },
+    {
+     "artifactId": "407B56B6-43CD-4957-B93E-9A643A4EB5C1",
+     "artifactType": "Person",
+     "commentId": 13463970,
+     "targetId": "407B56B6-43CD-4957-B93E-9A643A4EB5C1"
+    },
+    {
+     "artifactId": "44B67D89-21D4-6001-B183-2069424D721A",
+     "artifactType": "Person",
+     "commentId": 13463970,
+     "targetId": "44B67D89-21D4-6001-B183-2069424D721A"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-34b7b804"
+   },
+   "modifiedDate": "2026-11-16T10:02:52.223Z",
+   "renderedText": "",
+   "text": "@<F096C61F-6919-442E-9ACF-5E3E5DE476DB> @<8AFA3F00-C47A-6E3A-B974-B217C41F4CB7> @<FB71E2B1-A2B5-643E-9839-91B9349083F0> @<407B56B6-43CD-4957-B93E-9A643A4EB5C1> @<44B67D89-21D4-6001-B183-2069424D721A> ",
+   "version": 1,
+   "workItemId": 102806
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:58.529Z"
+}

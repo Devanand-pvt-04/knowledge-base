@@ -1,0 +1,600 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Reset dependant form value on status change<br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<p>The issue was observed while saving the PA with In Progress status, where an incorrect error message was displayed and the status was not saved successfully. </p><p><span>After the fix, the </span><span>In Progress</span><span> status was retested and is now saved successfully without displaying the incorrect error message.</span> </p><br>",
+   "Custom.RFTDate": "2026-09-10T05:39:00.583Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:01:04.39Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:01:04.39Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedDate": "2026-09-30T06:01:04.39Z",
+   "System.ChangedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.ChangedDate": "2026-09-30T06:01:04.39Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+   "System.Id": 89102,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 279488182,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 10,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+   "System.Watermark": 966884,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 89102,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-29T10:16:53.553Z",
+     "id": 19322863,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-09-29T10:16:53.553Z",
+     "resourceModifiedDate": "2026-09-29T10:16:53.553Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-10T05:38:57.503Z",
+     "id": 19245041,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-09-10T05:38:57.503Z",
+     "resourceModifiedDate": "2026-09-10T05:38:57.503Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 10
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-10T05:36:03.85Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-10T05:36:03.85Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-10T05:38:30.383Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-10T05:38:57.503Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Reset dependant form value on status change<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-10T05:39:00.583Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-10T05:39:06.717Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-10T05:39:06.717Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Reset dependant form value on status change<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-10T05:39:00.583Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-10T09:29:03.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-10T09:29:03.957Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13312741,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Reset dependant form value on status change<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-10T05:39:00.583Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-10T09:29:03.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-11T05:18:44.627Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13312763,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Reset dependant form value on status change<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-09-10T05:39:00.583Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-10T09:29:03.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-11T05:21:14.77Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><br>The In Progress status is now saved successfully without displaying the incorrect error message.&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Reset dependant form value on status change<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<p>The issue was observed while saving the PA with In Progress status, where an incorrect error message was displayed and the status was not saved successfully. </p><p><span>After the fix, the </span><span>In Progress</span><span> status was retested and is now saved successfully without displaying the incorrect error message.</span> </p><br>",
+    "Custom.RFTDate": "2026-09-10T05:39:00.583Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-11T05:21:58.85Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-11T05:21:58.85Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Reset dependant form value on status change<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<p>The issue was observed while saving the PA with In Progress status, where an incorrect error message was displayed and the status was not saved successfully. </p><p><span>After the fix, the </span><span>In Progress</span><span> status was retested and is now saved successfully without displaying the incorrect error message.</span> </p><br>",
+    "Custom.RFTDate": "2026-09-10T05:39:00.583Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-11T05:21:58.85Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-29T10:16:53.553Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Reset dependant form value on status change<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<p>The issue was observed while saving the PA with In Progress status, where an incorrect error message was displayed and the status was not saved successfully. </p><p><span>After the fix, the </span><span>In Progress</span><span> status was retested and is now saved successfully without displaying the incorrect error message.</span> </p><br>",
+    "Custom.RFTDate": "2026-09-10T05:39:00.583Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-10T05:38:30.383Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:01:04.39Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:01:04.39Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><br> </p><p><strong><span>Description:</span></strong><br><span>When the PA status is initially set to </span><strong><span>Work In Progress</span></strong><span> and the Authorization page is saved successfully, changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span> and attempting to save the Authorization page results in an incorrect PDF selection validation error.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><span>Create a new PA.</span> </li><li><span>Navigate to the </span><strong><span>Authorization</span></strong><span> page.</span> </li><li><span>Select the PA status as </span><strong><span>Work In Progress</span></strong><span>.</span> </li><li><span>Save the Authorization page.</span> </li><li><span>Change the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>.</span> </li><li><span>Click </span><strong><span>Save</span></strong><span> again.</span> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>An error message </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> is displayed while saving the Authorization page.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Authorization page should be saved successfully when changing the status from </span><strong><span>Work In Progress</span></strong><span> to </span><strong><span>In Progress</span></strong><span>, without displaying the </span><strong><span>&quot;Please select one PDF&quot;</span></strong><span> validation error, unless PDF upload is actually mandatory for the selected status.</span> </p><p><strong><span>Impact:</span></strong><br><span>Users are unable to save the Authorization page after changing the PA status from Work In Progress to In Progress due to an incorrect PDF validation error.<br><br><img src=\"[internal-url]\" alt=Image><br></span> </p><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-30T06:01:04.39Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-09-10T05:36:03.85Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth>Error \"Please select one PDF\" is displayed when changing PA status from Work In Progress to In Progress and saving Authorization",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 89102,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-09-11T05:21:14.77Z",
+   "format": "html",
+   "id": 13312763,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-09-11T05:21:14.77Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><br>The In Progress status is now saved successfully without displaying the incorrect error message.&nbsp; </div>",
+   "version": 1,
+   "workItemId": 89102
+  },
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-09-11T05:18:44.627Z",
+   "format": "html",
+   "id": 13312741,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-09-11T05:18:44.627Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br></div>",
+   "version": 1,
+   "workItemId": 89102
+  }
+ ],
+ "fetched_at": "2026-12-04T18:34:11.448Z"
+}

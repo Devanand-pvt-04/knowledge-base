@@ -1,0 +1,1008 @@
+{
+ "item": {
+  "fields": {
+   "Custom.COEName": "IPD RI",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.ImpactMetric": "TAT",
+   "Custom.Module": "Corporate",
+   "Custom.Platform": "Vings V4",
+   "Custom.ProjectName": "Screen Enhancement",
+   "Custom.Source": "Backend",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "No",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-05-20T06:48:02.013Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-05-20T06:48:02.013Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-476716ef"
+   },
+   "System.AuthorizedDate": "2026-07-15T16:32:12.48Z",
+   "System.ChangedBy": {
+    "identity": "person-476716ef"
+   },
+   "System.ChangedDate": "2026-07-15T16:32:12.48Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-e30067f5"
+   },
+   "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+   "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+   "System.Id": 65215,
+   "System.IterationId": 396,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 5C",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 60748,
+   "System.PersonId": 276982860,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "6A-Grooming; BPR_2026; DRN_26Sprint5C",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+   "System.Watermark": 829328,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 65215,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #65215 in #65216",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-05-16T06:27:39.67Z",
+     "id": 18769966,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-05-16T06:27:39.67Z",
+     "resourceModifiedDate": "2026-05-16T06:27:39.67Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-05-11T12:47:47.79Z",
+     "id": 18747503,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-05-11T12:47:47.79Z",
+     "resourceModifiedDate": "2026-05-11T12:47:47.79Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13006795,
+    "version": 1
+   },
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "person-c7ab9e63"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T08:53:30.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-05T08:53:30.853Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.History": "Copied with all links from #60748",
+    "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T08:53:30.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-05T08:53:40.9Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T08:53:30.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-06T04:00:22.697Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-05T08:53:30.853Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-06T08:51:32.02Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-08T04:11:33.77Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-11T12:47:47.79Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T12:48:09.37Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-11T12:48:09.37Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-12T13:23:42.427Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-12T13:23:42.427Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T07:33:59.193Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-14T07:33:59.193Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T07:34:06.077Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-14T07:34:06.077Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "In Testing",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13035860,
+    "version": 1
+   },
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T07:34:06.077Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-14T13:01:49.02Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Working as Expected In UAT. Kindly approve the PR PA=&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">BLR-0526-PA-0011784</span>&nbsp;<img src=\"[internal-url]\" alt=Image></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "In Testing",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T13:01:53.23Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-14T13:01:53.23Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T13:01:53.23Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-05-16T06:27:39.67Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13049650,
+    "version": 1
+   },
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-14T13:01:53.23Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-20T06:47:57.367Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<span style=\"display:inline !important;\">&nbsp;Went live on 19/05/2026. hence closing the US.</span></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-05-20T06:48:02.013Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-20T06:48:02.013Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-20T06:48:02.013Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "6A-Grooming; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.COEName": "IPD RI",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "TAT",
+    "Custom.Module": "Corporate",
+    "Custom.Platform": "Vings V4",
+    "Custom.ProjectName": "Screen Enhancement",
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div style=\"font-family:'Segoe UI';\"><h3><strong>AC1: Reject Special Characters</strong> </h3><ul><li>When user enters special characters except&nbsp;<span style=\"font-family:monospace;display:inline !important;\">Single dot, Space, apostrophe</span> </li><li>Then the system must show an error:<br><strong>“Special characters are not allowed in the doctor’s name.”</strong> </li> </ul><h3><strong>AC2: Reject Numbers</strong> </h3><ul><li>Inputs containing any digit must be rejected. </li> </ul><h3><strong>AC3: Reject Repetitive Letter Patterns</strong> </h3><ul><li>Inputs like AA, BB, AAA,BBB,CCC must be blocked. </li> </ul><ul> </ul><h3><strong>AC4: Mandatory Validation on Save</strong> </h3><ul><li>System must not allow claim processing unless a valid doctor name is entered. </li> </ul><h3><strong>AC5: Error Message Format</strong> </h3><p>A generic message should show:<br><strong>“Please enter a valid doctor’s name. Numbers, special characters, and repeated letter patterns are not allowed.”</strong> </p> </div><br> ",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-08T04:11:33.77Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-05-20T06:48:02.013Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-20T06:48:02.013Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.ChangedDate": "2026-07-15T16:32:12.48Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-05-05T08:53:30.853Z",
+    "System.Description": "<div><p style=\"font-family:&quot;Segoe UI&quot;;\">As a Product Manager, I want to implement strict validation rules for the <em>Treating Doctor’s Name</em> field,<br> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><p style=\"font-family:&quot;Segoe UI&quot;;\">\nso that processors cannot enter invalid, incorrect, or meaningless values such as repeated letters, numbers, or alphanumeric combinations. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Problem Statement</strong> </h1><p style=\"font-family:&quot;Segoe UI&quot;;\">Processors often enter invalid values in the <em>Treating Doctor’s Name</em> field such as: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Repetitive letters (AA, BB,, etc.) </li><li>Numbers or alphanumeric combinations </li><li>Test data (e.g., “Test”, “Doc”, “---”, “123”, etc.) </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\">This leads to incorrect claim data, rejection by insurers, and quality issues. </p><p style=\"font-family:&quot;Segoe UI&quot;;\">The system must <strong>validate doctor name entries</strong> and <strong>block</strong> invalid formats, ensuring only meaningful, name-like text is accepted. </p><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Validation Rules (Must be Enforced)</strong> </h1><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>1. No Special Characters</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The name <strong>must not contain</strong> characters such as:\n<code>@ # $ % ^ &amp; * ( ) _ + - = { } [ ] | \\ : ; &quot; &lt; &gt; ? / , (Single dot, Space, apostrophe should be allowed along with name)</code> </p><p style=\"font-family:&quot;Segoe UI&quot;;\"><code><span></span></code> </p><font face=\"Segoe UI\"><br><b>2.Allowed Format:</b></font> </div><div><ul style=\"font-family:&quot;Segoe UI&quot;;\"><span><ul><li><ul><li>dot (for initials like A. B.) </li><li>apostrophe (O'Neil) </li><li>Space (for Multiple names) </li><li>hyphen (Anne-Marie) </li><li>REGEXP_LIKE(doctor_name, '^(Dr\\.?\\s)?[A-Za-z]+([ .''-][A-Za-z]+)*$') </li><li>It should not ask for space after (dot) </li> </ul> </li> </ul></span><li><code></code> </li> </ul><p style=\"font-family:&quot;Segoe UI&quot;;\"> </p><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>2. No Numbers</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">The field should <strong>reject</strong> values containing digits: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>1, 2, 3… </li> </ul><h3 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>3. No Repeated or Pattern-Based Names</strong> </h3><p style=\"font-family:&quot;Segoe UI&quot;;\">Reject names with: </p><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li><strong>Double letters without context:</strong> AA, BB, CC,AAA,BBB,CCC </li><li><strong>Single-word codes:</strong>&nbsp;TEST, SAMPLE </li><li>May allow prefixes such as <strong>Dr</strong>, <strong>Dr.</strong> </li> </ul><h1 style=\"font-family:&quot;Segoe UI&quot;;\"><strong>Example of Rejected Values</strong> </h1><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>AA </li><li>BB </li><li>AAA </li><li>BBB </li><li>D0C </li><li>Test </li><li>123 </li> </ul><ul style=\"font-family:&quot;Segoe UI&quot;;\"><li>Only Doctor </li> </ul> </div><div>nOTE :&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "6A-Grooming; BPR_2026; DRN_26Sprint5C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Pre -Auth] FE | Validation Rules for “Treating Doctor’s Name” Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 65215,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-05-20T06:47:57.367Z",
+   "format": "html",
+   "id": 13049650,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13049650,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-05-20T06:47:57.367Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<span style=\"display:inline !important;\">&nbsp;Went live on 19/05/2026. hence closing the US.</span></div>",
+   "version": 1,
+   "workItemId": 65215
+  },
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-05-14T13:01:49.02Z",
+   "format": "html",
+   "id": 13035860,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13035860,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-05-14T13:01:49.02Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Working as Expected In UAT. Kindly approve the PR PA=&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">BLR-0526-PA-0011784</span>&nbsp;<img src=\"[internal-url]\" alt=Image></div>",
+   "version": 1,
+   "workItemId": 65215
+  },
+  {
+   "createdBy": {
+    "identity": "person-e30067f5"
+   },
+   "createdDate": "2026-05-05T08:53:30.853Z",
+   "format": "html",
+   "id": 13006795,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e30067f5"
+   },
+   "modifiedDate": "2026-05-05T08:53:30.853Z",
+   "renderedText": "",
+   "text": "Copied with all links from #60748",
+   "version": 1,
+   "workItemId": 65215
+  }
+ ],
+ "fetched_at": "2026-12-04T18:27:22.230Z"
+}

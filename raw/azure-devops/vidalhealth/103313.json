@@ -1,0 +1,847 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>The Group Accountheads save was tested only with heads marked as included, the way the screen normally sends them, so rows with included = false were never checked. No test sent an unknown or over-long code as not included, or the same head once as included and once as not included. That's why the backend validating only included rows was missed, and why invalid or repeated rows were silently dropped with 200. Going forward, every save API that takes a list will be tested for invalid and repeated entries regardless of flags like included. Bug 103313's five test cases are now in the automation suite.<br> </div>",
+   "Custom.RFTDate": "2026-11-23T06:39:33.917Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:39:52.417Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedDate": "2026-12-03T06:33:03.537Z",
+   "System.ChangedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.ChangedDate": "2026-12-03T06:33:03.537Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+   "System.Id": 103313,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282436683,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; KANBAN; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+   "System.Watermark": 1109472,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 103313,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-19T08:28:17.063Z",
+     "id": 19573322,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-19T08:28:17.063Z",
+     "resourceModifiedDate": "2026-11-19T08:28:17.063Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-23T06:34:42.707Z",
+     "id": 19586815,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-23T06:34:42.707Z",
+     "resourceModifiedDate": "2026-11-23T06:34:42.707Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-12-03T06:33:03.537Z",
+     "id": 19641213,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-12-03T06:33:03.537Z",
+     "resourceModifiedDate": "2026-12-03T06:33:03.537Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-23T09:11:35.263Z",
+     "id": 19588038,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-23T09:11:35.263Z",
+     "resourceModifiedDate": "2026-11-23T09:11:35.263Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:17:57.903Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-18T11:17:57.903Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:17:57.903Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-19T08:28:17.063Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-19T08:28:22.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-19T08:28:45.26Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13483387,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-19T08:28:22.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T06:25:03.773Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.History": "<p>Retested on 23-Nov-2026 on UAT (build 297545, branch dk/bug-103313, commit 14f4a1c2 - PR 94162). QA product 1684816. Result: <b>FIXED</b> - every account head row is now validated, included or not. Note: PR 94162 is not merged into feat/admin yet.</p><p><b>1. Login :</b></p><pre><code>curl --request POST \\\n  --url [internal-url] \\\n  --header 'Content-Type: application/json' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --data '{\n  &quot;username&quot;: &quot;VEDA90563&quot;,\n  &quot;password&quot;: &quot;Vedant@123&quot;,\n  &quot;loginType&quot;: &quot;VINGS&quot;\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;SUCCESS&quot;,\n  &quot;data&quot;: {\n    &quot;multiFactor&quot;: false,\n    &quot;otpSent&quot;: false,\n    &quot;accessToken&quot;: &quot;&lt;access token - trimmed&gt;&quot;,\n    &quot;refreshToken&quot;: &quot;&lt;refresh token - trimmed&gt;&quot;,\n    &quot;modules&quot;: [\n      &quot;administration&quot;,\n      &quot;empanelment&quot;,\n      &quot;inward entry&quot;,\n      &quot;enrollment&quot;,\n      &quot;pre-authorization&quot;,\n      &quot;claims&quot;,\n      &quot;coding&quot;,\n      &quot;code cleanup&quot;,\n      &quot;finance&quot;,\n      &quot;customer care&quot;,\n      &quot;support&quot;,\n      &quot;reports&quot;,\n      &quot;ibmreports&quot;,\n      &quot;mis reports&quot;,\n      &quot;hospital information&quot;,\n      &quot;online information&quot;,\n      &quot;ins.comp. reports&quot;,\n      &quot;online reports&quot;,\n      &quot;broker reports&quot;,\n      &quot;customize reports&quot;,\n      &quot;login profile&quot;,\n      &quot;account info&quot;,\n      &quot;maintenance&quot;,\n      &quot;dataentryclaims&quot;,\n      &quot;dataentrycoding&quot;,\n      &quot;my profile&quot;,\n      &quot;dna&quot;,\n      &quot;auto allocation dashboard&quot;,\n      &quot;preauth&quot;\n    ],\n    &quot;sessionId&quot;: null,\n    &quot;expiryTime&quot;: 1795416875282,\n    &quot;resetPassword&quot;: false\n  },\n  &quot;trace&quot;: &quot;ba7bb618f7d9ef22e7cd7481abedecc2&quot;,\n  &quot;successful&quot;: true\n}</code></pre><p><b>2) Unknown code, not included (problem 1) - now 400:</b></p><pre><code>curl --request PUT \\\n  --url '[internal-url]' \\\n  --header 'Content-Type: application/json' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --header 'x-calling-source: V4ADMINISTRATION' \\\n  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_e5f9c743-eee0-4c78-849a-f4814cef9368&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;4c5a1b3b1327182a7ae8f8f1c1d08d12&quot;\n}</code></pre><p><b>3) Same head as included and not included (problem 2) - now 400:</b></p><pre><code>curl --request PUT \\\n  --url '[internal-url]' \\\n  --header 'Content-Type: application/json' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --header 'x-calling-source: V4ADMINISTRATION' \\\n  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: true,\n      &quot;authGroupSeqId&quot;: 628,\n      &quot;displayInAuthLetter&quot;: true\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId AAF is repeated&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_936f9e38-46ba-43f9-bf41-d75f099b91af&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;a6db3192bcae2abdb92cbabfbdcb1b91&quot;\n}</code></pre><p><b>4) Validation:</b></p><p>(not-included row first, then included)</p><pre><code>  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: true,\n      &quot;authGroupSeqId&quot;: 628,\n      &quot;displayInAuthLetter&quot;: true\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId AAF is repeated&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_d9d0490a-d53b-479b-97f9-b6d5f73d5831&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;e26740f1ba3710886543be939796d2e5&quot;\n}</code></pre><p>(same head not included twice)</p><pre><code>  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId AAF is repeated&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_2e053224-edb6-47c1-bd82-0c8a787a5d7c&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;e0c861f1ecf960c3481033a84b4663e0&quot;\n}</code></pre><p>(valid included row + unknown not-included row)</p><pre><code>  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: true,\n      &quot;authGroupSeqId&quot;: 628,\n      &quot;displayInAuthLetter&quot;: true\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_30f18861-3053-46de-86ac-dff8e9f5d5eb&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;13c91acfc7d2549fac470cbf627cd1b5&quot;\n}</code></pre><p><b>5) Valid save still works (PUT):</b></p><pre><code>curl --request PUT \\\n  --url '[internal-url]' \\\n  --header 'Content-Type: application/json' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --header 'x-calling-source: V4ADMINISTRATION' \\\n  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: true,\n      &quot;authGroupSeqId&quot;: 628,\n      &quot;displayInAuthLetter&quot;: true\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;ACL&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;SUCCESS&quot;,\n  &quot;data&quot;: {\n    &quot;prodPolicySeqId&quot;: 1684816,\n    &quot;accountHeads&quot;: [\n      {\n        &quot;accountHeadId&quot;: &quot;AAF&quot;,\n        &quot;accountHead&quot;: &quot;AIR AMBULANCE CHARGES&quot;,\n        &quot;included&quot;: true,\n        &quot;authGroupSeqId&quot;: 628,\n        &quot;displayInAuthLetter&quot;: true\n      },\n      {\n        &quot;accountHeadId&quot;: &quot;ACL&quot;,\n        &quot;accountHead&quot;: &quot;ACL INSTRUMENTATION CHARGE&quot;,\n        &quot;included&quot;: false,\n        &quot;authGroupSeqId&quot;: null,\n        &quot;displayInAuthLetter&quot;: false\n      },\n      &quot;... other 169 account heads (not included) ...&quot;\n    ],\n    &quot;authGroups&quot;: [\n      {\n        &quot;authGroupSeqId&quot;: 628,\n        &quot;groupName&quot;: &quot;QA AH group 1&quot;\n      },\n      {\n        &quot;authGroupSeqId&quot;: 629,\n        &quot;groupName&quot;: &quot;QA AH group 2&quot;\n      }\n    ]\n  },\n  &quot;trans_id&quot;: &quot;T_ID_7e698977-1394-4b99-82ad-15a98d0dc84c&quot;,\n  &quot;successful&quot;: true,\n  &quot;otel_trace&quot;: &quot;cc83eb3d5138c916312ac0ca1f2bdb17&quot;\n}</code></pre><p><b>6) Get after save (GET):</b></p><pre><code>curl --request GET \\\n  --url '[internal-url]' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --header 'x-calling-source: V4ADMINISTRATION'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;SUCCESS&quot;,\n  &quot;data&quot;: {\n    &quot;prodPolicySeqId&quot;: 1684816,\n    &quot;accountHeads&quot;: [\n      {\n        &quot;accountHeadId&quot;: &quot;AAF&quot;,\n        &quot;accountHead&quot;: &quot;AIR AMBULANCE CHARGES&quot;,\n        &quot;included&quot;: true,\n        &quot;authGroupSeqId&quot;: 628,\n        &quot;displayInAuthLetter&quot;: true\n      },\n      {\n        &quot;accountHeadId&quot;: &quot;ACL&quot;,\n        &quot;accountHead&quot;: &quot;ACL INSTRUMENTATION CHARGE&quot;,\n        &quot;included&quot;: false,\n        &quot;authGroupSeqId&quot;: null,\n        &quot;displayInAuthLetter&quot;: false\n      },\n      &quot;... other 169 account heads (not included) ...&quot;\n    ],\n    &quot;authGroups&quot;: [\n      {\n        &quot;authGroupSeqId&quot;: 628,\n        &quot;groupName&quot;: &quot;QA AH group 1&quot;\n      },\n      {\n        &quot;authGroupSeqId&quot;: 629,\n        &quot;groupName&quot;: &quot;QA AH group 2&quot;\n      }\n    ]\n  },\n  &quot;trans_id&quot;: &quot;T_ID_bcb80f04-0cb0-4ef2-b9ae-b71d8672cc44&quot;,\n  &quot;successful&quot;: true,\n  &quot;otel_trace&quot;: &quot;04734eacdc2025444c7c2e2d44c660ba&quot;\n}</code></pre>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-19T08:28:22.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:25:34.023Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T06:25:34.023Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13483436,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-19T08:28:22.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:25:34.023Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T06:34:28.487Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.History": "<p>Automated API test cases for this bug were added with PR <a href=\"[internal-url]\">[internal-url]</a>.</p><p>Test cases automated: TC_01, TC_02, TC_03, TC_04, TC_05.</p><ul><li>TC_01: unknown code with included = false is refused 400 &quot;unknown&quot;, nothing saved</li><li>TC_02: over-long code (301 characters) with included = false is refused 400, nothing saved</li><li>TC_03: same head sent as included and not included is refused 400 &quot;repeated&quot;, nothing saved</li><li>TC_04: same head sent twice as not included is refused 400 &quot;repeated&quot;, nothing saved</li><li>TC_05: regression - the full grid as the screen sends it still saves the included heads</li></ul><p>Tests: <code>ConfigurationApi.putApiAdminProductsConfigAuthAccountHeads_Bug103313_TC_01..TC_05</code>. UAT run 23-Nov-2026: 5 run, 5 pass.</p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-19T08:28:22.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:25:34.023Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T06:34:42.707Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The Group Accountheads save was tested only with heads marked as included, the way the screen normally sends them, so rows with included = false were never checked. No test sent an unknown or over-long code as not included, or the same head once as included and once as not included. That's why the backend validating only included rows was missed, and why invalid or repeated rows were silently dropped with 200. Going forward, every save API that takes a list will be tested for invalid and repeated entries regardless of flags like included. Bug 103313's five test cases are now in the automation suite.<br> </div>",
+    "Custom.RFTDate": "2026-11-23T06:39:33.917Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:39:52.417Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T06:39:52.417Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The Group Accountheads save was tested only with heads marked as included, the way the screen normally sends them, so rows with included = false were never checked. No test sent an unknown or over-long code as not included, or the same head once as included and once as not included. That's why the backend validating only included rows was missed, and why invalid or repeated rows were silently dropped with 200. Going forward, every save API that takes a list will be tested for invalid and repeated entries regardless of flags like included. Bug 103313's five test cases are now in the automation suite.<br> </div>",
+    "Custom.RFTDate": "2026-11-23T06:39:33.917Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:39:52.417Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-23T09:11:35.263Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The Group Accountheads save was tested only with heads marked as included, the way the screen normally sends them, so rows with included = false were never checked. No test sent an unknown or over-long code as not included, or the same head once as included and once as not included. That's why the backend validating only included rows was missed, and why invalid or repeated rows were silently dropped with 200. Going forward, every save API that takes a list will be tested for invalid and repeated entries regardless of flags like included. Bug 103313's five test cases are now in the automation suite.<br> </div>",
+    "Custom.RFTDate": "2026-11-23T06:39:33.917Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:39:52.417Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-24T05:18:54.317Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492046,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The Group Accountheads save was tested only with heads marked as included, the way the screen normally sends them, so rows with included = false were never checked. No test sent an unknown or over-long code as not included, or the same head once as included and once as not included. That's why the backend validating only included rows was missed, and why invalid or repeated rows were silently dropped with 200. Going forward, every save API that takes a list will be tested for invalid and repeated entries regardless of flags like included. Bug 103313's five test cases are now in the automation suite.<br> </div>",
+    "Custom.RFTDate": "2026-11-23T06:39:33.917Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:39:52.417Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The Group Accountheads save was tested only with heads marked as included, the way the screen normally sends them, so rows with included = false were never checked. No test sent an unknown or over-long code as not included, or the same head once as included and once as not included. That's why the backend validating only included rows was missed, and why invalid or repeated rows were silently dropped with 200. Going forward, every save API that takes a list will be tested for invalid and repeated entries regardless of flags like included. Bug 103313's five test cases are now in the automation suite.<br> </div>",
+    "Custom.RFTDate": "2026-11-23T06:39:33.917Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:39:52.417Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:48.5Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The Group Accountheads save was tested only with heads marked as included, the way the screen normally sends them, so rows with included = false were never checked. No test sent an unknown or over-long code as not included, or the same head once as included and once as not included. That's why the backend validating only included rows was missed, and why invalid or repeated rows were silently dropped with 200. Going forward, every save API that takes a list will be tested for invalid and repeated entries regardless of flags like included. Bug 103313's five test cases are now in the automation suite.<br> </div>",
+    "Custom.RFTDate": "2026-11-23T06:39:33.917Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:39:52.417Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>validate every Group Accountheads row, included or not<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>The Group Accountheads save was tested only with heads marked as included, the way the screen normally sends them, so rows with included = false were never checked. No test sent an unknown or over-long code as not included, or the same head once as included and once as not included. That's why the backend validating only included rows was missed, and why invalid or repeated rows were silently dropped with 200. Going forward, every save API that takes a list will be tested for invalid and repeated entries regardless of flags like included. Bug 103313's five test cases are now in the automation suite.<br> </div>",
+    "Custom.RFTDate": "2026-11-23T06:39:33.917Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-19T08:28:45.26Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T06:39:52.417Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>The Group Accountheads save checks each account head only when it is marked as included. A row with included = false is not checked at all. This causes three problems: </div><div><ol><li>An unknown or invalid code is accepted when it is not included.&nbsp;A made-up code, or a code over 300 characters, is accepted with 200 SUCCESS and silently dropped. </li><li>The same account head can be sent as both included and not included.&nbsp;The save answers 200 and keeps only the included row. Sending the same head included twice is correctly refused, so the repeat check misses this mixed case. </li> </ol> </div><div><br> </div><div><b>1: Save an unknown code with included = false (problem 1).</b> </div><div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: &lt;token&gt;' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response:&nbsp;<br><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Actual:&nbsp;200 SUCCESS, and the code is silently ignored. </div><div>Expected:&nbsp;400 &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;.<br><br> </div><div><b>2: Send the same head as included and as not included (problem 2).</b><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684816,<br></div><div>&nbsp; &quot;accountHeads&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: true,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: 628,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: true<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;accountHeadId&quot;: &quot;AAF&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;included&quot;: false,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;authGroupSeqId&quot;: null,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;displayInAuthLetter&quot;: false<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>Response :&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br>Actual:&nbsp;200 SUCCESS, and AAF is saved as included in group 628. </div><div>Expected:&nbsp;400 &quot;accountHeadId AAF is repeated&quot;.<br> </div><div><span style=\"\"><br></span> </div><br><div>Expected Result: </div><div><ul><li>Every account head in the request is validated, whether or not it is included. </li><li>An unknown or over-long code is refused with 400. </li><li>A head sent more than once is refused with 400, whatever its included value. </li> </ul> </div><div><br> </div><div>Actual Result: </div><div><ul><li>Rows with included = false are not validated and are silently dropped (200). </li><li>A head sent as both included and not included is accepted (200). </li> </ul> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-12-03T06:33:03.537Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T11:17:57.903Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Administration][Products] Configure Group Accountheads | Save does not properly validate account heads that are not included, or that are repeated",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103313,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:09.04Z",
+   "format": "html",
+   "id": 13492046,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:09.04Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 103313
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-11-23T06:34:28.487Z",
+   "format": "html",
+   "id": 13483436,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-11-23T06:34:28.487Z",
+   "renderedText": "",
+   "text": "<p>Automated API test cases for this bug were added with PR <a href=\"[internal-url]\">[internal-url]</a>.</p><p>Test cases automated: TC_01, TC_02, TC_03, TC_04, TC_05.</p><ul><li>TC_01: unknown code with included = false is refused 400 &quot;unknown&quot;, nothing saved</li><li>TC_02: over-long code (301 characters) with included = false is refused 400, nothing saved</li><li>TC_03: same head sent as included and not included is refused 400 &quot;repeated&quot;, nothing saved</li><li>TC_04: same head sent twice as not included is refused 400 &quot;repeated&quot;, nothing saved</li><li>TC_05: regression - the full grid as the screen sends it still saves the included heads</li></ul><p>Tests: <code>ConfigurationApi.putApiAdminProductsConfigAuthAccountHeads_Bug103313_TC_01..TC_05</code>. UAT run 23-Nov-2026: 5 run, 5 pass.</p>",
+   "version": 1,
+   "workItemId": 103313
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-11-23T06:25:03.773Z",
+   "format": "html",
+   "id": 13483387,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-11-23T06:25:03.773Z",
+   "renderedText": "",
+   "text": "<p>Retested on 23-Nov-2026 on UAT (build 297545, branch dk/bug-103313, commit 14f4a1c2 - PR 94162). QA product 1684816. Result: <b>FIXED</b> - every account head row is now validated, included or not. Note: PR 94162 is not merged into feat/admin yet.</p><p><b>1. Login :</b></p><pre><code>curl --request POST \\\n  --url [internal-url] \\\n  --header 'Content-Type: application/json' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --data '{\n  &quot;username&quot;: &quot;VEDA90563&quot;,\n  &quot;password&quot;: &quot;Vedant@123&quot;,\n  &quot;loginType&quot;: &quot;VINGS&quot;\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;SUCCESS&quot;,\n  &quot;data&quot;: {\n    &quot;multiFactor&quot;: false,\n    &quot;otpSent&quot;: false,\n    &quot;accessToken&quot;: &quot;&lt;access token - trimmed&gt;&quot;,\n    &quot;refreshToken&quot;: &quot;&lt;refresh token - trimmed&gt;&quot;,\n    &quot;modules&quot;: [\n      &quot;administration&quot;,\n      &quot;empanelment&quot;,\n      &quot;inward entry&quot;,\n      &quot;enrollment&quot;,\n      &quot;pre-authorization&quot;,\n      &quot;claims&quot;,\n      &quot;coding&quot;,\n      &quot;code cleanup&quot;,\n      &quot;finance&quot;,\n      &quot;customer care&quot;,\n      &quot;support&quot;,\n      &quot;reports&quot;,\n      &quot;ibmreports&quot;,\n      &quot;mis reports&quot;,\n      &quot;hospital information&quot;,\n      &quot;online information&quot;,\n      &quot;ins.comp. reports&quot;,\n      &quot;online reports&quot;,\n      &quot;broker reports&quot;,\n      &quot;customize reports&quot;,\n      &quot;login profile&quot;,\n      &quot;account info&quot;,\n      &quot;maintenance&quot;,\n      &quot;dataentryclaims&quot;,\n      &quot;dataentrycoding&quot;,\n      &quot;my profile&quot;,\n      &quot;dna&quot;,\n      &quot;auto allocation dashboard&quot;,\n      &quot;preauth&quot;\n    ],\n    &quot;sessionId&quot;: null,\n    &quot;expiryTime&quot;: 1795416875282,\n    &quot;resetPassword&quot;: false\n  },\n  &quot;trace&quot;: &quot;ba7bb618f7d9ef22e7cd7481abedecc2&quot;,\n  &quot;successful&quot;: true\n}</code></pre><p><b>2) Unknown code, not included (problem 1) - now 400:</b></p><pre><code>curl --request PUT \\\n  --url '[internal-url]' \\\n  --header 'Content-Type: application/json' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --header 'x-calling-source: V4ADMINISTRATION' \\\n  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_e5f9c743-eee0-4c78-849a-f4814cef9368&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;4c5a1b3b1327182a7ae8f8f1c1d08d12&quot;\n}</code></pre><p><b>3) Same head as included and not included (problem 2) - now 400:</b></p><pre><code>curl --request PUT \\\n  --url '[internal-url]' \\\n  --header 'Content-Type: application/json' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --header 'x-calling-source: V4ADMINISTRATION' \\\n  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: true,\n      &quot;authGroupSeqId&quot;: 628,\n      &quot;displayInAuthLetter&quot;: true\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId AAF is repeated&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_936f9e38-46ba-43f9-bf41-d75f099b91af&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;a6db3192bcae2abdb92cbabfbdcb1b91&quot;\n}</code></pre><p><b>4) Validation:</b></p><p>(not-included row first, then included)</p><pre><code>  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: true,\n      &quot;authGroupSeqId&quot;: 628,\n      &quot;displayInAuthLetter&quot;: true\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId AAF is repeated&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_d9d0490a-d53b-479b-97f9-b6d5f73d5831&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;e26740f1ba3710886543be939796d2e5&quot;\n}</code></pre><p>(same head not included twice)</p><pre><code>  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId AAF is repeated&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_2e053224-edb6-47c1-bd82-0c8a787a5d7c&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;e0c861f1ecf960c3481033a84b4663e0&quot;\n}</code></pre><p>(valid included row + unknown not-included row)</p><pre><code>  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: true,\n      &quot;authGroupSeqId&quot;: 628,\n      &quot;displayInAuthLetter&quot;: true\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;ZZZ_NOT_A_HEAD&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;FAIL&quot;,\n  &quot;message&quot;: &quot;accountHeadId ZZZ_NOT_A_HEAD is unknown&quot;,\n  &quot;type&quot;: &quot;BAD_REQUEST&quot;,\n  &quot;trans_id&quot;: &quot;T_ID_30f18861-3053-46de-86ac-dff8e9f5d5eb&quot;,\n  &quot;successful&quot;: false,\n  &quot;otel_trace&quot;: &quot;13c91acfc7d2549fac470cbf627cd1b5&quot;\n}</code></pre><p><b>5) Valid save still works (PUT):</b></p><pre><code>curl --request PUT \\\n  --url '[internal-url]' \\\n  --header 'Content-Type: application/json' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --header 'x-calling-source: V4ADMINISTRATION' \\\n  --data '{\n  &quot;prodPolicySeqId&quot;: 1684816,\n  &quot;accountHeads&quot;: [\n    {\n      &quot;accountHeadId&quot;: &quot;AAF&quot;,\n      &quot;included&quot;: true,\n      &quot;authGroupSeqId&quot;: 628,\n      &quot;displayInAuthLetter&quot;: true\n    },\n    {\n      &quot;accountHeadId&quot;: &quot;ACL&quot;,\n      &quot;included&quot;: false,\n      &quot;authGroupSeqId&quot;: null,\n      &quot;displayInAuthLetter&quot;: false\n    }\n  ]\n}'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;SUCCESS&quot;,\n  &quot;data&quot;: {\n    &quot;prodPolicySeqId&quot;: 1684816,\n    &quot;accountHeads&quot;: [\n      {\n        &quot;accountHeadId&quot;: &quot;AAF&quot;,\n        &quot;accountHead&quot;: &quot;AIR AMBULANCE CHARGES&quot;,\n        &quot;included&quot;: true,\n        &quot;authGroupSeqId&quot;: 628,\n        &quot;displayInAuthLetter&quot;: true\n      },\n      {\n        &quot;accountHeadId&quot;: &quot;ACL&quot;,\n        &quot;accountHead&quot;: &quot;ACL INSTRUMENTATION CHARGE&quot;,\n        &quot;included&quot;: false,\n        &quot;authGroupSeqId&quot;: null,\n        &quot;displayInAuthLetter&quot;: false\n      },\n      &quot;... other 169 account heads (not included) ...&quot;\n    ],\n    &quot;authGroups&quot;: [\n      {\n        &quot;authGroupSeqId&quot;: 628,\n        &quot;groupName&quot;: &quot;QA AH group 1&quot;\n      },\n      {\n        &quot;authGroupSeqId&quot;: 629,\n        &quot;groupName&quot;: &quot;QA AH group 2&quot;\n      }\n    ]\n  },\n  &quot;trans_id&quot;: &quot;T_ID_7e698977-1394-4b99-82ad-15a98d0dc84c&quot;,\n  &quot;successful&quot;: true,\n  &quot;otel_trace&quot;: &quot;cc83eb3d5138c916312ac0ca1f2bdb17&quot;\n}</code></pre><p><b>6) Get after save (GET):</b></p><pre><code>curl --request GET \\\n  --url '[internal-url]' \\\n  --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\\n  --header 'x-calling-source: V4ADMINISTRATION'</code></pre><p>response : </p><pre><code>{\n  &quot;status&quot;: &quot;SUCCESS&quot;,\n  &quot;data&quot;: {\n    &quot;prodPolicySeqId&quot;: 1684816,\n    &quot;accountHeads&quot;: [\n      {\n        &quot;accountHeadId&quot;: &quot;AAF&quot;,\n        &quot;accountHead&quot;: &quot;AIR AMBULANCE CHARGES&quot;,\n        &quot;included&quot;: true,\n        &quot;authGroupSeqId&quot;: 628,\n        &quot;displayInAuthLetter&quot;: true\n      },\n      {\n        &quot;accountHeadId&quot;: &quot;ACL&quot;,\n        &quot;accountHead&quot;: &quot;ACL INSTRUMENTATION CHARGE&quot;,\n        &quot;included&quot;: false,\n        &quot;authGroupSeqId&quot;: null,\n        &quot;displayInAuthLetter&quot;: false\n      },\n      &quot;... other 169 account heads (not included) ...&quot;\n    ],\n    &quot;authGroups&quot;: [\n      {\n        &quot;authGroupSeqId&quot;: 628,\n        &quot;groupName&quot;: &quot;QA AH group 1&quot;\n      },\n      {\n        &quot;authGroupSeqId&quot;: 629,\n        &quot;groupName&quot;: &quot;QA AH group 2&quot;\n      }\n    ]\n  },\n  &quot;trans_id&quot;: &quot;T_ID_bcb80f04-0cb0-4ef2-b9ae-b71d8672cc44&quot;,\n  &quot;successful&quot;: true,\n  &quot;otel_trace&quot;: &quot;04734eacdc2025444c7c2e2d44c660ba&quot;\n}</code></pre>",
+   "version": 1,
+   "workItemId": 103313
+  }
+ ],
+ "fetched_at": "2026-12-04T18:38:23.658Z"
+}

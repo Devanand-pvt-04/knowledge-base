@@ -1,0 +1,1287 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>NA </div>",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-12-09T04:50:58.76Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-12-09T04:50:58.76Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-2eddfe22"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-2eddfe22"
+   },
+   "System.AuthorizedDate": "2025-12-09T04:50:58.76Z",
+   "System.ChangedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "System.ChangedDate": "2025-12-09T04:50:58.76Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+   "System.Id": 43674,
+   "System.IterationId": 297,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 12C",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 42821,
+   "System.PersonId": 282285208,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 24,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+   "System.Watermark": 472976,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 43674,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-21T09:40:18.12Z",
+     "id": 18068755,
+     "name": "Bug-43674_StillFacing_Issue.mp4",
+     "resourceCreatedDate": "2025-11-21T09:40:16.107Z",
+     "resourceModifiedDate": "2025-11-21T09:40:16.107Z",
+     "resourceSize": 37617231,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-20T08:09:45.84Z",
+     "id": 18062802,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-11-20T08:09:45.84Z",
+     "resourceModifiedDate": "2025-11-20T08:09:45.84Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-24T04:50:19.367Z",
+     "id": 18072942,
+     "name": "Bug-43674_AllTabs_Verified.mp4",
+     "resourceCreatedDate": "2025-11-24T04:43:44.527Z",
+     "resourceModifiedDate": "2025-11-24T04:43:44.527Z",
+     "resourceSize": 60170925,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-28T05:59:18.27Z",
+     "id": 18096904,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-11-28T05:59:18.27Z",
+     "resourceModifiedDate": "2025-11-28T05:59:18.27Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-11-18T07:00:27.817Z",
+     "id": 18051123,
+     "name": "Bug-43674.mp4",
+     "resourceCreatedDate": "2025-11-18T07:00:24.623Z",
+     "resourceModifiedDate": "2025-11-18T07:00:24.623Z",
+     "resourceSize": 43114093,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   }
+  ],
+  "rev": 24
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T06:58:19.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-18T06:58:19.607Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T06:58:19.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-18T07:00:27.817Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T06:58:19.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-18T07:17:02.73Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T06:58:19.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-11-19T00:53:46.943Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T06:58:19.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-19T09:28:43.87Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-18T06:58:19.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedDate": "2025-11-20T04:58:20.31Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-20T08:01:16.32Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-20T08:09:32.227Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-20T08:09:45.84Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-20T08:09:53.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-20T08:09:53.227Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T05:51:44.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T05:51:44.573Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T05:51:44.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T09:34:28.75Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T05:51:44.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T09:40:05.393Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T05:51:44.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T09:40:18.12Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12687311,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T05:51:44.573Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T09:42:08.05Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Still facing issue PFA</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T09:42:09.813Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T09:42:09.813Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12687784,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T11:27:31.6Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-11-21T11:27:31.6Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,2d2eaebc-cf18-48d4-8615-a8c2c659bf1b\">@Aniket Pawar</a>&nbsp;as discussed, pipeline has been deployed on test.vidalhealthtpa.com, not test3 </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T11:56:08.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-21T11:56:08.447Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T11:56:08.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-24T04:50:19.367Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12689263,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-21T11:56:08.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-24T04:50:37.297Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.History": "<div>It is UAT tested PFA</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-24T04:50:49.717Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-11-24T04:50:49.717Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-24T04:50:49.717Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2025-11-28T05:59:18.27Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-11-24T04:50:49.717Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-12-03T00:55:38.503Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 23
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Handled unwanted cta click api calls<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-11-20T08:01:16.32Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-12-09T04:50:58.76Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-09T04:50:58.76Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Open <strong>Enigma</strong> through <strong>V2 Pre-Auth Rewrite</strong>. </p> </li><li><p>Go to the <strong>Search</strong> tab. </p> </li><li><p>Enter a <strong>Preauth Number</strong> and click the <strong>Search</strong> icon. </p> </li><li><p>In the result table, click on the <strong>Preauth Number</strong>. </p> </li> </ol><h3><strong>Actual Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> is getting triggered when: </p><ul><li><p>User clicks on the <strong>Preauth Number</strong> in the result table. </p> </li><li><p>User switches between module tabs such as <strong>General</strong>, <strong>Billing</strong>, <strong>Tariff</strong>, <strong>Support Documents</strong>, etc. </p> </li> </ul> </li><li><p>This behavior is <strong>incorrect</strong>, as these actions should not trigger the API. </p> </li> </ul><h3><strong>Expected Result:</strong> </h3><ul><li><p>The <strong>Capture CTA Click API</strong> should be triggered <strong>only</strong> when the user clicks on the <strong>Enigma Icon</strong>. </p> </li><li><p>The API <strong>should NOT</strong> be triggered when: </p> </li><ul><li><p>Clicking on the <strong>Preauth Number</strong>. </p> </li><li><p>Navigating or switching between any module tabs. </p> </li> </ul>  </ul><div><b>PFA</b> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2025-12-09T04:50:58.76Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2025-11-18T06:58:19.607Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Enigma FE - Capture CTA API Triggering Incorrectly on Preauth and Tab Navigation",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 43674,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 24
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-2eddfe22"
+   },
+   "createdDate": "2025-11-24T04:50:37.297Z",
+   "format": "html",
+   "id": 12689263,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "modifiedDate": "2025-11-24T04:50:37.297Z",
+   "renderedText": "",
+   "text": "<div>It is UAT tested PFA</div>",
+   "version": 1,
+   "workItemId": 43674
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2025-11-21T11:27:31.6Z",
+   "format": "html",
+   "id": 12687784,
+   "mentions": [
+    {
+     "artifactId": "2d2eaebc-cf18-48d4-8615-a8c2c659bf1b",
+     "artifactType": "Person",
+     "commentId": 12687784,
+     "targetId": "2d2eaebc-cf18-48d4-8615-a8c2c659bf1b"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2025-11-21T11:27:31.6Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,2d2eaebc-cf18-48d4-8615-a8c2c659bf1b\">@Aniket Pawar</a>&nbsp;as discussed, pipeline has been deployed on test.vidalhealthtpa.com, not test3 </div>",
+   "version": 1,
+   "workItemId": 43674
+  },
+  {
+   "createdBy": {
+    "identity": "person-2eddfe22"
+   },
+   "createdDate": "2025-11-21T09:42:08.05Z",
+   "format": "html",
+   "id": 12687311,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12687311,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "modifiedDate": "2025-11-21T09:42:08.05Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Still facing issue PFA</div>",
+   "version": 1,
+   "workItemId": 43674
+  }
+ ],
+ "fetched_at": "2026-12-04T18:09:09.628Z"
+}

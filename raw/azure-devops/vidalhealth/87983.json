@@ -1,0 +1,1127 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 13313907,
+   "version": 1
+  },
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>. </div>",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.ResolvedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ResolvedDate": "2026-09-11T10:43:55.287Z",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-11T10:43:55.287Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-97f53074"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedDate": "2026-09-11T10:43:55.287Z",
+   "System.ChangedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.ChangedDate": "2026-09-11T10:43:55.287Z",
+   "System.CommentCount": 7,
+   "System.CreatedBy": {
+    "identity": "person-97f53074"
+   },
+   "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+   "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,fbd30857-d54b-4165-bccb-55e0c283bfe7\">@Shreyas Deshmukh</a><br>Not able to reprodue on UAT &amp; Prod as well </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205157&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205157&quot;,&quot;doa&quot;:&quot;19/08/2026 12:00 AM&quot;,&quot;dod&quot;:&quot;21/08/2026 04:12 PM&quot;,&quot;patGenDtlSeqId&quot;:&quot;13407169&quot;,&quot;memberSeqId&quot;:&quot;111264796&quot;}'</span><br> </div>",
+   "System.Id": 87983,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 279488182,
+   "System.Reason": "Moved to state Rejected",
+   "System.Rev": 21,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Rejected",
+   "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+   "System.Watermark": 938237,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 87983,
+  "multilineFieldsFormat": {
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.History": "html"
+  },
+  "rev": 21
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>open V4 pre-auth&nbsp; </div><div>go to change DOD fill data and click on save api giving 500 </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-05T07:08:12.763Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>open V4 pre-auth&nbsp; </div><div>go to change DOD fill data and click on save api giving 500 </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-05T07:08:32.267Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div>open V4 pre-auth&nbsp; </div><div>go to change DOD fill data and click on save api giving 500 </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-05T07:09:03.977Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div> </div><div><ol><li>Login to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.<span></span> </li><li>\nSearch&nbsp;<strong>Pre-Auth</strong>.&nbsp;BLR-0926-PA-0205157 </li><li>\nOpen the pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter/update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result </h3><p>The Date of Discharge should be updated successfully, and the API should return a <strong>successful response</strong> without any 500 error. </p><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-05T07:27:38.46Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div> </div><div><ol><li>Login to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.<span></span> </li><li>\nSearch&nbsp;<strong>Pre-Auth</strong>.&nbsp;BLR-0926-PA-0205157 </li><li>\nOpen the pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter/update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result </h3><p>The Date of Discharge should be updated successfully, and the API should return a <strong>successful response</strong> without any 500 error. </p><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-05T07:29:09.33Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-05T07:37:49.067Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-05T07:40:32.5Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-05T07:51:21.057Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T07:08:12.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedBy": {
+     "identity": "person-847a7c23"
+    },
+    "System.ChangedDate": "2026-09-07T05:28:03.733Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-bc61e480"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T07:27:09.78Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:27:09.78Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedBy": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedDate": "2026-09-07T07:27:09.78Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13300707,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-bc61e480"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T07:27:09.78Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:27:09.78Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedBy": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedDate": "2026-09-07T07:41:22.03Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,fbd30857-d54b-4165-bccb-55e0c283bfe7\">@Shreyas Deshmukh</a> </div><div><br></div><div>In the curl request attached in the bug, the dod field is empty (<span style=\"font-family:monospace;background-color:rgb(234, 234, 234);display:inline !important;\">&quot;dod&quot;: &quot;&quot;</span>)<br></div><div><pre><code>curl --request POST \\\n  --url '[internal-url]' \\\n  --header 'accept: application/json, text/plain, */*' \\\n  --header 'accept-language: en-US,en;q=0.9' \\\n  --header 'content-type: application/json' \\\n  --header 'ocp-apim-subscription-key: ****' \\\n  --header 'origin: [internal-url]' \\\n  --header 'referer: [internal-url]' \\\n  --header 'x-authorization: [REDACTED-SECRET]****.****' \\\n  --header 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{\n    &quot;preauthNo&quot;: &quot;BLR-0926-PA-0205671&quot;,\n    &quot;selPreauthNo&quot;: &quot;BLR-0926-PA-0205671&quot;,\n    &quot;doa&quot;: &quot;05/09/2026 02:00 AM&quot;,\n    &quot;dod&quot;: &quot;&quot;,\n    &quot;patGenDtlSeqId&quot;: &quot;13385891&quot;,\n    &quot;memberSeqId&quot;: &quot;<span style=\"display:inline !important;\">113248904</span>&quot;\n  }'\n</code></pre><br></div><div><br></div><div>When testing with a valid non-empty dod :&nbsp;<br><pre><code><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">curl --request post \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--url [internal-url] \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--header 'Content-Type: application/json' \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--header 'x-calling-source: V4PREAUTH' \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--header 'x-user-detail: {&quot;userSeqId&quot;:394654,&quot;contactSequenceId&quot;:394654,&quot;username&quot;:&quot;SOME148164&quot;,&quot;id&quot;:&quot;SOME148164&quot;}' \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--data '{</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;preauthNo&quot;: &quot;KOC-01-05-PAL08837&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;selPreauthNo&quot;: &quot;KOC-01-05-PAL08837&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;doa&quot;: &quot;10/01/2005 12:00 AM&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;dod&quot;: &quot;19/01/2005 12:00 AM&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;patGenDtlSeqId&quot;: &quot;620&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;memberSeqId&quot;: &quot;160001&quot;</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">}'</p></code></pre><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><br></p><div>Response :&nbsp;<br></div><pre><code><div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">{</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;status&quot;: &quot;SUCCESS&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;statusMsg&quot;: &quot;SUCCESS&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;error&quot;: null,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;result&quot;: {</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; &nbsp; </span>&quot;successMsg&quot;: &quot;Date of Discharge updated Successfully.&quot;</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>},</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=&quot;</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">}</p><br></div><br></code></pre></div><div></div><div>The API successfully updates the Date of Discharge when dod<span>&nbsp;</span>is passed in the request.&nbsp;</div><div><br></div><div>Please check with the<span>&nbsp;</span><span style=\"box-sizing:border-box;border-width:0px;border-style:solid;\">frontend</span><span>&nbsp;</span>to ensure the Date of Discharge is binding and sending the populated dod<span>&nbsp;</span>value on Save.</div><div></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedBy": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedDate": "2026-09-07T07:41:32.723Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13300871,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-07T08:42:19.753Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,4577b97b-bd99-6953-b9f5-da38e53e770e\">@BH_Harsh Patil</a>&nbsp;please assign to resp dev</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedDate": "2026-09-07T08:42:21.433Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 9C",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13301592,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-09-07T11:25:08.177Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.History": "<div>Moving to Sprint -&nbsp;26 Sprint Sept </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-bc61e480"
+    },
+    "System.ChangedDate": "2026-09-08T04:55:56.397Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13307516,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-09T09:24:03.24Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9f7defd9-98a5-4399-a28b-3e1f63cc6687\">@gaurav kumbhar</a>&nbsp;can you provide credentials with change dod tab permission and a case for repro </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 17
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13309585,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "person-bc61e480"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T05:22:48.453Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; </div><div>Creds---SOME148164<br>pwd-----Bfhl@321<br>022525 </div><div><br> </div><div>Use same case </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-11T04:40:51.863Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13312558,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T07:41:32.723Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-11T04:45:54.407Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9f7defd9-98a5-4399-a28b-3e1f63cc6687\">@gaurav kumbhar</a>&nbsp;Unable to repro this bug on UAT, can you check this </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Investigation Complete",
+    "System.State": "New",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 20
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13313907,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-09-11T10:43:55.287Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-11T10:43:55.287Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><h3>Module:<span></span> </h3><p><strong>V4 Pre-Auth – Change DOD</strong> </p><h3>Environment: </h3><p><strong>V4 Pre-Auth Portal</strong> </p><h3>Description: </h3><p>While updating the <strong>Date of Discharge (DOD)</strong> for Pre-Auth <strong>BLR-0926-PA-0205157</strong>, the Change DOD API returns a <strong>500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Steps to Reproduce: </h3><ol><li>\nLogin to the <strong>V4 Pre-Auth Portal</strong> with valid credentials.\n</li><li>\nSearch for the Pre-Auth <strong>BLR-0926-PA-0205157</strong>.\n</li><li>\nOpen the Pre-Auth details.\n</li><li>\nNavigate to the <strong>Change DOD (Date of Discharge)</strong> option.\n</li><li>\nEnter or update the required <strong>Date of Discharge</strong> details.\n</li><li>\nClick the <strong>Save</strong> button.\n</li><li>\nObserve the API response.\n</li> </ol><h3>Actual Result: </h3><p>The <strong>Change DOD API returns a 500 Internal Server Error</strong> when the user clicks <strong>Save</strong>. </p><h3>Expected Result: </h3><p>The <strong>Date of Discharge should be updated successfully</strong>, and the API should return a <strong>successful response</strong> without any 500 error. </p><h3>Impact: </h3><p>Users are unable to update the <strong>Date of Discharge</strong>, which prevents the required Pre-Auth information from being updated successfully. </p><br> </div><div><br> </div><div>case number&nbsp;&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0205157 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><br> </div><div><span>{<br></span><div>&nbsp; &nbsp; &quot;timestamp&quot;: 1788591966807,<br> </div><div>&nbsp; &nbsp; &quot;status&quot;: 500,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;path&quot;: &quot;/preauth/common/savePreauthDod&quot;<br> </div><span>}</span><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205671&quot;,&quot;doa&quot;:&quot;05/09/2026 02:00 AM&quot;,&quot;dod&quot;:&quot;&quot;,&quot;patGenDtlSeqId&quot;:&quot;13385891&quot;,&quot;memberSeqId&quot;:&quot;113248904&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-97f53074"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-11T10:43:55.287Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-97f53074"
+    },
+    "System.CreatedDate": "2026-09-05T07:08:12.763Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,fbd30857-d54b-4165-bccb-55e0c283bfe7\">@Shreyas Deshmukh</a><br>Not able to reprodue on UAT &amp; Prod as well </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205157&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205157&quot;,&quot;doa&quot;:&quot;19/08/2026 12:00 AM&quot;,&quot;dod&quot;:&quot;21/08/2026 04:12 PM&quot;,&quot;patGenDtlSeqId&quot;:&quot;13407169&quot;,&quot;memberSeqId&quot;:&quot;111264796&quot;}'</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state Rejected",
+    "System.State": "Rejected",
+    "System.Tags": "bug bash; bug_bash; bug_bash_5thSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 pre-auth | save pre-auth DOD api giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87983,
+   "multilineFieldsFormat": {
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 21
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-09-11T10:43:55.287Z",
+   "format": "html",
+   "id": 13313907,
+   "mentions": [
+    {
+     "artifactId": "fbd30857-d54b-4165-bccb-55e0c283bfe7",
+     "artifactType": "Person",
+     "commentId": 13313907,
+     "targetId": "fbd30857-d54b-4165-bccb-55e0c283bfe7"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-09-11T10:43:55.287Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,fbd30857-d54b-4165-bccb-55e0c283bfe7\">@Shreyas Deshmukh</a><br>Not able to reprodue on UAT &amp; Prod as well </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;preauthNo&quot;:&quot;BLR-0926-PA-0205157&quot;,&quot;selPreauthNo&quot;:&quot;BLR-0926-PA-0205157&quot;,&quot;doa&quot;:&quot;19/08/2026 12:00 AM&quot;,&quot;dod&quot;:&quot;21/08/2026 04:12 PM&quot;,&quot;patGenDtlSeqId&quot;:&quot;13407169&quot;,&quot;memberSeqId&quot;:&quot;111264796&quot;}'</span><br> </div>",
+   "version": 1,
+   "workItemId": 87983
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-09-11T04:45:54.407Z",
+   "format": "html",
+   "id": 13312558,
+   "mentions": [
+    {
+     "artifactId": "9f7defd9-98a5-4399-a28b-3e1f63cc6687",
+     "artifactType": "Person",
+     "commentId": 13312558,
+     "targetId": "9f7defd9-98a5-4399-a28b-3e1f63cc6687"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-09-11T04:45:54.407Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9f7defd9-98a5-4399-a28b-3e1f63cc6687\">@gaurav kumbhar</a>&nbsp;Unable to repro this bug on UAT, can you check this </div>",
+   "version": 1,
+   "workItemId": 87983
+  },
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-09-10T05:22:48.453Z",
+   "format": "html",
+   "id": 13309585,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13309585,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-09-10T05:22:48.453Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; </div><div>Creds---SOME148164<br>pwd-----Bfhl@321<br>022525 </div><div><br> </div><div>Use same case </div>",
+   "version": 1,
+   "workItemId": 87983
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-09-09T09:24:03.24Z",
+   "format": "html",
+   "id": 13307516,
+   "mentions": [
+    {
+     "artifactId": "9f7defd9-98a5-4399-a28b-3e1f63cc6687",
+     "artifactType": "Person",
+     "commentId": 13307516,
+     "targetId": "9f7defd9-98a5-4399-a28b-3e1f63cc6687"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-09-09T09:24:03.24Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9f7defd9-98a5-4399-a28b-3e1f63cc6687\">@gaurav kumbhar</a>&nbsp;can you provide credentials with change dod tab permission and a case for repro </div>",
+   "version": 1,
+   "workItemId": 87983
+  },
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-09-07T11:25:08.177Z",
+   "format": "html",
+   "id": 13301592,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-09-07T11:25:08.177Z",
+   "renderedText": "",
+   "text": "<div>Moving to Sprint -&nbsp;26 Sprint Sept </div>",
+   "version": 1,
+   "workItemId": 87983
+  },
+  {
+   "createdBy": {
+    "identity": "person-97f53074"
+   },
+   "createdDate": "2026-09-07T08:42:19.753Z",
+   "format": "html",
+   "id": 13300871,
+   "mentions": [
+    {
+     "artifactId": "4577b97b-bd99-6953-b9f5-da38e53e770e",
+     "artifactType": "Person",
+     "commentId": 13300871,
+     "targetId": "4577b97b-bd99-6953-b9f5-da38e53e770e"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-97f53074"
+   },
+   "modifiedDate": "2026-09-07T08:42:19.753Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,4577b97b-bd99-6953-b9f5-da38e53e770e\">@BH_Harsh Patil</a>&nbsp;please assign to resp dev</div>",
+   "version": 1,
+   "workItemId": 87983
+  },
+  {
+   "createdBy": {
+    "identity": "person-bc61e480"
+   },
+   "createdDate": "2026-09-07T07:41:22.03Z",
+   "format": "html",
+   "id": 13300707,
+   "mentions": [
+    {
+     "artifactId": "fbd30857-d54b-4165-bccb-55e0c283bfe7",
+     "artifactType": "Person",
+     "commentId": 13300707,
+     "targetId": "fbd30857-d54b-4165-bccb-55e0c283bfe7"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-bc61e480"
+   },
+   "modifiedDate": "2026-09-07T07:41:22.03Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,fbd30857-d54b-4165-bccb-55e0c283bfe7\">@Shreyas Deshmukh</a> </div><div><br></div><div>In the curl request attached in the bug, the dod field is empty (<span style=\"font-family:monospace;background-color:rgb(234, 234, 234);display:inline !important;\">&quot;dod&quot;: &quot;&quot;</span>)<br></div><div><pre><code>curl --request POST \\\n  --url '[internal-url]' \\\n  --header 'accept: application/json, text/plain, */*' \\\n  --header 'accept-language: en-US,en;q=0.9' \\\n  --header 'content-type: application/json' \\\n  --header 'ocp-apim-subscription-key: ****' \\\n  --header 'origin: [internal-url]' \\\n  --header 'referer: [internal-url]' \\\n  --header 'x-authorization: [REDACTED-SECRET]****.****' \\\n  --header 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{\n    &quot;preauthNo&quot;: &quot;BLR-0926-PA-0205671&quot;,\n    &quot;selPreauthNo&quot;: &quot;BLR-0926-PA-0205671&quot;,\n    &quot;doa&quot;: &quot;05/09/2026 02:00 AM&quot;,\n    &quot;dod&quot;: &quot;&quot;,\n    &quot;patGenDtlSeqId&quot;: &quot;13385891&quot;,\n    &quot;memberSeqId&quot;: &quot;<span style=\"display:inline !important;\">113248904</span>&quot;\n  }'\n</code></pre><br></div><div><br></div><div>When testing with a valid non-empty dod :&nbsp;<br><pre><code><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">curl --request post \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--url [internal-url] \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--header 'Content-Type: application/json' \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--header 'x-calling-source: V4PREAUTH' \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--header 'x-user-detail: {&quot;userSeqId&quot;:394654,&quot;contactSequenceId&quot;:394654,&quot;username&quot;:&quot;SOME148164&quot;,&quot;id&quot;:&quot;SOME148164&quot;}' \\</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>--data '{</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;preauthNo&quot;: &quot;KOC-01-05-PAL08837&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;selPreauthNo&quot;: &quot;KOC-01-05-PAL08837&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;doa&quot;: &quot;10/01/2005 12:00 AM&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;dod&quot;: &quot;19/01/2005 12:00 AM&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;patGenDtlSeqId&quot;: &quot;620&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;memberSeqId&quot;: &quot;160001&quot;</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">}'</p></code></pre><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><br></p><div>Response :&nbsp;<br></div><pre><code><div><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">{</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;status&quot;: &quot;SUCCESS&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;statusMsg&quot;: &quot;SUCCESS&quot;,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;error&quot;: null,</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;result&quot;: {</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; &nbsp; </span>&quot;successMsg&quot;: &quot;Date of Discharge updated Successfully.&quot;</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>},</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><span>&nbsp; </span>&quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=&quot;</p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">}</p><br></div><br></code></pre></div><div></div><div>The API successfully updates the Date of Discharge when dod<span>&nbsp;</span>is passed in the request.&nbsp;</div><div><br></div><div>Please check with the<span>&nbsp;</span><span style=\"box-sizing:border-box;border-width:0px;border-style:solid;\">frontend</span><span>&nbsp;</span>to ensure the Date of Discharge is binding and sending the populated dod<span>&nbsp;</span>value on Save.</div><div></div>",
+   "version": 1,
+   "workItemId": 87983
+  }
+ ],
+ "fetched_at": "2026-12-04T18:33:53.405Z"
+}

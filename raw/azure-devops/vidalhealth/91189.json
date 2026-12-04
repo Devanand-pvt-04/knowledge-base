@@ -1,0 +1,571 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "No",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-24T09:30:56.027Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T09:30:56.027Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "subject"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e73c61f5"
+   },
+   "System.AuthorizedDate": "2026-12-04T11:37:48.52Z",
+   "System.ChangedBy": {
+    "identity": "person-e73c61f5"
+   },
+   "System.ChangedDate": "2026-12-04T11:37:48.52Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "subject"
+   },
+   "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+   "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+   "System.Id": 91189,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282595076,
+   "System.Reason": "Completed",
+   "System.Rev": 9,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+   "System.Watermark": 1113083,
+   "System.WorkItemType": "Task"
+  },
+  "id": 91189,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-24T07:06:49.5Z",
+     "id": 19302865,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-09-24T07:06:49.5Z",
+     "resourceModifiedDate": "2026-09-24T07:06:49.5Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-12-04T11:37:48.52Z",
+     "id": 19648515,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-12-04T11:37:48.52Z",
+     "resourceModifiedDate": "2026-12-04T11:37:48.52Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-24T09:25:29.413Z",
+     "id": 19304125,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-09-24T09:25:29.413Z",
+     "resourceModifiedDate": "2026-09-24T09:25:29.413Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-06T05:18:32.677Z",
+     "id": 19522246,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-06T05:18:32.677Z",
+     "resourceModifiedDate": "2026-11-06T05:18:32.677Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 9
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T07:03:22.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-24T07:03:22.517Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-24T07:03:52.71Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-24T07:06:49.5Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-24T07:09:19.507Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "Task"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-24T09:25:29.413Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "Task"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13338182,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-24T09:30:55.083Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,853a00d8-6a76-60ff-8bf0-d45bdc8abaad\">@Drashti Dhakar</a>&nbsp;Marking this closed as the changes have been merged into the feature branch</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "Task"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-24T09:30:56.027Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T09:30:56.027Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-24T09:30:56.027Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Completed",
+    "System.State": "Closed",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "Task"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-24T09:30:56.027Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T09:30:56.027Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e73c61f5"
+    },
+    "System.ChangedDate": "2026-11-06T05:18:32.677Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Completed",
+    "System.State": "Closed",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "Task"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">Role Details sheet renders permissions from the detail endpoint, with loading skeleton and error state. </li><li style=\"unicode-bidi:plaintext;\">Edit Role sheet loads existing permissions before the editor mounts and pre-populates the saved tree (registry/JSON mode inferred from payload). </li><li style=\"unicode-bidi:plaintext;\">Save is disabled while loading and blocked on fetch failure. </li><li style=\"unicode-bidi:plaintext;\">Assign Role preview (matrix + Raw JSON panel) shows the selected role's permissions; switching roles refetches. </li><li style=\"unicode-bidi:plaintext;\">Analysis matrix resolves all selected roles in parallel and shows loading until settled. </li><li style=\"unicode-bidi:plaintext;\">Saving a role invalidates the cached detail so reopening shows updated permissions. </li><li style=\"unicode-bidi:plaintext;\">No regression on Roles tab listing, pagination, filters or search. </li> </ol><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-24T07:03:52.71Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-24T09:30:56.027Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-24T09:30:56.027Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e73c61f5"
+    },
+    "System.ChangedDate": "2026-12-04T11:37:48.52Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-24T07:03:22.517Z",
+    "System.Description": "<p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\">The <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles</code> list endpoint previously returned each role's full <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array. It now returns identity fields only. A new endpoint <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">GET /roles/{roleSeqId}</code> returns a single role together with its <code style=\"color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">permissions</code> array, and is now the only source of a role's permission tree.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Scope</em> — Consume the new detail endpoint everywhere the Admin app renders or edits role permissions, so no screen depends on the list response for permission data.</p><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Implementation notes</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRole.permissions</code><span>&nbsp;</span>made optional; new<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code><span>&nbsp;</span>type for the detail response.</li><li style=\"unicode-bidi:plaintext;\"><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">getRoleById</code><span>&nbsp;</span>typed to<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">ApiRoleDetail</code>, pointed at<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">USER_MANAGEMENT_ENDPOINTS.roles.detail</code>.</li><li style=\"unicode-bidi:plaintext;\">New<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetail</code><span>&nbsp;</span>(single role) and<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useRoleDetails</code><span>&nbsp;</span>(parallel, via<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">useQueries</code>) hooks. Both key off<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">roleQueryKeys.detail</code>, which sits under the existing<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">all</code><span>&nbsp;</span>invalidation root, so role saves refresh them.</li><li style=\"unicode-bidi:plaintext;\">Consumers rewired: Role Details sheet, Role Form sheet (edit), Assign Role preview, Analysis matrix.</li></ul><p style=\"margin-top:0.1em;margin-bottom:0.2em;unicode-bidi:plaintext;color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><em>Design decisions worth reviewing</em></p><ul style=\"color:rgb(191, 191, 191);font-family:-apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;background-color:rgb(25, 26, 27);\"><li style=\"unicode-bidi:plaintext;\">The privilege editors seed from<span>&nbsp;</span><code style=\"font-family:monospace;color:rgb(140, 140, 140);padding:2px 4px;border-radius:3px;word-break:break-word;font-size:0.9em;\">initialPrivileges</code><span>&nbsp;</span>on mount and never reseed, so in edit mode the editor is held behind a loading placeholder until the detail resolves — otherwise it seeds empty and silently stays that way.</li><li style=\"unicode-bidi:plaintext;\">Save is disabled while the fetch is pending or if it failed, so an unloaded tree can never overwrite real permissions.</li></ul>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Completed",
+    "System.State": "Closed",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management] - Consume Role Detail API (GET /roles/{roleSeqId}) for Role Permissions - FE Implementation",
+    "System.WorkItemType": "Task"
+   },
+   "id": 91189,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-09-24T09:30:55.083Z",
+   "format": "html",
+   "id": 13338182,
+   "mentions": [
+    {
+     "artifactId": "853a00d8-6a76-60ff-8bf0-d45bdc8abaad",
+     "artifactType": "Person",
+     "commentId": 13338182,
+     "targetId": "853a00d8-6a76-60ff-8bf0-d45bdc8abaad"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-09-24T09:30:55.083Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,853a00d8-6a76-60ff-8bf0-d45bdc8abaad\">@Drashti Dhakar</a>&nbsp;Marking this closed as the changes have been merged into the feature branch</div>",
+   "version": 1,
+   "workItemId": 91189
+  }
+ ],
+ "fetched_at": "2026-12-04T18:34:29.755Z"
+}

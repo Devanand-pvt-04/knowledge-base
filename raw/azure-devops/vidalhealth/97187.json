@@ -1,0 +1,372 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Env": "Dev",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T05:00:29.957Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0010&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>GET claim shortfall days :&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><span>&nbsp; --header 'x-authorization: [REDACTED-SECRET]'</span><br></code></pre><br>Both apis response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_da8fb608-ea36-4e7a-a1c0-1d6bc56999bc&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;11c6efeec6f321d08daabbf7f33ae04a&quot;<br> </div><span>}<br></span><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0007&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;reminders&quot;: [],</b><br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_096ebf99-97eb-4df7-82e9-60541d0b5f5d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fe3ac9ea29f5c176bbb356c4c635c1a8&quot;<br> </div><span>}</span><br><br><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><b>Actual result:&nbsp;</b></span><b style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br></b><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">The PUT answers 200 SUCCESS with no error message.</span><br><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[1, 0010]: only reminder 1 is saved and reminder 2 is dropped. The response and the GET show&nbsp;&quot;reminders&quot;: [{&quot;reminderNo&quot;: 1, &quot;days&quot;: &quot;1&quot;}]. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[0007]&nbsp;alone: no reminder is saved. The response and the GET show&nbsp;&quot;reminders&quot;: []. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">The user believes the reminders were saved, but they were not.<br><br><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><b>Expected result:</b><b></b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A 400 with a clear message, for example &quot;Reminder 2 should not exceed two digits.&quot; (and &quot;Reminder 1 …&quot; for&nbsp;0007), as the other validation messages do. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">If the value is accepted, it must be saved. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A reminder must never be dropped without an error. </p><br><br><br><br><br>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:05:37.3Z",
+   "System.ChangedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.ChangedDate": "2026-11-30T11:05:37.3Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-10-26T12:08:52.207Z",
+   "System.Id": 97187,
+   "System.IterationId": 505,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Oct",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 92723,
+   "System.PersonId": 282436683,
+   "System.Reason": "Moved to state Duplicate",
+   "System.Rev": 7,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Duplicate",
+   "System.Tags": "Admin Modernization; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days – a reminder with a zero-padded value longer than 3 characters (0010, 0007) is silently not saved: PUT returns 200 SUCCESS",
+   "System.Watermark": 1100961,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 97187,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   }
+  ],
+  "rev": 7
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Dev",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-26T12:08:52.207Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<br><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0010&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>GET claim shortfall days :&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><span>&nbsp; --header 'x-authorization: [REDACTED-SECRET]'</span><br></code></pre><br>Both apis response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_da8fb608-ea36-4e7a-a1c0-1d6bc56999bc&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;11c6efeec6f321d08daabbf7f33ae04a&quot;<br> </div><span>}<br></span><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0007&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;reminders&quot;: [],</b><br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_096ebf99-97eb-4df7-82e9-60541d0b5f5d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fe3ac9ea29f5c176bbb356c4c635c1a8&quot;<br> </div><span>}</span><br><br><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><b>Actual result:&nbsp;</b></span><b style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br></b><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">The PUT answers 200 SUCCESS with no error message.</span><br><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[1, 0010]: only reminder 1 is saved and reminder 2 is dropped. The response and the GET show&nbsp;&quot;reminders&quot;: [{&quot;reminderNo&quot;: 1, &quot;days&quot;: &quot;1&quot;}]. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[0007]&nbsp;alone: no reminder is saved. The response and the GET show&nbsp;&quot;reminders&quot;: []. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">The user believes the reminders were saved, but they were not.<br><br><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><b>Expected result:</b><b></b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A 400 with a clear message, for example &quot;Reminder 2 should not exceed two digits.&quot; (and &quot;Reminder 1 …&quot; for&nbsp;0007), as the other validation messages do. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">If the value is accepted, it must be saved. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A reminder must never be dropped without an error. </p><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-26T12:08:52.207Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T12:08:52.207Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days – a reminder with a zero-padded value longer than 3 characters (0010, 0007) is silently not saved: PUT returns 200 SUCCESS",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Dev",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-26T12:08:52.207Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0010&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>GET claim shortfall days :&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><span>&nbsp; --header 'x-authorization: [REDACTED-SECRET]'</span><br></code></pre><br>Both apis response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_da8fb608-ea36-4e7a-a1c0-1d6bc56999bc&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;11c6efeec6f321d08daabbf7f33ae04a&quot;<br> </div><span>}<br></span><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0007&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;reminders&quot;: [],</b><br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_096ebf99-97eb-4df7-82e9-60541d0b5f5d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fe3ac9ea29f5c176bbb356c4c635c1a8&quot;<br> </div><span>}</span><br><br><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><b>Actual result:&nbsp;</b></span><b style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br></b><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">The PUT answers 200 SUCCESS with no error message.</span><br><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[1, 0010]: only reminder 1 is saved and reminder 2 is dropped. The response and the GET show&nbsp;&quot;reminders&quot;: [{&quot;reminderNo&quot;: 1, &quot;days&quot;: &quot;1&quot;}]. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[0007]&nbsp;alone: no reminder is saved. The response and the GET show&nbsp;&quot;reminders&quot;: []. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">The user believes the reminders were saved, but they were not.<br><br><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><b>Expected result:</b><b></b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A 400 with a clear message, for example &quot;Reminder 2 should not exceed two digits.&quot; (and &quot;Reminder 1 …&quot; for&nbsp;0007), as the other validation messages do. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">If the value is accepted, it must be saved. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A reminder must never be dropped without an error. </p><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-26T12:09:33.79Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T12:08:52.207Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days – a reminder with a zero-padded value longer than 3 characters (0010, 0007) is silently not saved: PUT returns 200 SUCCESS",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13412837,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Dev",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-26T12:08:52.207Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0010&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>GET claim shortfall days :&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><span>&nbsp; --header 'x-authorization: [REDACTED-SECRET]'</span><br></code></pre><br>Both apis response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_da8fb608-ea36-4e7a-a1c0-1d6bc56999bc&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;11c6efeec6f321d08daabbf7f33ae04a&quot;<br> </div><span>}<br></span><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0007&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;reminders&quot;: [],</b><br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_096ebf99-97eb-4df7-82e9-60541d0b5f5d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fe3ac9ea29f5c176bbb356c4c635c1a8&quot;<br> </div><span>}</span><br><br><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><b>Actual result:&nbsp;</b></span><b style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br></b><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">The PUT answers 200 SUCCESS with no error message.</span><br><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[1, 0010]: only reminder 1 is saved and reminder 2 is dropped. The response and the GET show&nbsp;&quot;reminders&quot;: [{&quot;reminderNo&quot;: 1, &quot;days&quot;: &quot;1&quot;}]. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[0007]&nbsp;alone: no reminder is saved. The response and the GET show&nbsp;&quot;reminders&quot;: []. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">The user believes the reminders were saved, but they were not.<br><br><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><b>Expected result:</b><b></b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A 400 with a clear message, for example &quot;Reminder 2 should not exceed two digits.&quot; (and &quot;Reminder 1 …&quot; for&nbsp;0007), as the other validation messages do. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">If the value is accepted, it must be saved. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A reminder must never be dropped without an error. </p><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-27T04:43:22.39Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T12:08:52.207Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,faa5d792-b0d6-68f7-af0f-d22bb473ebbd\">@Vedant Joshi</a>&nbsp;Please mark this a duplicate of&nbsp;<a href=\"[internal-url]\" tabindex=0 style=\"box-sizing:border-box;color:rgb(152, 198, 255);border-radius:2px;cursor:pointer;outline:transparent;text-decoration:underline;transition:color 80ms cubic-bezier(0.165, 0.84, 0.44, 1), background 80ms linear;\">Bug 97173</a><span style=\"display:inline !important;\">: Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500<br><br>The logic change is common to the same endpoint, the same issue existed on all the keys, hence a single change fixes both.</span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days – a reminder with a zero-padded value longer than 3 characters (0010, 0007) is silently not saved: PUT returns 200 SUCCESS",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Dev",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-26T12:08:52.207Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0010&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>GET claim shortfall days :&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><span>&nbsp; --header 'x-authorization: [REDACTED-SECRET]'</span><br></code></pre><br>Both apis response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_da8fb608-ea36-4e7a-a1c0-1d6bc56999bc&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;11c6efeec6f321d08daabbf7f33ae04a&quot;<br> </div><span>}<br></span><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0007&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;reminders&quot;: [],</b><br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_096ebf99-97eb-4df7-82e9-60541d0b5f5d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fe3ac9ea29f5c176bbb356c4c635c1a8&quot;<br> </div><span>}</span><br><br><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><b>Actual result:&nbsp;</b></span><b style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br></b><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">The PUT answers 200 SUCCESS with no error message.</span><br><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[1, 0010]: only reminder 1 is saved and reminder 2 is dropped. The response and the GET show&nbsp;&quot;reminders&quot;: [{&quot;reminderNo&quot;: 1, &quot;days&quot;: &quot;1&quot;}]. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[0007]&nbsp;alone: no reminder is saved. The response and the GET show&nbsp;&quot;reminders&quot;: []. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">The user believes the reminders were saved, but they were not.<br><br><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><b>Expected result:</b><b></b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A 400 with a clear message, for example &quot;Reminder 2 should not exceed two digits.&quot; (and &quot;Reminder 1 …&quot; for&nbsp;0007), as the other validation messages do. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">If the value is accepted, it must be saved. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A reminder must never be dropped without an error. </p><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-27T04:43:28.287Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T12:08:52.207Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days – a reminder with a zero-padded value longer than 3 characters (0010, 0007) is silently not saved: PUT returns 200 SUCCESS",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Dev",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T05:00:29.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0010&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>GET claim shortfall days :&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><span>&nbsp; --header 'x-authorization: [REDACTED-SECRET]'</span><br></code></pre><br>Both apis response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_da8fb608-ea36-4e7a-a1c0-1d6bc56999bc&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;11c6efeec6f321d08daabbf7f33ae04a&quot;<br> </div><span>}<br></span><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0007&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;reminders&quot;: [],</b><br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_096ebf99-97eb-4df7-82e9-60541d0b5f5d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fe3ac9ea29f5c176bbb356c4c635c1a8&quot;<br> </div><span>}</span><br><br><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><b>Actual result:&nbsp;</b></span><b style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br></b><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">The PUT answers 200 SUCCESS with no error message.</span><br><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[1, 0010]: only reminder 1 is saved and reminder 2 is dropped. The response and the GET show&nbsp;&quot;reminders&quot;: [{&quot;reminderNo&quot;: 1, &quot;days&quot;: &quot;1&quot;}]. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[0007]&nbsp;alone: no reminder is saved. The response and the GET show&nbsp;&quot;reminders&quot;: []. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">The user believes the reminders were saved, but they were not.<br><br><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><b>Expected result:</b><b></b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A 400 with a clear message, for example &quot;Reminder 2 should not exceed two digits.&quot; (and &quot;Reminder 1 …&quot; for&nbsp;0007), as the other validation messages do. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">If the value is accepted, it must be saved. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A reminder must never be dropped without an error. </p><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-27T05:00:29.957Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T12:08:52.207Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state Duplicate",
+    "System.State": "Duplicate",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days – a reminder with a zero-padded value longer than 3 characters (0010, 0007) is silently not saved: PUT returns 200 SUCCESS",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Dev",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T05:00:29.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0010&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>GET claim shortfall days :&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><span>&nbsp; --header 'x-authorization: [REDACTED-SECRET]'</span><br></code></pre><br>Both apis response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_da8fb608-ea36-4e7a-a1c0-1d6bc56999bc&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;11c6efeec6f321d08daabbf7f33ae04a&quot;<br> </div><span>}<br></span><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0007&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;reminders&quot;: [],</b><br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_096ebf99-97eb-4df7-82e9-60541d0b5f5d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fe3ac9ea29f5c176bbb356c4c635c1a8&quot;<br> </div><span>}</span><br><br><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><b>Actual result:&nbsp;</b></span><b style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br></b><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">The PUT answers 200 SUCCESS with no error message.</span><br><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[1, 0010]: only reminder 1 is saved and reminder 2 is dropped. The response and the GET show&nbsp;&quot;reminders&quot;: [{&quot;reminderNo&quot;: 1, &quot;days&quot;: &quot;1&quot;}]. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[0007]&nbsp;alone: no reminder is saved. The response and the GET show&nbsp;&quot;reminders&quot;: []. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">The user believes the reminders were saved, but they were not.<br><br><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><b>Expected result:</b><b></b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A 400 with a clear message, for example &quot;Reminder 2 should not exceed two digits.&quot; (and &quot;Reminder 1 …&quot; for&nbsp;0007), as the other validation messages do. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">If the value is accepted, it must be saved. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A reminder must never be dropped without an error. </p><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-29T09:19:09.75Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T12:08:52.207Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state Duplicate",
+    "System.State": "Duplicate",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days – a reminder with a zero-padded value longer than 3 characters (0010, 0007) is silently not saved: PUT returns 200 SUCCESS",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Dev",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-27T05:00:29.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; --header 'x-calling-source: V4ADMINISTRATION' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0010&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>GET claim shortfall days :&nbsp;<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><div>&nbsp; --header 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><span>&nbsp; --header 'x-authorization: [REDACTED-SECRET]'</span><br></code></pre><br>Both apis response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681345,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div>&nbsp; &nbsp; &quot;reminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNo&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;1&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_da8fb608-ea36-4e7a-a1c0-1d6bc56999bc&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;11c6efeec6f321d08daabbf7f33ae04a&quot;<br> </div><span>}<br></span><br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br></div><div>&nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br></div><div>&nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br></div><div>&nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br></div><div>&nbsp; &quot;reminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;days&quot;: &quot;0007&quot;<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br></div><div>&nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1681770,<br> </div><div>&nbsp; &nbsp; &quot;intimationDays&quot;: &quot;5&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimDocsSubmissionDays&quot;: &quot;7&quot;,<br> </div><div>&nbsp; &nbsp; &quot;postHospitalizationDays&quot;: &quot;3&quot;,<br> </div><div><b>&nbsp; &nbsp; &quot;reminders&quot;: [],</b><br> </div><div>&nbsp; &nbsp; &quot;finalReminderDays&quot;: &quot;10&quot;,<br> </div><div>&nbsp; &nbsp; &quot;approvalClosureDays&quot;: &quot;15&quot;,<br> </div><div>&nbsp; &nbsp; &quot;claimClosureDays&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;regretDays&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_096ebf99-97eb-4df7-82e9-60541d0b5f5d&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fe3ac9ea29f5c176bbb356c4c635c1a8&quot;<br> </div><span>}</span><br><br><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><b>Actual result:&nbsp;</b></span><b style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br></b><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\">The PUT answers 200 SUCCESS with no error message.</span><br><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[1, 0010]: only reminder 1 is saved and reminder 2 is dropped. The response and the GET show&nbsp;&quot;reminders&quot;: [{&quot;reminderNo&quot;: 1, &quot;days&quot;: &quot;1&quot;}]. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">Case&nbsp;[0007]&nbsp;alone: no reminder is saved. The response and the GET show&nbsp;&quot;reminders&quot;: []. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">The user believes the reminders were saved, but they were not.<br><br><br> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\"><b>Expected result:</b><b></b> </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A 400 with a clear message, for example &quot;Reminder 2 should not exceed two digits.&quot; (and &quot;Reminder 1 …&quot; for&nbsp;0007), as the other validation messages do. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">If the value is accepted, it must be saved. </p><p style=\"margin:0px;font:13px &quot;Helvetica Neue&quot;;margin:0px;\">A reminder must never be dropped without an error. </p><br><br><br><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:37.3Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-26T12:08:52.207Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state Duplicate",
+    "System.State": "Duplicate",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Claim Shortfall Days – a reminder with a zero-padded value longer than 3 characters (0010, 0007) is silently not saved: PUT returns 200 SUCCESS",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 97187,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-10-27T04:43:22.39Z",
+   "format": "html",
+   "id": 13412837,
+   "mentions": [
+    {
+     "artifactId": "faa5d792-b0d6-68f7-af0f-d22bb473ebbd",
+     "artifactType": "Person",
+     "commentId": 13412837,
+     "targetId": "faa5d792-b0d6-68f7-af0f-d22bb473ebbd"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-10-27T04:43:22.39Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,faa5d792-b0d6-68f7-af0f-d22bb473ebbd\">@Vedant Joshi</a>&nbsp;Please mark this a duplicate of&nbsp;<a href=\"[internal-url]\" tabindex=0 style=\"box-sizing:border-box;color:rgb(152, 198, 255);border-radius:2px;cursor:pointer;outline:transparent;text-decoration:underline;transition:color 80ms cubic-bezier(0.165, 0.84, 0.44, 1), background 80ms linear;\">Bug 97173</a><span style=\"display:inline !important;\">: Admin Modernization || Products || Configure Claim Shortfall Days || finalreminderDays for zero-padded values config/claim-shortfall-days api getting 500<br><br>The logic change is common to the same endpoint, the same issue existed on all the keys, hence a single change fixes both.</span> </div>",
+   "version": 1,
+   "workItemId": 97187
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:06.750Z"
+}

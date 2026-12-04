@@ -1,0 +1,1301 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>NA </div>",
+   "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+   "Custom.Source": "Backend",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-1eb555db"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-03-23T11:07:31.433Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-03-23T11:07:31.433Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-1eb555db"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-1eb555db"
+   },
+   "System.AuthorizedDate": "2026-03-23T11:07:31.433Z",
+   "System.ChangedBy": {
+    "identity": "person-1eb555db"
+   },
+   "System.ChangedDate": "2026-03-23T11:07:31.433Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+   "System.Id": 49888,
+   "System.IterationId": 369,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 4A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 47403,
+   "System.PersonId": 279469429,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 23,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+   "System.Watermark": 630931,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 49888,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-01-21T09:43:51.223Z",
+     "id": 18292074,
+     "name": "Bug-49888_Ailment_to_Maternity_verified.mp4",
+     "resourceCreatedDate": "2026-01-21T09:43:49.117Z",
+     "resourceModifiedDate": "2026-01-21T09:43:49.117Z",
+     "resourceSize": 61508573,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-01-21T09:41:50.57Z",
+     "id": 18292041,
+     "name": "Bug-49888_Maternity_to_Ailment_verified.mp4",
+     "resourceCreatedDate": "2026-01-21T09:41:32.4Z",
+     "resourceModifiedDate": "2026-01-21T09:41:32.4Z",
+     "resourceSize": 53941967,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-01-21T09:47:53.613Z",
+     "id": 18292105,
+     "name": "Bug-49888_Injury_to_Maternity_verified.mp4",
+     "resourceCreatedDate": "2026-01-21T09:47:52.433Z",
+     "resourceModifiedDate": "2026-01-21T09:47:52.433Z",
+     "resourceSize": 60095587,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-01-16T06:16:07.947Z",
+     "id": 18272752,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-01-16T06:16:07.947Z",
+     "resourceModifiedDate": "2026-01-16T06:16:07.947Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-01-21T09:45:53.513Z",
+     "id": 18292085,
+     "name": "Bug-49888_Maternity_to_Injury_verified.mp4",
+     "resourceCreatedDate": "2026-01-21T09:45:51.287Z",
+     "resourceModifiedDate": "2026-01-21T09:45:51.287Z",
+     "resourceSize": 57503409,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-02-12T09:46:25.53Z",
+     "id": 18387824,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-02-12T09:46:25.53Z",
+     "resourceModifiedDate": "2026-02-12T09:46:25.53Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 23
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-13T04:50:51.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><hr><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><hr><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-13T04:50:51.337Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-13T04:50:51.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-13T04:51:00.66Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-13T04:50:51.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2026-01-13T05:36:24.843Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-13T04:50:51.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-01-14T01:13:14.96Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-13T04:50:51.337Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-b2f676d2"
+    },
+    "System.ChangedDate": "2026-01-14T09:25:02.39Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12791686,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-01-16T04:28:29.513Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,70549417-ce83-4ac6-8a59-b227e5bb6722\">@siddharth raj</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,900e5951-0f6e-48d3-868f-704b0156e554\">@Shwetank Dohroo</a>&nbsp;As discussed, from my end I will be adding the refetch of Medical Page data and ensure all states are updated and will provide you with any dependent field logic on the Medical Page Form. That logic has to be added internally in Enigma's frontend as well.<br><br>c.c: <a href=\"#\" data-vss-mention=\"version:2.0,4f7d5948-758c-645a-9a5c-8e44e82bd54c\">@Deepak Sharma</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-01-16T06:16:07.947Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-16T06:16:17.09Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-01-16T06:16:17.09Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-17T05:27:10.83Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-17T05:27:10.83Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 1C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-17T05:27:10.83Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-01-21T01:53:42.38Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-17T05:27:10.83Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-21T09:41:50.57Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-17T05:27:10.83Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-21T09:43:51.223Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-17T05:27:10.83Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-21T09:45:53.513Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-17T05:27:10.83Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-21T09:47:53.613Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12802449,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-17T05:27:10.83Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-21T09:48:16.24Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.History": "<div>It is<b> UAT tested</b> <b>PFA</b></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-21T09:48:17.443Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedDate": "2026-01-21T09:48:17.443Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-21T09:48:17.443Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-02-04T01:40:49.297Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-21T09:48:17.443Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-12T09:46:25.53Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-21T09:48:17.443Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-02-18T01:16:19.323Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-21T09:48:17.443Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-03-04T02:35:16.31Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-21T09:48:17.443Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2eddfe22"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-03-18T01:46:45.103Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-01-21T09:48:17.443Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-1eb555db"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f0224b81"
+    },
+    "System.ChangedDate": "2026-03-23T05:35:06.19Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Refetch medical details upon enigma close<br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>NA </div>",
+    "Custom.RFTDate": "2026-01-16T06:16:10.353Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-01-16T04:28:29.513Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-1eb555db"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-23T11:07:31.433Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-23T11:07:31.433Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<h3><strong>Steps to Reproduce</strong> </h3><ol><li><p>Open <strong>Enigma</strong> through <strong>V4 Pre-auth</strong>. </p> </li><li><p>Click on the <strong>Medical</strong> module. </p> </li><li><p>Select and click on any case from the <strong>Medical Listing</strong> page. </p> </li><li><p>Click on <strong>Edit Medical Details</strong>. </p> </li><li><p>Change <strong>Reason for Hospitalization</strong> from <strong>Ailments</strong> to <strong>Maternity</strong>. </p> </li><li><p>Update all related maternity fields. </p> </li><li><p>Click on <strong>Save Details</strong>. </p> </li><li><p>Click on <strong>Export to VINGS</strong>. </p> </li><li><p>Close Enigma. </p> </li><li><p>Refresh the <strong>Pre-auth Medical</strong> page. </p> </li><li><p>Click on <strong>Edit</strong> medical details again. </p> </li> </ol><h3><strong>Expected Result</strong> </h3><ul><li><p>The updated <strong>Reason for Hospitalization = Maternity</strong> should be displayed. </p> </li><li><p>All related <strong>Maternity details</strong> should be retained and visible in edit mode. </p> </li> </ul><h3><strong>Actual Result</strong> </h3><ul><li><p>The data is <strong>not updated</strong> in edit view. </p> </li><li><p><strong>Ailments details</strong> are still displayed instead of Maternity. </p> </li><li><p>Even if the user manually changes the Reason for Hospitalization again to <strong>Maternity</strong>, the <strong>Maternity details are not displayed/saved</strong>. </p> </li> </ul><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-1eb555db"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eb555db"
+    },
+    "System.ChangedDate": "2026-03-23T11:07:31.433Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-2eddfe22"
+    },
+    "System.CreatedDate": "2026-01-13T04:50:51.337Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PreAuth - Medical details not updated after changing Reason for Hospitalization from Ailments to Maternity via Enigma (V4 Pre-auth)",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 49888,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 23
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-2eddfe22"
+   },
+   "createdDate": "2026-01-21T09:48:16.24Z",
+   "format": "html",
+   "id": 12802449,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-2eddfe22"
+   },
+   "modifiedDate": "2026-01-21T09:48:16.24Z",
+   "renderedText": "",
+   "text": "<div>It is<b> UAT tested</b> <b>PFA</b></div>",
+   "version": 1,
+   "workItemId": 49888
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-01-16T04:28:29.513Z",
+   "format": "html",
+   "id": 12791686,
+   "mentions": [
+    {
+     "artifactId": "70549417-ce83-4ac6-8a59-b227e5bb6722",
+     "artifactType": "Person",
+     "commentId": 12791686,
+     "targetId": "70549417-ce83-4ac6-8a59-b227e5bb6722"
+    },
+    {
+     "artifactId": "900e5951-0f6e-48d3-868f-704b0156e554",
+     "artifactType": "Person",
+     "commentId": 12791686,
+     "targetId": "900e5951-0f6e-48d3-868f-704b0156e554"
+    },
+    {
+     "artifactId": "4f7d5948-758c-645a-9a5c-8e44e82bd54c",
+     "artifactType": "Person",
+     "commentId": 12791686,
+     "targetId": "4f7d5948-758c-645a-9a5c-8e44e82bd54c"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-01-16T04:28:29.513Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,70549417-ce83-4ac6-8a59-b227e5bb6722\">@siddharth raj</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,900e5951-0f6e-48d3-868f-704b0156e554\">@Shwetank Dohroo</a>&nbsp;As discussed, from my end I will be adding the refetch of Medical Page data and ensure all states are updated and will provide you with any dependent field logic on the Medical Page Form. That logic has to be added internally in Enigma's frontend as well.<br><br>c.c: <a href=\"#\" data-vss-mention=\"version:2.0,4f7d5948-758c-645a-9a5c-8e44e82bd54c\">@Deepak Sharma</a> </div>",
+   "version": 1,
+   "workItemId": 49888
+  }
+ ],
+ "fetched_at": "2026-12-04T18:22:32.889Z"
+}

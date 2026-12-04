@@ -1,0 +1,479 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Fixed policy number key mapping on FE </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div><p><span>The issue was missed during QA testing due to insufficient validation of Policy Number display in the Policy History with Other TPA scenario.</span> </p><br> </div>",
+   "Custom.RFTDate": "2026-11-23T13:54:05.547Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-23T13:55:21.507Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-11-25T05:27:21.82Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T05:27:21.82Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-weight:400;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1126-PA-0022415 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;font-weight:400;color:rgb(255, 255, 255);\"></span><br><br>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+   "System.AreaId": 89,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "FOS Portal and Investigation App",
+   "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedDate": "2026-11-25T05:27:21.82Z",
+   "System.ChangedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.ChangedDate": "2026-11-25T05:27:21.82Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+   "System.Id": 104184,
+   "System.IterationId": 506,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Nov",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+   "System.NodeName": "FOS Portal and Investigation App",
+   "System.PersonId": 282614557,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 8,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "Regression_26_Nov",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+   "System.Watermark": 1085793,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 104184,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-23T13:55:18.677Z",
+     "id": 19590570,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-23T13:55:18.677Z",
+     "resourceModifiedDate": "2026-11-23T13:55:18.677Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-24T06:02:59.117Z",
+     "id": 19592433,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-24T06:02:59.117Z",
+     "resourceModifiedDate": "2026-11-24T06:02:59.117Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 8
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T11:27:44.18Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-23T11:27:44.18Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Regression_26_Nov",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T11:27:44.18Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-weight:400;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1126-PA-0022415 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;font-weight:400;color:rgb(255, 255, 255);\"></span><br><br>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-23T11:28:19.32Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Regression_26_Nov",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T11:27:44.18Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-weight:400;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1126-PA-0022415 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;font-weight:400;color:rgb(255, 255, 255);\"></span><br><br>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-23T13:55:18.677Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Regression_26_Nov",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104184,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed policy number key mapping on FE </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-23T13:54:05.547Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-23T13:55:21.507Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-23T13:55:21.507Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-weight:400;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1126-PA-0022415 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;font-weight:400;color:rgb(255, 255, 255);\"></span><br><br>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-23T13:55:21.507Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Regression_26_Nov",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed policy number key mapping on FE </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-23T13:54:05.547Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-23T13:55:21.507Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T05:38:03.63Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-weight:400;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1126-PA-0022415 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;font-weight:400;color:rgb(255, 255, 255);\"></span><br><br>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-24T05:38:03.63Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Regression_26_Nov",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13486794,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed policy number key mapping on FE </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div><p><span>The issue was missed during QA testing due to insufficient validation of Policy Number display in the Policy History with Other TPA scenario.</span> </p><br> </div>",
+    "Custom.RFTDate": "2026-11-23T13:54:05.547Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-23T13:55:21.507Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T05:42:11.14Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-weight:400;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1126-PA-0022415 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;font-weight:400;color:rgb(255, 255, 255);\"></span><br><br>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-24T05:42:11.14Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><p><span>The Policy Number is now displaying correctly on the UI. Working as expected. Marking as UAT Tested.</span> </p><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Regression_26_Nov",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed policy number key mapping on FE </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div><p><span>The issue was missed during QA testing due to insufficient validation of Policy Number display in the Policy History with Other TPA scenario.</span> </p><br> </div>",
+    "Custom.RFTDate": "2026-11-23T13:54:05.547Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-23T13:55:21.507Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T05:42:11.14Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-weight:400;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1126-PA-0022415 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;font-weight:400;color:rgb(255, 255, 255);\"></span><br><br>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-11-24T06:02:59.117Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Regression_26_Nov",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed policy number key mapping on FE </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div><p><span>The issue was missed during QA testing due to insufficient validation of Policy Number display in the Policy History with Other TPA scenario.</span> </p><br> </div>",
+    "Custom.RFTDate": "2026-11-23T13:54:05.547Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-23T13:55:21.507Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-11-25T05:27:21.82Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T05:27:21.82Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-weight:400;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1126-PA-0022415 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;font-weight:400;color:rgb(255, 255, 255);\"></span><br><br>Description:</span></strong> </p><p><span>While navigating to the History tab and selecting </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown, the Policy Number is not displayed in the search results.</span> </p><p><span>However, the API response contains the Policy Number, indicating that the value is available in the backend but is not reflecting correctly on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Login to the Preauth application.</span> </p> </li><li><p><span>Open any Preauth case.</span> </p> </li><li><p><span>Navigate to the History tab.</span> </p> </li><li><p><span>Select </span><strong><span>Policy History with Other TPA</span></strong><span> from the Type dropdown.</span> </p> </li><li><p><span>Search using the required details.</span> </p> </li><li><p><span>Verify the Policy Number in the search results.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The Policy Number is displayed as blank on the UI, although the API response contains the Policy Number.</span> </p><p><strong><span>Expected Result:</span></strong><br><span>The Policy Number should be correctly displayed on the UI based on the value received in the API response.</span> </p><br><img src=\"[internal-url]\" alt=Image><br><br>curl<br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'x-case-number: BLR-1126-PA-0022415' \\<br> </div><span>&nbsp; --data-raw '{&quot;enrollmentId&quot;:&quot;BLR-UI-3007-20626-0024995-C&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\FOS Portal and Investigation App",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-25T05:27:21.82Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-11-23T11:27:44.18Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "Regression_26_Nov",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | History Tab | Policy Number Not Displayed When Searching Policy History with Other TPA",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104184,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-11-24T05:42:11.14Z",
+   "format": "html",
+   "id": 13486794,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-11-24T05:42:11.14Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><p><span>The Policy Number is now displaying correctly on the UI. Working as expected. Marking as UAT Tested.</span> </p><br> </div>",
+   "version": 1,
+   "workItemId": 104184
+  }
+ ],
+ "fetched_at": "2026-12-04T18:38:30.996Z"
+}

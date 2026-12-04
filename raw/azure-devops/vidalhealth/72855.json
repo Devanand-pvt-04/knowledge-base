@@ -1,0 +1,948 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Custom.WorkInvolved": "Frontend Only",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-07-15T05:55:07.27Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-07-15T05:55:07.27Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.AuthorizedDate": "2026-08-03T05:38:55.303Z",
+   "System.ChangedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.ChangedDate": "2026-08-03T05:38:55.303Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+   "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+   "System.Id": 72855,
+   "System.IterationId": 422,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 7B",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282621650,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "ADHOCRelease8A; DRN_26Sprint7B; Enigma",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+   "System.Watermark": 861684,
+   "System.WorkItemType": "User Story",
+   "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+   "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+   "WEF_73298AA349AD49F08BADB37ED1EBE95A_System.ExtensionMarker": false,
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false,
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_System.ExtensionMarker": false
+  },
+  "id": 72855,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #72848 in #72855",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Automated Test Case generated by Spec2Test",
+     "isLocked": false,
+     "name": "Test Case"
+    },
+    "rel": "Microsoft.VSTS.TestCase.SharedStepReferencedBy-Forward"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-06-29T08:42:11.113Z",
+     "id": 18939535,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-06-29T08:42:11.113Z",
+     "resourceModifiedDate": "2026-06-29T08:42:11.113Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-07-08T10:28:27.603Z",
+     "id": 18978108,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-07-08T10:28:27.603Z",
+     "resourceModifiedDate": "2026-07-08T10:28:27.603Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13123579,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-591fde9a"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-23T09:41:36.8Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.BoardColumn": "To Do",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-06-23T09:41:36.8Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main Claims Next.js page when claim data changes,</span><br><strong><span>So that</span></strong><span> the Claims page can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The Claims parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims parent screen.</span> </p><br></span> </div>",
+    "System.History": "Copied from #72848",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-591fde9a"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-23T09:41:36.8Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.BoardColumn": "To Do",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-06-23T09:42:04.307Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main Claims Next.js page when claim data changes,</span><br><strong><span>So that</span></strong><span> the Claims page can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The Claims parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprint7B",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-591fde9a"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-23T09:41:36.8Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-06-23T09:42:10.85Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main Claims Next.js page when claim data changes,</span><br><strong><span>So that</span></strong><span> the Claims page can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The Claims parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprint7B",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-591fde9a"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-23T09:41:36.8Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-06-23T09:42:16.363Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main Claims Next.js page when claim data changes,</span><br><strong><span>So that</span></strong><span> the Claims page can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The Claims parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-23T09:41:36.8Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-06-23T09:42:46.047Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main Claims Next.js page when claim data changes,</span><br><strong><span>So that</span></strong><span> the Claims page can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The Claims parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-23T09:41:36.8Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5a670859"
+    },
+    "System.ChangedDate": "2026-06-23T09:43:12.723Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-06-29T06:55:16.117Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-06-29T08:42:11.113Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-29T09:14:19.283Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-06-29T09:14:19.283Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-30T08:35:06.357Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-06-30T08:35:06.357Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "RFT",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-03T15:18:38.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-03T15:18:38.737Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-06T10:10:12.073Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-06T10:10:12.073Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-06T10:10:12.073Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-07-08T10:28:27.603Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-06T10:10:12.073Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-13T05:46:06.08Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DRN_26Sprint7B; Enigma; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-07-15T05:55:07.27Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-15T05:55:07.27Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-15T05:55:07.27Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "DRN_26Sprint7B; Enigma; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol start=1><li><span>Iframe can send a </span><code dir=ltr><span>REFETCH_DATA</span></code><span> event with claim payload.</span> </li><li><span>Claims parent page listens for iframe messages.</span> </li><li><span>Parent validates the received event type.</span> </li><li><span>On receiving </span><code dir=ltr><span>REFETCH_DATA</span></code><span>, Claims-related APIs are refetched.</span> </li><li><span>Updated claim data is rendered without manual page reload.</span> </li><li><span>Listener cleanup is handled on component unmount.</span> </li><li><span>Origin validation should be implemented to avoid accepting messages from unauthorized domains.</span> </li> </ol><h3><span>Technical Approach</span> </h3><pre dir=ltr><code dir=ltr><span>const queryClient = useQueryClient();\n\nuseEffect(() =&gt; {\n  const handleMessage = (event: MessageEvent) =&gt; {\n    if (event.data?.type === 'REFETCH_DATA') {\n      queryClient.invalidateQueries();\n    }\n  };\n\n  window.addEventListener('message', handleMessage);\n\n  return () =&gt; {\n    window.removeEventListener('message', handleMessage);\n  };\n}, <span>[queryClient]</span>);</span></code></pre><p><span>Iframe app:</span> </p><pre dir=ltr><code dir=ltr><span>window.parent.postMessage(\n  {\n    type: 'REFETCH_DATA',\n    payload: {\n      claimId: 123\n    }\n  },\n  '[internal-url]'\n);</span></code></pre><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-06-29T06:55:16.117Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-07-15T05:55:07.27Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-15T05:55:07.27Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 2.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-03T05:38:55.303Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-06-23T09:41:36.8Z",
+    "System.Description": "<div><strong><span><br></span></strong> </div><div><strong><span>As a Enigma user ,Pass event from Enigma iframe to parent Application <br></span></strong><br> </div><div><strong><span>I want</span></strong><span> the embedded iframe to notify the main app preauth and claims both data changes,</span><br><strong><span>So that</span></strong><span> the Claims or preauth app can automatically refetch APIs and display latest claim information without manual reload.</span><br> </div><div><span><br></span> </div><div><span><p><span>Implement iframe-to-parent communication for Claims using </span><code dir=ltr><span>window.parent.postMessage()</span></code><span> from the iframe app. The parent Next.js page should listen for </span><code dir=ltr><span>REFETCH_DATA</span></code><span> events and trigger query invalidation using TanStack Query.</span> </p><p><span>This will help ensure that updates made inside the iframe are reflected immediately on the Claims or preauth parent screen.</span> </p><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 7B",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOCRelease8A; DRN_26Sprint7B; Enigma",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[FE] Enigma -  Pass event from Enigma iframe to parent Application",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 72855,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "createdDate": "2026-06-23T09:41:36.8Z",
+   "format": "html",
+   "id": 13123579,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "modifiedDate": "2026-06-23T09:41:36.8Z",
+   "renderedText": "",
+   "text": "Copied from #72848",
+   "version": 1,
+   "workItemId": 72855
+  }
+ ],
+ "fetched_at": "2026-12-04T18:29:45.334Z"
+}

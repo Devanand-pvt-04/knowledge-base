@@ -1,0 +1,644 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Added no data found toast </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>The Dashboard search functionality does not properly handle <strong>invalid PA numbers or empty search results</strong>. When the API returns no matching data, the frontend does not display the expected <strong>“No data found”</strong> message. This indicates that the empty/invalid response scenario is not handled correctly on the frontend.<br> </div>",
+   "Custom.RFTDate": "2026-09-07T05:54:27.917Z",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:00:21.76Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:00:21.76Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.AreaId": 174,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Enigma",
+   "System.AreaPath": "Vidal Domestic\\Enigma",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.AuthorizedDate": "2026-09-30T07:15:02.14Z",
+   "System.ChangedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.ChangedDate": "2026-09-30T07:15:02.14Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-cbcdabea"
+   },
+   "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+   "System.Id": 87909,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Enigma",
+   "System.PersonId": 282621650,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 11,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "bug bash; Released_26_Sept",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+   "System.Watermark": 967580,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 87909,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-07T05:54:22.4Z",
+     "id": 19226348,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-09-07T05:54:22.4Z",
+     "resourceModifiedDate": "2026-09-07T05:54:22.4Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-09T07:22:04.1Z",
+     "id": 19240137,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-09-09T07:22:04.1Z",
+     "resourceModifiedDate": "2026-09-09T07:22:04.1Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 11
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T06:12:25.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-05T06:12:25.733Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T06:12:25.733Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedDate": "2026-09-07T05:23:28.3Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T05:53:56.63Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T05:54:22.4Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added no data found toast </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:54:27.917Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T05:54:43.78Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T05:54:43.78Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13302854,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added no data found toast </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T05:54:27.917Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T04:28:54.263Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-08T04:28:54.263Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.History": "<img src=\"[internal-url]\" alt=Image><br><br><div>working now as expected </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added no data found toast </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The Dashboard search functionality does not properly handle <strong>invalid PA numbers or empty search results</strong>. When the API returns no matching data, the frontend does not display the expected <strong>“No data found”</strong> message. This indicates that the empty/invalid response scenario is not handled correctly on the frontend.<br> </div>",
+    "Custom.RFTDate": "2026-09-07T05:54:27.917Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T04:31:13.7Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-08T04:31:13.7Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added no data found toast </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The Dashboard search functionality does not properly handle <strong>invalid PA numbers or empty search results</strong>. When the API returns no matching data, the frontend does not display the expected <strong>“No data found”</strong> message. This indicates that the empty/invalid response scenario is not handled correctly on the frontend.<br> </div>",
+    "Custom.RFTDate": "2026-09-07T05:54:27.917Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T04:31:13.7Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-09T07:22:04.1Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added no data found toast </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The Dashboard search functionality does not properly handle <strong>invalid PA numbers or empty search results</strong>. When the API returns no matching data, the frontend does not display the expected <strong>“No data found”</strong> message. This indicates that the empty/invalid response scenario is not handled correctly on the frontend.<br> </div>",
+    "Custom.RFTDate": "2026-09-07T05:54:27.917Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T04:31:13.7Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-28T11:56:03.02Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added no data found toast </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The Dashboard search functionality does not properly handle <strong>invalid PA numbers or empty search results</strong>. When the API returns no matching data, the frontend does not display the expected <strong>“No data found”</strong> message. This indicates that the empty/invalid response scenario is not handled correctly on the frontend.<br> </div>",
+    "Custom.RFTDate": "2026-09-07T05:54:27.917Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:00:21.76Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:00:21.76Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-30T06:00:21.76Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added no data found toast </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The Dashboard search functionality does not properly handle <strong>invalid PA numbers or empty search results</strong>. When the API returns no matching data, the frontend does not display the expected <strong>“No data found”</strong> message. This indicates that the empty/invalid response scenario is not handled correctly on the frontend.<br> </div>",
+    "Custom.RFTDate": "2026-09-07T05:54:27.917Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T05:53:56.63Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:00:21.76Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:00:21.76Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Steps to Reproduce:</strong> </p><ol><li>Go to the Dashboard. </li><li>Search for a PA number. </li><li>Enter an incorrect or invalid PA number. </li><li>Click Search. </li> </ol><p><strong>Expected Result:</strong><br>\nAn error message such as <strong>&quot;No data found&quot;</strong> should be displayed when an invalid PA number is searched. </p><p><strong>Actual Result:</strong><br>\nThe <strong>&quot;No data found&quot;</strong> error message is not displayed. </p><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;152&quot;, &quot;Not?A_Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;152&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;patSearchType&quot;:&quot;PAT&quot;,&quot;patSearchTypeVal&quot;:&quot;BLR-0926-PA-020544&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;searchType&quot;:&quot;&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;pre_auth_number&quot;,&quot;startNO&quot;:1,&quot;filterCorporateList&quot;:null}'</span><br><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-09-30T07:15:02.14Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.CreatedDate": "2026-09-05T06:12:25.733Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; Released_26_Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth | The \"No data found\" popup is not displaying.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87909,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-09-08T04:28:54.263Z",
+   "format": "html",
+   "id": 13302854,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-09-08T04:28:54.263Z",
+   "renderedText": "",
+   "text": "<img src=\"[internal-url]\" alt=Image><br><br><div>working now as expected </div>",
+   "version": 1,
+   "workItemId": 87909
+  }
+ ],
+ "fetched_at": "2026-12-04T18:33:46.164Z"
+}

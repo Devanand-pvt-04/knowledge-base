@@ -1,0 +1,928 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Added error validation </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>validation added </div>",
+   "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+   "Custom.Source": "Backend",
+   "Custom.TestingSource": "Automation",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T07:21:39.68Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:11:59.973Z",
+   "System.ChangedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+   "System.CommentCount": 4,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+   "System.Id": 96306,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 92721,
+   "System.PersonId": 282473841,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 15,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; KANBAN; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+   "System.Watermark": 1101059,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 96306,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-23T08:39:07.46Z",
+     "id": 19450456,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-10-23T08:39:07.46Z",
+     "resourceModifiedDate": "2026-10-23T08:39:07.46Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-23T04:11:02.33Z",
+     "id": 19448412,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-10-23T04:11:02.33Z",
+     "resourceModifiedDate": "2026-10-23T04:11:02.33Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 15
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-22T12:35:06.11Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-22T12:35:06.11Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T03:50:41.503Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T04:11:02.33Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T04:27:57.247Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T04:27:57.247Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13405229,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T04:27:57.247Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T05:47:02.793Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.History": "<div style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><span style=\"font:12px &quot;Helvetica Neue&quot;;\"><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Please check this also&nbsp;<br><br>durationType</span> is not validated against the <span style=\"font:12px &quot;Helvetica Neue&quot;;\">escalationDurationType</span> lookup (HRS, DYS, MNS).<br><br><b style=\"font-weight:normal;\">Units of 5 to 10 characters:</b>&nbsp;these return 500, because the request allows 10 charactersUnits of up to 4 characters:&nbsp;any text is saved with a&nbsp;200 instead of 400<br><br>for example&nbsp;XYZ,&nbsp;-1,&nbsp;hrs, a space,&nbsp;HRS&nbsp;(padded),&nbsp;ABCD,&nbsp;DTD,&nbsp;5&nbsp;and&nbsp;true. The GET returns it, and the DB holds it as sent.<br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1678975,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;-1&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 6<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 2<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 3<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 5<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1678975,<br> </div><div>&nbsp; &nbsp; &quot;preAuthReminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;-1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: 6<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: null,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: null,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;claimReminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: 2<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: 3<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: 5<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_fd0897b6-a0fe-4acd-bc7f-3efd63be53e1&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;26a7e3b43d5842bd20e52efbcf2c49a3&quot;<br> </div><span>}</span><br><br>Expected:&nbsp;a unit outside HRS, DYS and MNS should returns 400 naming&nbsp;durationType. </div><br>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13405264,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T04:27:57.247Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T05:55:57.027Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>&nbsp;This is already handled. Please deploy this branch on UAT and check once. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:33:11.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T06:33:11.29Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13405466,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:33:11.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T06:51:05.98Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.History": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;,<br> </div><div>&nbsp; &quot;failures&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;claimReminders[1].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTW&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;claimReminders[2].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTM&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;preAuthReminders[1].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTW&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;preAuthReminders[0].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;claimReminders[0].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTD&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;preAuthReminders[2].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTM&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ],<br> </div><div>&nbsp; &quot;type&quot;: &quot;BAD_REQUEST&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_6b074794-a2bf-496e-97e3-bb3c2bbdae5c&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;93c9f16f528b210c3f472365723ce2d4&quot;<br> </div><span>}</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T06:33:11.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T07:16:13.127Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added </div>",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T07:21:39.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-23T07:21:39.68Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added </div>",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T07:21:39.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T08:39:07.46Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added </div>",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T07:21:39.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d261612b"
+    },
+    "System.ChangedDate": "2026-10-30T06:00:35.42Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492178,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added </div>",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T07:21:39.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:17.453Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added </div>",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T07:21:39.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:32.6Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added error validation </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>validation added </div>",
+    "Custom.RFTDate": "2026-10-23T04:27:42.877Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T03:50:41.503Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T07:21:39.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><div>}'<br></div></code></pre><div><br> </div><div><br> </div><div>response : <br> </div><div>{<br> </div><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;A database error occurred. Please try again later.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_2ba2fcfc-213e-44e6-90e0-4f0a89650c28&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7fdd88c5522ef199611b9b8565260ec8&quot;<br> </div><div>}<br> </div><div><br> </div><div>trace Id :<br><a href=\"[internal-url]\">[internal-url])%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520SeverityText%253D%27ERROR%27%2520AND%2520Body%253D%27%255BGlobalExceptionHandler%255D%2520%255BDataAccessException%255D%2520ORA-12899%253A%2520value%2520too%2520large%2520for%2520column%2520%255C%2522APP%255C%2522.%255C%2522TPA_PROD_POL_PAT_CLM_ESC_CFG%255C%2522.%255C%2522FREQ_FLAG%255C%2522%2520(actual%253A%25205%252C%2520maximum%253A%25204)%255CnORA-06512%253A%2520at%2520%255C%2522APP.CLAIMS_APPROVAL_PKG%255C%2522%252C%2520line%25207190%255CnORA-06512%253A%2520at%2520line%25201%255Cn%27%2520AND%2520TimestampTime%253DparseDateTime64BestEffort(%272026-10-22T12%253A27%253A25Z%27%252C%25209)%2520AND%2520ServiceName%253D%27vings-backend-uat%27%2520AND%2520toDate(TimestampTime)%253DparseDateTime64BestEffort(%272026-10-22%27%252C%25209)&amp;rowSource=69a55ceb64903e621361a01d&amp;isLive=false</a><br> </div><span></span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-22T12:35:06.11Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || products/config/escalation getting 500 also should validation on the durationType",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96306,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:17.453Z",
+   "format": "html",
+   "id": 13492178,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:17.453Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 96306
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-10-23T06:51:05.98Z",
+   "format": "html",
+   "id": 13405466,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-10-23T06:51:05.98Z",
+   "renderedText": "",
+   "text": "<div><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;:&quot;VEDA87482&quot;,&quot;legacyUserSeqId&quot;:374610,&quot;contactSequenceId&quot;:374610}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1649774,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;ABCDE&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 1<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTD&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 12<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTW&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DTM&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;,<br> </div><div>&nbsp; &quot;failures&quot;: [<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;claimReminders[1].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTW&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;claimReminders[2].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTM&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;preAuthReminders[1].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTW&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;preAuthReminders[0].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;ABCDE&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;claimReminders[0].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTD&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;field&quot;: &quot;preAuthReminders[2].durationType&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;rejectedValue&quot;: &quot;DTM&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;durationType must be an escalationDurationType lookup id&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><div>&nbsp; ],<br> </div><div>&nbsp; &quot;type&quot;: &quot;BAD_REQUEST&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_6b074794-a2bf-496e-97e3-bb3c2bbdae5c&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;93c9f16f528b210c3f472365723ce2d4&quot;<br> </div><span>}</span><br> </div>",
+   "version": 1,
+   "workItemId": 96306
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-10-23T05:55:57.027Z",
+   "format": "html",
+   "id": 13405264,
+   "mentions": [
+    {
+     "artifactId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d",
+     "artifactType": "Person",
+     "commentId": 13405264,
+     "targetId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-10-23T05:55:57.027Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>&nbsp;This is already handled. Please deploy this branch on UAT and check once. </div>",
+   "version": 1,
+   "workItemId": 96306
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-10-23T05:47:02.793Z",
+   "format": "html",
+   "id": 13405229,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13405229,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-10-23T05:47:02.793Z",
+   "renderedText": "",
+   "text": "<div style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;font-size:13px;line-height:normal;font-family:&quot;Helvetica Neue&quot;;margin:0px;\"><span style=\"font:12px &quot;Helvetica Neue&quot;;\"><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Please check this also&nbsp;<br><br>durationType</span> is not validated against the <span style=\"font:12px &quot;Helvetica Neue&quot;;\">escalationDurationType</span> lookup (HRS, DYS, MNS).<br><br><b style=\"font-weight:normal;\">Units of 5 to 10 characters:</b>&nbsp;these return 500, because the request allows 10 charactersUnits of up to 4 characters:&nbsp;any text is saved with a&nbsp;200 instead of 400<br><br>for example&nbsp;XYZ,&nbsp;-1,&nbsp;hrs, a space,&nbsp;HRS&nbsp;(padded),&nbsp;ABCD,&nbsp;DTD,&nbsp;5&nbsp;and&nbsp;true. The GET returns it, and the DB holds it as sent.<br><pre><code><span>curl --request PUT \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1678975,<br></div><div>&nbsp; &quot;preAuthReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;-1&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 6<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ],<br></div><div>&nbsp; &quot;claimReminders&quot;: [<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 2<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 3<br></div><div>&nbsp; &nbsp; },<br></div><div>&nbsp; &nbsp; {<br></div><div>&nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br></div><div>&nbsp; &nbsp; &nbsp; &quot;duration&quot;: 5<br></div><div>&nbsp; &nbsp; }<br></div><div>&nbsp; ]<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1678975,<br> </div><div>&nbsp; &nbsp; &quot;preAuthReminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;-1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: 6<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: null,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: null,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: null<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ],<br> </div><div>&nbsp; &nbsp; &quot;claimReminders&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 1,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: 2<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 2,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: 3<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;reminderNumber&quot;: 3,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;durationType&quot;: &quot;DYS&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;duration&quot;: 5<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_fd0897b6-a0fe-4acd-bc7f-3efd63be53e1&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;26a7e3b43d5842bd20e52efbcf2c49a3&quot;<br> </div><span>}</span><br><br>Expected:&nbsp;a unit outside HRS, DYS and MNS should returns 400 naming&nbsp;durationType. </div><br>",
+   "version": 1,
+   "workItemId": 96306
+  }
+ ],
+ "fetched_at": "2026-12-04T18:36:31.865Z"
+}

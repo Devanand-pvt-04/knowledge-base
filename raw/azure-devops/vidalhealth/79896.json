@@ -1,0 +1,476 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Disabled view letter button for draft shortfalls </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>. </div>",
+   "Custom.RFTDate": "2026-08-04T09:21:38.237Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-08-04T09:22:22.823Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-05T05:42:39.767Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-05T05:42:39.767Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedDate": "2026-08-05T05:42:39.767Z",
+   "System.ChangedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.ChangedDate": "2026-08-05T05:42:39.767Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-f1f56c99"
+   },
+   "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+   "System.Id": 79896,
+   "System.IterationId": 426,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 282614557,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 8,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "bug bash; Regression_26_8A_W3",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 - Unable to download draft shortfall letter",
+   "System.Watermark": 868058,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 79896,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-04T10:50:07.717Z",
+     "id": 19091882,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-08-04T10:50:07.717Z",
+     "resourceModifiedDate": "2026-08-04T10:50:07.717Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-04T09:22:19.893Z",
+     "id": 19090953,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-08-04T09:22:19.893Z",
+     "resourceModifiedDate": "2026-08-04T09:22:19.893Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 8
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T10:33:38.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.ChangedDate": "2026-08-01T10:33:38.41Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 - Unable to download draft shortfall letter",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79896,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T10:33:38.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.ChangedDate": "2026-08-01T10:33:41.44Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; Regression_26_8A_W3",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 - Unable to download draft shortfall letter",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79896,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T10:33:38.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-03T09:41:17.663Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; Regression_26_8A_W3",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 - Unable to download draft shortfall letter",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79896,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T10:33:38.41Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-04T09:22:19.893Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash; Regression_26_8A_W3",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 - Unable to download draft shortfall letter",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79896,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled view letter button for draft shortfalls </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-08-04T09:21:38.237Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-04T09:22:22.823Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T09:22:22.823Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-04T09:22:22.823Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash; Regression_26_8A_W3",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 - Unable to download draft shortfall letter",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79896,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13216812,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled view letter button for draft shortfalls </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-08-04T09:21:38.237Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-04T09:22:22.823Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T10:30:27.383Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-08-04T10:30:27.383Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;as we discussed&nbsp;<br><br>this is normal Draft Shortfall that View Letter is Disable<br><img src=\"[internal-url]\" alt=Image><br><br><br>this is the normal shortFall<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash; Regression_26_8A_W3",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 - Unable to download draft shortfall letter",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79896,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled view letter button for draft shortfalls </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-08-04T09:21:38.237Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-04T09:22:22.823Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T10:30:27.383Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-04T10:50:07.717Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash; Regression_26_8A_W3",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 - Unable to download draft shortfall letter",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79896,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled view letter button for draft shortfalls </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-08-04T09:21:38.237Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-04T09:22:22.823Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-05T05:42:39.767Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-05T05:42:39.767Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "Unable to download draft shortfall letter \ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-calling-source: V4PREAUTH' \\\n  --data-raw '{&quot;shortfallSeqId&quot;:&quot;1028&quot;,&quot;shortfallType&quot;:&quot;MDI&quot;,&quot;fileName&quot;:&quot;ShortfallMedDoc.jrxml&quot;,&quot;shortfallNo&quot;:&quot;GUR-0826-PA-0003292-AD01&quot;}'\n\n![image.png]([internal-url]) \n\n{\n    &quot;status&quot;: &quot;ERROR&quot;,\n    &quot;statusMsg&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;,\n    &quot;error&quot;: {\n        &quot;message&quot;: &quot;Failed to fetch data for document generation: java.lang.RuntimeException: Failed to fetch shortfall letter data&quot;\n    },\n    &quot;result&quot;: null,\n    &quot;trace&quot;: &quot;elk_trace_id= | cs_trace_id=6018d464ee542a62fb85de5d7a0b482b&quot;\n}",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-08-05T05:42:39.767Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2026-08-01T10:33:38.41Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; Regression_26_8A_W3",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 - Unable to download draft shortfall letter",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79896,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 8
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-08-04T10:30:27.383Z",
+   "format": "html",
+   "id": 13216812,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13216812,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-08-04T10:30:27.383Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;as we discussed&nbsp;<br><br>this is normal Draft Shortfall that View Letter is Disable<br><img src=\"[internal-url]\" alt=Image><br><br><br>this is the normal shortFall<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 79896
+  }
+ ],
+ "fetched_at": "2026-12-04T18:31:36.829Z"
+}

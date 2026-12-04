@@ -1,0 +1,598 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 13492063,
+   "version": 1
+  },
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Set icd code fields and re render </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>. </div>",
+   "Custom.RFTDate": "2026-11-16T06:32:27.44Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:29:56.3Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:46:54.96Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-894af863"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.AuthorizedDate": "2026-11-25T11:21:09.04Z",
+   "System.ChangedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-894af863"
+   },
+   "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+   "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "System.Id": 102429,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.Parent": 68273,
+   "System.PersonId": 282621650,
+   "System.Reason": "Moved out of state RFT",
+   "System.Rev": 10,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+   "System.Watermark": 1087815,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 102429,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-13T10:29:34.32Z",
+     "id": 19546592,
+     "name": "ICD not adding .mp4",
+     "resourceCreatedDate": "2026-11-13T10:29:06.863Z",
+     "resourceModifiedDate": "2026-11-13T10:29:06.863Z",
+     "resourceSize": 12758559,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   }
+  ],
+  "rev": 10
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:29:34.32Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-11-13T10:29:34.32Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13457615,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:29:34.32Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-13T11:08:26.21Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,ecc169f6-a067-455a-8105-fade0c9e1860\">@Keshav Kumar</a><br>please check this as selected icd is not getting populated in the field.</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:29:34.32Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e7fefcc9"
+    },
+    "System.ChangedDate": "2026-11-13T11:08:30.32Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-13T10:29:34.32Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedDate": "2026-11-14T08:50:54.207Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:29:56.3Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:29:56.3Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T06:29:56.3Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Set icd code fields and re render </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T06:32:27.44Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:29:56.3Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:32:44.49Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-16T06:32:44.49Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13463207,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Set icd code fields and re render </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-16T06:32:27.44Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:29:56.3Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:32:44.49Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-16T06:46:46.473Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br><br>working now as expected<br>marking UAT tested</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Set icd code fields and re render </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T06:32:27.44Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:29:56.3Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:46:54.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-11-16T06:46:54.96Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Set icd code fields and re render </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T06:32:27.44Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:29:56.3Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:46:54.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedDate": "2026-11-19T05:30:43.44Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492063,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Set icd code fields and re render </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-11-16T06:32:27.44Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-16T06:29:56.3Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-16T06:46:54.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><span><p><span>BLR-1126-PA-0021174</span><br>&nbsp; </p><p>&nbsp; </p><p><span><strong>Steps to Reproduce:</strong></span> </p><ol><li>Log in and open a Pre-Auth for a member who has enrollment-level PEDs with no ICD code. </li><li>Go to <strong>Medical Details &gt; Pre-existing Diseases</strong>. </li><li>On the row “UNKNOWN-NAV / Enrollment / Sinusitis”, click the <strong>Edit (pencil)</strong> icon. The “Edit ICD Code” popup opens. </li><li>Click the <strong>pencil icon</strong> inside the ICD Code field to select an ICD code. </li><li>Try to select an ICD code and save. </li><li>Repeat for the “Gastritis” row. </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li>Clicking the pencil in the popup opens the ICD code search/selection. </li><li>The user can select an ICD code, and a <strong>Save/Update</strong> button is available in the popup. </li><li>After saving, the ICD code shows against the PED in the PA table. </li><li>The ICD code is <strong>saved back to the enrollment-level PED</strong> and shows on the next PA or claim. </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li>The ICD code can’t be added. The field stays at <strong>“No ICD code selected”</strong>.<br>Video is attached for the referance </li> </ul></span>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-894af863"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-894af863"
+    },
+    "System.CreatedDate": "2026-11-13T10:29:34.32Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PED Onboarding] Unable to add an ICD code to an enrollment-level PED from the “Edit ICD Code” popup in Pre-Auth Medical Details",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 102429,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:09.04Z",
+   "format": "html",
+   "id": 13492063,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:09.04Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 102429
+  },
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-11-16T06:46:46.473Z",
+   "format": "html",
+   "id": 13463207,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-11-16T06:46:46.473Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br><br>working now as expected<br>marking UAT tested</div>",
+   "version": 1,
+   "workItemId": 102429
+  },
+  {
+   "createdBy": {
+    "identity": "person-e7fefcc9"
+   },
+   "createdDate": "2026-11-13T11:08:26.21Z",
+   "format": "html",
+   "id": 13457615,
+   "mentions": [
+    {
+     "artifactId": "ecc169f6-a067-455a-8105-fade0c9e1860",
+     "artifactType": "Person",
+     "commentId": 13457615,
+     "targetId": "ecc169f6-a067-455a-8105-fade0c9e1860"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e7fefcc9"
+   },
+   "modifiedDate": "2026-11-13T11:08:26.21Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,ecc169f6-a067-455a-8105-fade0c9e1860\">@Keshav Kumar</a><br>please check this as selected icd is not getting populated in the field.</div>",
+   "version": 1,
+   "workItemId": 102429
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:48.429Z"
+}

@@ -1,0 +1,864 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 12908551,
+   "version": 1
+  },
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>At first search when the status is resolved in filter then all based on pagination records are displaying&nbsp; </div>",
+   "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-03-16T06:37:40.4Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T06:37:40.4Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedDate": "2026-03-16T06:38:04.307Z",
+   "System.ChangedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.ChangedDate": "2026-03-16T06:38:04.307Z",
+   "System.CommentCount": 4,
+   "System.CreatedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+   "System.History": "<div>US is deployed on PROD hence closing<br><br>CC: <a href=\"#\" data-vss-mention=\"version:2.0,dba42eae-2477-454c-a0b3-2d4ce4518c89\">@amar shiral1</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9b361870-dc81-6ef0-a1a4-9a73b2b6c159\">@somesh.kamble1 bfhl.in</a> </div>",
+   "System.Id": 53981,
+   "System.IterationId": 367,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 3C",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.Parent": 50784,
+   "System.PersonId": 282473841,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "MediSep; Medisep_V4",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+   "System.Watermark": 618273,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 53981,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 12847645,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-12T11:28:05.927Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-02-12T11:28:05.927Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-12T11:28:05.927Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-02-12T12:39:04.383Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-12T11:28:05.927Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedDate": "2026-02-12T13:37:36.04Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-12T15:24:52.99Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-12T15:25:27.437Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-12T15:25:27.437Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-12T15:25:27.437Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-02-13T01:26:56.343Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T04:57:13.67Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-02-13T04:57:13.67Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12848998,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T04:57:13.67Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-02-13T05:07:43.697Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;To test this bug, I am deploying your <b>PR dk/us‑50784‑medisep</b>. Once the bug is resolved, please let me know which PR I should use for testing the complete set of scenarios. Since your PR and Keshav’s PR are different, I need clarity on which one to refer to so that I can test all scenarios together in a single run<span style=\"display:inline !important;\"></span></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>At first search when the status is resolved in filter then all based on pagination records are displaying&nbsp; </div>",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T05:11:52.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-02-13T05:11:52.447Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12849011,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>At first search when the status is resolved in filter then all based on pagination records are displaying&nbsp; </div>",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T05:11:52.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-02-13T05:12:22.36Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.History": "<div>Working as expected hence marking as UAT Expected<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>At first search when the status is resolved in filter then all based on pagination records are displaying&nbsp; </div>",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T05:11:52.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-02-18T01:16:50.497Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>At first search when the status is resolved in filter then all based on pagination records are displaying&nbsp; </div>",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T05:11:52.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-03-04T02:35:38.733Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>At first search when the status is resolved in filter then all based on pagination records are displaying&nbsp; </div>",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-16T06:37:40.4Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T06:37:40.4Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-03-16T06:37:40.4Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12908551,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Removed total Records field from the search payload for pagination </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>At first search when the status is resolved in filter then all based on pagination records are displaying&nbsp; </div>",
+    "Custom.RFTDate": "2026-02-12T15:25:06.41Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-12T15:24:52.99Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-16T06:37:40.4Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T06:37:40.4Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span><strong>Steps to Reproduce:</strong></span> </p><ol start=1><li><p><span>Go to <strong>Customer Care &gt; Grievance</strong></span> </p> </li><li><p><span>Select <strong>Status = Resolved</strong></span> </p> </li><li><p><span>Click on <strong>Search</strong></span> </p> </li><li><p><span>Observe the results</span> </p> </li><li><p><span>Click on <strong>Search</strong> again with the same filter</span> </p> </li> </ol><p><span><strong>Expected Result:</strong></span> </p><ul><li><p><span>All resolved grievances should appear in the search results immediately, with proper pagination</span> </p> </li> </ul><p><span><strong>Actual Result:</strong></span> </p><ul><li><p><span>On the first search, only <strong>one record</strong> is displayed</span> </p> </li><li><p><span>On the second search click, <strong>more records appear</strong> and pagination is shown</span> </p> </li> </ul><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-03-16T06:38:04.307Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-02-12T11:28:05.927Z",
+    "System.History": "<div>US is deployed on PROD hence closing<br><br>CC: <a href=\"#\" data-vss-mention=\"version:2.0,dba42eae-2477-454c-a0b3-2d4ce4518c89\">@amar shiral1</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9b361870-dc81-6ef0-a1a4-9a73b2b6c159\">@somesh.kamble1 bfhl.in</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "MediSep; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Medisep] Resolved status search shows incomplete results on first attempt",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 53981,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-03-16T06:38:04.307Z",
+   "format": "html",
+   "id": 12908551,
+   "mentions": [
+    {
+     "artifactId": "dba42eae-2477-454c-a0b3-2d4ce4518c89",
+     "artifactType": "Person",
+     "commentId": 12908551,
+     "targetId": "dba42eae-2477-454c-a0b3-2d4ce4518c89"
+    },
+    {
+     "artifactId": "9b361870-dc81-6ef0-a1a4-9a73b2b6c159",
+     "artifactType": "Person",
+     "commentId": 12908551,
+     "targetId": "9b361870-dc81-6ef0-a1a4-9a73b2b6c159"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-03-16T06:38:04.307Z",
+   "renderedText": "",
+   "text": "<div>US is deployed on PROD hence closing<br><br>CC: <a href=\"#\" data-vss-mention=\"version:2.0,dba42eae-2477-454c-a0b3-2d4ce4518c89\">@amar shiral1</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9b361870-dc81-6ef0-a1a4-9a73b2b6c159\">@somesh.kamble1 bfhl.in</a> </div>",
+   "version": 1,
+   "workItemId": 53981
+  },
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-02-13T05:12:22.36Z",
+   "format": "html",
+   "id": 12849011,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-02-13T05:12:22.36Z",
+   "renderedText": "",
+   "text": "<div>Working as expected hence marking as UAT Expected<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 53981
+  },
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-02-13T05:07:43.697Z",
+   "format": "html",
+   "id": 12848998,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12848998,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-02-13T05:07:43.697Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;To test this bug, I am deploying your <b>PR dk/us‑50784‑medisep</b>. Once the bug is resolved, please let me know which PR I should use for testing the complete set of scenarios. Since your PR and Keshav’s PR are different, I need clarity on which one to refer to so that I can test all scenarios together in a single run<span style=\"display:inline !important;\"></span></div>",
+   "version": 1,
+   "workItemId": 53981
+  },
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-02-12T11:28:05.927Z",
+   "format": "html",
+   "id": 12847645,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-02-12T11:28:05.927Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 53981
+  }
+ ],
+ "fetched_at": "2026-12-04T18:23:29.463Z"
+}

@@ -1,0 +1,1141 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.ProdOwner": {
+    "identity": "person-53b2dee6"
+   },
+   "Custom.QAOwner": {
+    "identity": "person-3d0a2667"
+   },
+   "Custom.Source": "Backend",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-03-12T06:27:14.773Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-03-12T06:27:14.773Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedDate": "2026-03-12T06:27:14.773Z",
+   "System.ChangedBy": {
+    "identity": "person-14e9e303"
+   },
+   "System.ChangedDate": "2026-03-12T06:27:14.773Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-e30067f5"
+   },
+   "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+   "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+   "System.Id": 52686,
+   "System.IterationId": 363,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 2C",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 49332,
+   "System.PersonId": 282478231,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+   "System.Watermark": 613404,
+   "System.WorkItemType": "User Story",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+   "WEF_588C6349A4524739B2011B30C2D6B08B_System.ExtensionMarker": false
+  },
+  "id": 52686,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Child"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Forward"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52677 in #52678",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52630 in #52672",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52624 in #52630",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52622 in #52624",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52677 in #52678",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52630 in #52677",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52622 in #52624",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52677 in #52678",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52678 in #52685",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52685 in #52686",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52624 in #52630",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52686 in #52706",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52677 in #52678",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52624 in #52625",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-02-17T10:25:05.08Z",
+     "id": 18405933,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-02-17T10:25:05.08Z",
+     "resourceModifiedDate": "2026-02-17T10:25:05.08Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-02-25T19:54:47.043Z",
+     "id": 18442477,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-02-25T19:54:47.043Z",
+     "resourceModifiedDate": "2026-02-25T19:54:47.043Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 12826899,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:21:30.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-03T12:21:30.957Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>mplement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.History": "Copied with all links from #52685",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:21:30.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-03T12:22:28.57Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:21:30.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-04T06:11:40.79Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:21:30.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-04T09:51:43.377Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:21:30.957Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-04T11:48:47.673Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-13T04:06:22.227Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-17T06:09:45.88Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-17T06:09:53.633Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-17T10:24:43.887Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-17T10:24:43.887Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-17T10:24:43.887Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-17T10:25:05.08Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-17T10:24:43.887Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-17T11:31:23.027Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-17T16:55:48.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-17T16:55:48.663Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12867032,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-17T16:55:48.663Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-22T10:09:34.427Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;As discussed In this US When we select Package charges as account head in Tariff page Number of days and room type tabs shouldn't populate. And It was working as expected in UAT</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-22T10:11:34.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-22T10:11:34.26Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-22T10:11:34.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2026-02-25T19:54:47.043Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">A new section called “Package Details” should be added to the Medical Details modal. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. It is mandatory to select at least one package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">3. The package information consists of the following: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. Speciality </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Package Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. Procedure Name </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">4. This information comes selected from the MEDISEP provider portal. However, the pre-authorisation processor can change the package by removing the previously added package. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">5. The pre-auth processor can also add more packages by clicking on the “Add More” button: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. When the user clicks on the Add More button, only the speciality dropdown is available. After selecting the speciality, the “Package Name” text box should appear. Here, the user can enter free text. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. Based on the free text input by the user in the Package Name field, search results should be shown in a table on the right of the field. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The search needs to be performed only on the package names related to the currently selected speciality. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">d. The search results table should show the package name, and the associated procedure name as per the stored data. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">e. When the user selects a search result by clicking on the Package Name in the results table, the table should be replaced by the Procedure Name field, and the data should get populated in the Package Name and Procedure Name fields. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">6. Based on selection of package, the ICD need to be auto-coded in the medical tab. If there are multiple packages added, their ICD codes (unique set) must be automatically added. For those packages which are selected by the provider itself, the ICD coding must be done without any intervention from the user. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">7. In the ICD table, the Treatment Plan dropdown should be automatically populated based on the package’s medical/surgical tagging. Tariff Item should be tagged as Package. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">MEDISEP pre-auth&nbsp;</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-13T04:06:22.227Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-12T06:27:14.773Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-12T06:27:14.773Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-03-12T06:27:14.773Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:21:30.957Z",
+    "System.Description": "<div><div style=\"font-family:&quot;Segoe UI&quot;;\"><p><strong></strong> </p> </div><div style=\"font-family:&quot;Segoe UI&quot;;font-weight:400;\"><p> </p> </div><div><li style=\"font-family:&quot;Segoe UI&quot;;\"><strong><div style=\"font-family:'Segoe UI';font-weight:400;\"><p> </p> </div></strong> </li> </div><div style=\"font-family:'Segoe UI';\"><p>Implement the <strong>Package Details</strong> section in the <strong>Medical Details</strong> modal: </p><ul><li><strong>Mandatory</strong> ≥ 1 package </li><li>Fields per package: <strong>Speciality, Package Name, Procedure Name</strong> </li><li>Pre‑populate provider‑selected package(s) with ability to <strong>remove/replace</strong> </li><li><strong>Add More</strong> flow: choose Speciality → free‑text <strong>Package Name</strong> → right‑pane <strong>results table</strong> (filtered by chosen Speciality) → <strong>click to select</strong> → auto‑populate <strong>Package Name + Procedure Name</strong> and close results table </li><li>On save, call BE to perform <strong>auto‑ICD/PCS</strong> addition and <strong>Treatment Plan</strong> inference; reflect results on reload </li> </ul> </div><br> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "DRN_26Sprint2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Medical Tab | FE — Package Details section, Add More + scoped search, auto‑populate",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52686,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-02-22T10:09:34.427Z",
+   "format": "html",
+   "id": 12867032,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12867032,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-02-22T10:09:34.427Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;As discussed In this US When we select Package charges as account head in Tariff page Number of days and room type tabs shouldn't populate. And It was working as expected in UAT</div>",
+   "version": 1,
+   "workItemId": 52686
+  },
+  {
+   "createdBy": {
+    "identity": "person-e30067f5"
+   },
+   "createdDate": "2026-02-03T12:21:30.957Z",
+   "format": "html",
+   "id": 12826899,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e30067f5"
+   },
+   "modifiedDate": "2026-02-03T12:21:30.957Z",
+   "renderedText": "",
+   "text": "Copied with all links from #52685",
+   "version": 1,
+   "workItemId": 52686
+  }
+ ],
+ "fetched_at": "2026-12-04T18:23:17.095Z"
+}

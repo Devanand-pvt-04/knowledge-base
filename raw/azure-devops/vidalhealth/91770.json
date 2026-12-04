@@ -1,0 +1,856 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><p><strong>ESCAPE CLASSIFICATION:</strong> </p><p>MISSED_TEST_SCENARIO </p><p><strong>QA ACCOUNTABILITY:</strong> </p><p>Yes — the presence of two popups on the FE Medical Page indicates that the expected behavior was not adequately tested. </p><p><strong>ROOT CAUSE:</strong> </p><p>The issue arose because the test cases did not account for the specific interaction on the FE Medical Page that would trigger the two popups when attempting to delete an ICS PCS. The expected behavior was that only one popup should appear, but the existing tests did not cover this interaction adequately. </p><p><strong>WHY IT ESCAPED TESTING:</strong> </p><ul><li>The test scenarios for the FE Medical Page did not include specific checks for the interaction that leads to multiple popups during the delete action. </li><li>The acceptance criteria for the feature did not clearly define the expected behavior regarding popup management, leading to insufficient coverage in the test plan. </li> </ul><p><strong>PREVENTIVE ACTIONS:</strong> </p><ul><li>[QA] Develop comprehensive test cases that specifically validate the popup behavior during delete actions on the FE Medical Page, ensuring that only one popup is shown. </li><li>[QA] Implement a review process for acceptance criteria to ensure that all expected behaviors, including UI interactions, are clearly defined and covered in test cases. </li><li>[Dev] Introduce automated UI tests that validate the popup behavior for various actions on the FE Medical Page to catch similar issues in the future. </li><li>[QA] Conduct exploratory testing sessions focused on UI interactions to identify potential missed scenarios related to popups and other user interface elements. </li> </ul> </div>",
+   "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-09be1921"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:17:02.26Z",
+   "Microsoft.VSTS.Common.Priority": 3,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:17:02.26Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-09be1921"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-1a5c8128"
+   },
+   "System.AuthorizedDate": "2026-10-10T04:34:25.643Z",
+   "System.ChangedBy": {
+    "identity": "person-1a5c8128"
+   },
+   "System.ChangedDate": "2026-10-10T04:34:25.643Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-09be1921"
+   },
+   "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+   "System.Id": 91770,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 281694026,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "Released_26_Sept",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+   "System.Watermark": 984742,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 91770,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-29T07:03:46.963Z",
+     "id": 19321219,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-09-29T07:03:46.963Z",
+     "resourceModifiedDate": "2026-09-29T07:03:46.963Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-29T06:53:11.027Z",
+     "id": 19321121,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-09-29T06:53:11.027Z",
+     "resourceModifiedDate": "2026-09-29T06:53:11.027Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:08:16.773Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>When try to delete ICD pcs delete option (without assigned PA) </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T06:08:16.773Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:08:16.773Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>When try to delete ICD pcs delete option (without assigned PA)<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0018266 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T06:08:25.767Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:08:16.773Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>When try to delete ICD pcs delete option (without assigned PA)<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0018266 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><div style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);flex:1 1 0%;\"><div style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);display:flex;justify-content:center;margin:4px 10px;flex:1 1 auto;\"><br><font face=Roboto size=3>Error: You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.<br><br></font>&nbsp; Failed to delete ICD details </div> </div> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T06:09:36.627Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:08:16.773Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>When try to delete ICD pcs delete option (without assigned PA)<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0018266 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><div style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);flex:1 1 0%;\"><div style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);display:flex;justify-content:center;margin:4px 10px;flex:1 1 auto;\"><br><font face=Roboto size=3>Error: You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.<br><br></font>&nbsp; Failed to delete ICD details<br><br><br><br> </div> </div> </div><div>Expected : Only one popup have to come in this case<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T06:12:06.233Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:08:16.773Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>When try to delete ICD pcs delete option (without assigned PA)<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0926-PA-0018266 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><div style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);flex:1 1 0%;\"><div style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);display:flex;justify-content:center;margin:4px 10px;flex:1 1 auto;\"><br><font face=Roboto size=3>Error: You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.<br><br></font>&nbsp; Failed to delete ICD details<br><br><br><br> </div> </div> </div><div>Expected : Only one popup have to come in this case<br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T06:12:33.63Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:08:16.773Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T06:13:35.47Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-29T06:52:52.07Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-29T06:53:11.027Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:53:35.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-29T06:53:35.243Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T06:53:35.243Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T07:03:46.963Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Tested on UAT </div>",
+    "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T11:36:21Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T11:36:21Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13347798,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Tested on UAT </div>",
+    "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T11:36:21Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T11:36:59.39Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Tested on UAT </div>",
+    "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-29T11:36:21Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-29T11:37:06.933Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13349725,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Tested on UAT </div>",
+    "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-09be1921"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:17:02.26Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:17:02.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedDate": "2026-09-30T06:17:02.26Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.History": "<div>MArking stories as closed as went live 29/09/2026 </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Tested on UAT </div>",
+    "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-09be1921"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:17:02.26Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:17:02.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-09-30T07:15:08.14Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "Released_26_Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed two popups issue </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><p><strong>ESCAPE CLASSIFICATION:</strong> </p><p>MISSED_TEST_SCENARIO </p><p><strong>QA ACCOUNTABILITY:</strong> </p><p>Yes — the presence of two popups on the FE Medical Page indicates that the expected behavior was not adequately tested. </p><p><strong>ROOT CAUSE:</strong> </p><p>The issue arose because the test cases did not account for the specific interaction on the FE Medical Page that would trigger the two popups when attempting to delete an ICS PCS. The expected behavior was that only one popup should appear, but the existing tests did not cover this interaction adequately. </p><p><strong>WHY IT ESCAPED TESTING:</strong> </p><ul><li>The test scenarios for the FE Medical Page did not include specific checks for the interaction that leads to multiple popups during the delete action. </li><li>The acceptance criteria for the feature did not clearly define the expected behavior regarding popup management, leading to insufficient coverage in the test plan. </li> </ul><p><strong>PREVENTIVE ACTIONS:</strong> </p><ul><li>[QA] Develop comprehensive test cases that specifically validate the popup behavior during delete actions on the FE Medical Page, ensuring that only one popup is shown. </li><li>[QA] Implement a review process for acceptance criteria to ensure that all expected behaviors, including UI interactions, are clearly defined and covered in test cases. </li><li>[Dev] Introduce automated UI tests that validate the popup behavior for various actions on the FE Medical Page to catch similar issues in the future. </li><li>[QA] Conduct exploratory testing sessions focused on UI interactions to identify potential missed scenarios related to popups and other user interface elements. </li> </ul> </div>",
+    "Custom.RFTDate": "2026-09-29T06:53:14.127Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-29T06:52:52.07Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-09be1921"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:17:02.26Z",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:17:02.26Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div> </div><h3><span>Issue</span> </h3><p><span>When attempting to delete </span><strong><span>ICD PCS details</span></strong><span> for a Pre-Auth that is </span><strong><span>not assigned to the logged-in user</span></strong><span>, two error messages/popups are displayed.</span> </p><p><strong><span>Pre-Auth Number:</span></strong><span> BLR-0926-PA-0018266</span> </p><h3><span>Actual Result</span> </h3><p><span>The following two errors are shown:</span> </p><ol start=1><li><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p> </li><li><p><strong><span>&quot;Failed to delete ICD details&quot;</span></strong> </p> </li> </ol><h3><span>Expected Result</span> </h3><p><span>Only </span><strong><span>one relevant error popup</span></strong><span> should be displayed.</span> </p><p><span>Since the Pre-Auth is not assigned / the user does not have permission to modify it, only the permission-related message should be shown:</span> </p><p><strong><span>&quot;You don't have Permissions to Modify/Re-Assign this Pre-Auth/Claim.&quot;</span></strong> </p><p><span>The generic </span><strong><span>&quot;Failed to delete ICD details&quot;</span></strong><span> popup should not be displayed additionally when the failure is already identified as a permission/assignment issue.</span> </p><div><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-10-10T04:34:25.643Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-09be1921"
+    },
+    "System.CreatedDate": "2026-09-29T06:08:16.773Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "Released_26_Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "two popups must not come from FE Medical Page: ICS PCS Delete",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 91770,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-09be1921"
+   },
+   "createdDate": "2026-09-30T06:17:02.26Z",
+   "format": "html",
+   "id": 13349725,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-09be1921"
+   },
+   "modifiedDate": "2026-09-30T06:17:02.26Z",
+   "renderedText": "",
+   "text": "<div>MArking stories as closed as went live 29/09/2026 </div>",
+   "version": 1,
+   "workItemId": 91770
+  },
+  {
+   "createdBy": {
+    "identity": "person-09be1921"
+   },
+   "createdDate": "2026-09-29T11:36:59.39Z",
+   "format": "html",
+   "id": 13347798,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-09be1921"
+   },
+   "modifiedDate": "2026-09-29T11:36:59.39Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 91770
+  }
+ ],
+ "fetched_at": "2026-12-04T18:34:42.832Z"
+}

@@ -1,0 +1,857 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>1) error status and message are updated<br>2) Existing bug in the V2 - need requirement to change&nbsp; </div>",
+   "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T06:14:38.547Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:11:59.973Z",
+   "System.ChangedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+   "System.Id": 98943,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 92714,
+   "System.PersonId": 282473841,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 15,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; existingInV2; KANBAN; TBDL; validation",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+   "System.Watermark": 1101059,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 98943,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-02T10:59:55.04Z",
+     "id": 19497547,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-02T10:59:55.04Z",
+     "resourceModifiedDate": "2026-11-02T10:59:55.04Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-02T03:55:33Z",
+     "id": 19493648,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-02T03:55:33Z",
+     "resourceModifiedDate": "2026-11-02T03:55:33Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 15
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-31T09:36:30.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br><br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-31T09:36:30.25Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 3,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-31T09:36:30.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br><br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-31T09:46:09.217Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-31T09:36:30.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-31T09:57:44.67Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-31T09:36:30.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-02T03:55:33Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-02T03:59:09.02Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T03:59:29.16Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-02T03:59:29.16Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13430881,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T03:59:29.16Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-02T05:04:20.31Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>&nbsp;for non Latin-1 character, these validations do not exist on the v2 level as well. We need confirmation on whether these validations can be put in place, and if required please raise a requirement</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13431013,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T05:31:42.15Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-02T05:31:42.15Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13431013,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T05:31:42.15Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-02T06:13:01.087Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br></div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br></div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5c357113-f099-4451-8ca9-cd06ffe19f72&quot;,<br></div><div>&nbsp; &quot;successful&quot;: false,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;1d7e3ff625daaa75d2fe45834d12a44f&quot;<br></div><span>}<br></span><br>Now getting correct message&nbsp;<br><br><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T05:31:42.15Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-02T06:13:13.44Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization; existingInV2; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>1) error status and message are updated<br>2) Existing bug in the V2 - need requirement to change&nbsp; </div>",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T06:14:38.547Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-02T06:14:38.547Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; existingInV2; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>1) error status and message are updated<br>2) Existing bug in the V2 - need requirement to change&nbsp; </div>",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T06:14:38.547Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-02T10:59:55.04Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; existingInV2; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492118,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>1) error status and message are updated<br>2) Existing bug in the V2 - need requirement to change&nbsp; </div>",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T06:14:38.547Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; existingInV2; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>1) error status and message are updated<br>2) Existing bug in the V2 - need requirement to change&nbsp; </div>",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T06:14:38.547Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:40.987Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; existingInV2; TBDL; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">return correct error code for coverage config</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>1) error status and message are updated<br>2) Existing bug in the V2 - need requirement to change&nbsp; </div>",
+    "Custom.RFTDate": "2026-11-02T03:59:25.137Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-02T03:59:09.02Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T06:14:38.547Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><br></span> </div><div><span>1) Invalid error message :&nbsp;<br></span><pre><code><span><br>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'</span><br></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;The request was refused by a data rule in the database.&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_c24299ea-2046-4cb5-b4f7-68a990576b8b&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;eee934816e6df9232c3463663286cb4d&quot;<br> </div><span>}<br></span><br>a save for a product that does not exist answers 409 'refused by a data rule in the database' instead of 404/400<br><br>2)&nbsp;Characters outside Latin-1 are silently corrupted and the save answers 200.<br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;Room rent ₹ 5000&quot;<br></div><span>}'<br></span></code></pre><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1684701,<br> </div><div>&nbsp; &nbsp; &quot;coverages&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12482,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12494,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E1&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;Room rent ¿ 5000&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12483,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E2&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿¿¿¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12484,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E3&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12485,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E4&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿¿&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12486,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E5&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;¿Q¿ ¿ x&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; },<br> </div><div>&nbsp; &nbsp; &nbsp; {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;clauseSeqId&quot;: 12487,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageNumber&quot;: &quot;E6&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;coverageDescription&quot;: &quot;café ü ñ&quot;<br> </div><div>&nbsp; &nbsp; &nbsp; }<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_11fa3fd2-5c3c-4106-ac7f-be6c252fd493&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fcf6ef96d6144ec0e577fbfd7a811759&quot;<br> </div><span>}</span><br><br><img src=\"[internal-url]\" alt=Image><br><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-31T09:36:30.25Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; existingInV2; KANBAN; TBDL; validation",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Coverage Details || Invalid errors save for a product that does not exist",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98943,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:09.04Z",
+   "format": "html",
+   "id": 13492118,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:09.04Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 98943
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-11-02T05:31:42.15Z",
+   "format": "html",
+   "id": 13431013,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-11-02T06:13:01.087Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><pre><code><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br></div><div>&nbsp; --header 'Content-Type: application/json' \\<br></div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA90563&quot;, &quot;legacyUserSeqId&quot;: 384373, &quot;contactSequenceId&quot;: 384373}' \\<br></div><div>&nbsp; --data '{<br></div><div>&nbsp; &quot;prodPolicySeqId&quot;: 999999999,<br></div><div>&nbsp; &quot;coverageNumber&quot;: &quot;1&quot;,<br></div><div>&nbsp; &quot;coverageDescription&quot;: &quot;QA coverage&quot;<br></div><span>}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br></div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br></div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_5c357113-f099-4451-8ca9-cd06ffe19f72&quot;,<br></div><div>&nbsp; &quot;successful&quot;: false,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;1d7e3ff625daaa75d2fe45834d12a44f&quot;<br></div><span>}<br></span><br>Now getting correct message&nbsp;<br><br><br> </div>",
+   "version": 2,
+   "workItemId": 98943
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-11-02T05:04:20.31Z",
+   "format": "html",
+   "id": 13430881,
+   "mentions": [
+    {
+     "artifactId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d",
+     "artifactType": "Person",
+     "commentId": 13430881,
+     "targetId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-11-02T05:04:20.31Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>&nbsp;for non Latin-1 character, these validations do not exist on the v2 level as well. We need confirmation on whether these validations can be put in place, and if required please raise a requirement</div>",
+   "version": 1,
+   "workItemId": 98943
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:28.842Z"
+}

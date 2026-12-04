@@ -1,0 +1,947 @@
+{
+ "item": {
+  "fields": {
+   "Custom.Businessowner": {
+    "identity": "person-66e1efeb"
+   },
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Source": "Backend",
+   "Custom.StoryEffortinHrs": 1,
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-04-08T06:02:09.047Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-04-08T06:02:09.047Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e30067f5"
+   },
+   "System.AuthorizedDate": "2026-04-29T08:12:50.763Z",
+   "System.ChangedBy": {
+    "identity": "person-e30067f5"
+   },
+   "System.ChangedDate": "2026-04-29T08:12:50.763Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-4cd5157e"
+   },
+   "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+   "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+   "System.Id": 60825,
+   "System.IterationId": 369,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 4A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 59162,
+   "System.PersonId": 281512430,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "ADHOC",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+   "System.Watermark": 693753,
+   "System.WorkItemType": "User Story",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "Closed",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+   "WEF_588C6349A4524739B2011B30C2D6B08B_System.ExtensionMarker": false
+  },
+  "id": 60825,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Aniket Hazra mentioned work item #60790 in #60825",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-04-02T10:23:42.273Z",
+     "id": 18584950,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-04-02T10:23:42.273Z",
+     "resourceModifiedDate": "2026-04-02T10:23:42.273Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-04-03T06:33:18.103Z",
+     "id": 18588578,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-04-03T06:33:18.103Z",
+     "resourceModifiedDate": "2026-04-03T06:33:18.103Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-04-02T16:27:43.423Z",
+     "id": 18587104,
+     "name": "Branch",
+     "resourceCreatedDate": "2026-04-02T16:27:43.423Z",
+     "resourceModifiedDate": "2026-04-02T16:27:43.423Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-04-03T05:52:06.077Z",
+     "id": 18587957,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-04-03T05:52:06.077Z",
+     "resourceModifiedDate": "2026-04-03T05:52:06.077Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-04-02T16:27:49.797Z",
+     "id": 18587106,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-04-02T16:27:49.797Z",
+     "resourceModifiedDate": "2026-04-02T16:27:49.797Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 12942905,
+    "version": 1
+   },
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-01T09:40:31.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.ChangedDate": "2026-04-01T09:40:31.05Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.History": "Copied with all attachments and links from #60790",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth BE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-01T09:40:31.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.ChangedDate": "2026-04-01T09:40:45.98Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth BE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-01T09:40:31.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.ChangedDate": "2026-04-01T09:44:11.517Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "Active",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-02T06:11:15.963Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "Active",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-02T10:22:13.97Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "RFT",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-02T10:22:13.97Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "RFT",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-02T10:22:13.97Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "RFT",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-02T10:23:42.273Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "RFT",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-02T10:22:13.97Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "RFT",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-02T16:27:43.423Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "RFT",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-02T10:22:13.97Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "RFT",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-02T16:27:49.797Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "RFT",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-02T10:22:13.97Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "RFT",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-03T05:52:06.077Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "RFT",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-02T10:22:13.97Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "RFT",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-03T06:33:18.103Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "RFT",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-06T05:27:26.28Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "In Testing",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-06T05:27:26.28Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "In Testing",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-06T05:27:31.48Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "UAT Tested",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-06T05:27:31.48Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "UAT Tested",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12954604,
+    "version": 1
+   },
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-04-08T06:02:09.047Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-08T06:02:09.047Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.BoardColumn": "Closed",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-08T06:02:09.047Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.History": "<div><span style=\"font-size:15px;display:inline !important;\">Went live on 07/04/2026. Hence I am closing this US</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "Closed",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-66e1efeb"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.StoryEffortinHrs": 1,
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Old Insurer package rates should be stored in DB in the new column to be used for copay and hence rebate calculation. </div><div>Old Insurer package selection should not overwrite approved amount on FE </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-02T06:11:15.963Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-04-08T06:02:09.047Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-08T06:02:09.047Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-04-29T08:12:50.763Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.CreatedDate": "2026-04-01T09:40:31.05Z",
+    "System.Description": "<div>For accenture, BE will pas old insurer seq id, that is for OIC, for which tariff details need to be fetched by FE. This data is to be stamped in the new field oldInsPkgAmt, which will be used further for copay calculation basis old insurer package rates </div><div>New Field to be added to tariff Page GET API: /showAll </div><div><ol><li>old insurer sequence id : <b>oldInsSeqId</b> </li><li><strike>old insurer abbreviation code</strike> </li><li>Old Ins PKG amount inside tariff details:&nbsp;<span style=\"display:inline !important;\"><b>oldInsPkgAmt</b> : same as PkgAmount</span> </li> </ol><div>POST / Save tariff details API: /Tariff/finalSave </div><div><ol><li><b>oldInsPkgAmt</b> : old insurer package amount </li> </ol> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "PreAuth FE: Tariff page configuration for old insurer package amount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "Closed",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 60825,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-04-08T06:02:09.047Z",
+   "format": "html",
+   "id": 12954604,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-04-08T06:02:09.047Z",
+   "renderedText": "",
+   "text": "<div><span style=\"font-size:15px;display:inline !important;\">Went live on 07/04/2026. Hence I am closing this US</span><br> </div>",
+   "version": 1,
+   "workItemId": 60825
+  },
+  {
+   "createdBy": {
+    "identity": "person-4cd5157e"
+   },
+   "createdDate": "2026-04-01T09:40:31.05Z",
+   "format": "html",
+   "id": 12942905,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-4cd5157e"
+   },
+   "modifiedDate": "2026-04-01T09:40:31.05Z",
+   "renderedText": "",
+   "text": "Copied with all attachments and links from #60790",
+   "version": 1,
+   "workItemId": 60825
+  }
+ ],
+ "fetched_at": "2026-12-04T18:26:12.799Z"
+}

@@ -1,0 +1,568 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>added fix for handling 204 status code </div>",
+   "Custom.Env": "Staging",
+   "Custom.QARCA": "<div><span style=\"display:inline !important;\">added fix for handling 204 status code</span><br> </div>",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-09-09T12:35:39.677Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-09-09T13:29:35.333Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T13:29:35.333Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.AuthorizedDate": "2025-09-09T15:31:34.59Z",
+   "System.ChangedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.ChangedDate": "2025-09-09T15:31:34.59Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+   "System.Id": 35591,
+   "System.IterationId": 278,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 9A",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 32794,
+   "System.PersonId": 277194782,
+   "System.Reason": "Moved out of state RFT",
+   "System.Rev": 9,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Auto Download letter is not working",
+   "System.Watermark": 343990,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 35591,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-09T12:35:30.827Z",
+     "id": 17790533,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-09-09T12:35:30.827Z",
+     "resourceModifiedDate": "2025-09-09T12:35:30.827Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-09T15:31:34.59Z",
+     "id": 17791304,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-09-09T15:31:34.59Z",
+     "resourceModifiedDate": "2025-09-09T15:31:34.59Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 9
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Staging",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T11:03:50.287Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-09-09T11:03:50.287Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12531523,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Staging",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T11:03:50.287Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-09T11:11:06.313Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.History": "<br><div><img src=\"[internal-url]\" alt=Image><br></div><div><a href=\"#\" data-vss-mention=\"version:2.0,53da00d3-e311-6536-a572-c4e9923f5cf6\">@sunilkumar.gs</a>&nbsp; this case is already approved and not able to save, we need some other case number for checking.</div><div><br></div><div>c.c: <a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Staging",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T11:03:50.287Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-09T11:11:15.397Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12531580,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Staging",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T11:03:50.287Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-09-09T11:30:57.38Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; </div><div><br> </div><div><span style=\"display:inline !important;\">BLR-0925-PA-0025230</span><br> </div><div><br> </div><div>&nbsp;Resolve and Make RFT to me. </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Staging",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T11:03:50.287Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-09T12:35:30.827Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Staging",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-09T12:35:39.677Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T12:35:39.677Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-09T12:35:39.677Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>added fix for handling 204 status code </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-09T12:35:39.677Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T12:35:59.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-09T12:35:59.74Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>added fix for handling 204 status code </div>",
+    "Custom.Env": "Staging",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">added fix for handling 204 status code</span><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-09T12:35:39.677Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-09-09T13:29:35.333Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T13:29:35.333Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-09-09T13:29:35.333Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>added fix for handling 204 status code </div>",
+    "Custom.Env": "Staging",
+    "Custom.QARCA": "<div><span style=\"display:inline !important;\">added fix for handling 204 status code</span><br> </div>",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-09T12:35:39.677Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-09-09T13:29:35.333Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-09T13:29:35.333Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div><div><br> </div><div><br> </div><div>BLR-0925-PA-0025230<br> </div><div><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryVB1gMybiYmnwPGJr' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;139&quot;, &quot;Chromium&quot;;v=&quot;139&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-timestamp: 1757415498075' \\<br> </div><div>&nbsp; -H 'x-transaction-id: 2aad07f0-11da-47b7-aafa-e0c81f0b6d76' \\<br> </div><span>&nbsp; --data-raw $'------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totalSumInsured&quot;\\r\\n\\r\\n100000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;approvedAmount&quot;\\r\\n\\r\\n9600\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsured&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredYN&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enhancedSumInsuredChange&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;siFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;restSiFlag&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;statusTypeID&quot;\\r\\n\\r\\nAPR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedBy&quot;\\r\\n\\r\\nSTAGEUSER PREAUTH\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;delReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reasonTypeID&quot;\\r\\n\\r\\nARS\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;requestedAmount&quot;\\r\\n\\r\\n30000\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authPermittedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizedDate&quot;\\r\\n\\r\\n09/09/2025 3:58 PM\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceSeqID&quot;\\r\\n\\r\\n29180429\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;discountAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;totcopayAmount&quot;\\r\\n\\r\\n2400\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;lateOrNoCopayAmount&quot;\\r\\n\\r\\n1200\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vcopayAmount&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberSeqID&quot;\\r\\n\\r\\n39134634\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;deductabileCharge&quot;\\r\\n\\r\\n0\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preAuthSeqID&quot;\\r\\n\\r\\n6362824\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;authorizationNo&quot;\\r\\n\\r\\nBLR-0925-AT-0025230\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycRcvdID&quot;\\r\\n\\r\\nY\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;ckycDocumentID&quot;\\r\\n\\r\\nADAR\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;createClaimthres&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;thres_repli_clm_sel&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;packageorNon&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;rejectionCode&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;fileName&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssueFilename&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwareIssues&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;softwarerRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayBufferamount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;balanceDedAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;memberRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;avaRestrictedSIAmt&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;famRestrictedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayCalc&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;reservedYN&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;availTopUpSum&quot;\\r\\n\\r\\n0.00\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;vCopayTempAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;enrollDtlSeqID&quot;\\r\\n\\r\\n4803968\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;updatedBy&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;mailNotify&quot;\\r\\n\\r\\nN\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;cashlessCopay&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;copayDeductionRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;bitlyFeedBackLink&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;assignUserSeqID&quot;\\r\\n\\r\\n16390779\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayAmount&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;nonPayRemarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;remarks&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;preauthReferenceNO&quot;\\r\\n\\r\\nREF0909250005399\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr\\r\\nContent-Disposition: form-data; name=&quot;insurerRejectionSubReason&quot;\\r\\n\\r\\n\\r\\n------WebKitFormBoundaryVB1gMybiYmnwPGJr--\\r\\n'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-09-09T15:31:34.59Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.CreatedDate": "2025-09-09T11:03:50.287Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto Download letter is not working",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35591,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "createdDate": "2025-09-09T11:30:57.38Z",
+   "format": "html",
+   "id": 12531580,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12531580,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "modifiedDate": "2025-09-09T11:30:57.38Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; </div><div><br> </div><div><span style=\"display:inline !important;\">BLR-0925-PA-0025230</span><br> </div><div><br> </div><div>&nbsp;Resolve and Make RFT to me. </div>",
+   "version": 1,
+   "workItemId": 35591
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2025-09-09T11:11:06.313Z",
+   "format": "html",
+   "id": 12531523,
+   "mentions": [
+    {
+     "artifactId": "53da00d3-e311-6536-a572-c4e9923f5cf6",
+     "artifactType": "Person",
+     "commentId": 12531523,
+     "targetId": "53da00d3-e311-6536-a572-c4e9923f5cf6"
+    },
+    {
+     "artifactId": "9e673add-c406-45b5-af57-3faf92f22790",
+     "artifactType": "Person",
+     "commentId": 12531523,
+     "targetId": "9e673add-c406-45b5-af57-3faf92f22790"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2025-09-09T11:11:06.313Z",
+   "renderedText": "",
+   "text": "<br><div><img src=\"[internal-url]\" alt=Image><br></div><div><a href=\"#\" data-vss-mention=\"version:2.0,53da00d3-e311-6536-a572-c4e9923f5cf6\">@sunilkumar.gs</a>&nbsp; this case is already approved and not able to save, we need some other case number for checking.</div><div><br></div><div>c.c: <a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> </div>",
+   "version": 1,
+   "workItemId": 35591
+  }
+ ],
+ "fetched_at": "2026-12-04T18:06:15.273Z"
+}

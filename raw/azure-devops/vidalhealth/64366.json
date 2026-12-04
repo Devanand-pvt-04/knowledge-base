@@ -1,0 +1,887 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Spec Defect",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;display:inline !important;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+   "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-05-28T04:31:34.32Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-05-28T04:31:34.32Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedDate": "2026-05-28T04:31:34.32Z",
+   "System.ChangedBy": {
+    "identity": "person-14e9e303"
+   },
+   "System.ChangedDate": "2026-05-28T04:31:34.32Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-f4826034"
+   },
+   "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+   "System.Id": 64366,
+   "System.IterationId": 401,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 6A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 282478231,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "quoracle; Spec_Defect",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Preauth - Shortfall being raised without a reason",
+   "System.Watermark": 741999,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 64366,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-05-14T06:28:18.57Z",
+     "id": 18760983,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-05-14T06:28:18.57Z",
+     "resourceModifiedDate": "2026-05-14T06:28:18.57Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-04-28T05:46:45.593Z",
+     "id": 18694597,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-04-28T05:46:45.593Z",
+     "resourceModifiedDate": "2026-04-28T05:46:45.593Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-27T10:54:00.963Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f4826034"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.ChangedDate": "2026-04-27T10:54:00.963Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-27T10:54:00.963Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e4ce984b"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.ChangedDate": "2026-04-27T13:23:32.737Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-27T10:54:00.963Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e4ce984b"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e4ce984b"
+    },
+    "System.ChangedDate": "2026-04-28T04:13:51.44Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-27T10:54:00.963Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-28T05:44:48.72Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-28T05:44:58.447Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-28T05:46:45.593Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-28T05:47:32.093Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-28T05:47:32.093Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12995685,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-28T12:47:51.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-28T12:47:51.25Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12995685,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-28T12:47:51.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-29T10:06:45.11Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,95d2bbe3-8755-467b-ae69-825f21b30262\">@deepak sundaram</a>&nbsp; working As expected in UAT.<img src=\"[internal-url]\" alt=Image> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;display:inline !important;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-29T10:07:03.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-29T10:07:03.467Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "quoracle",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;display:inline !important;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-29T10:07:03.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-04-29T10:07:12.11Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "quoracle; Spec_Defect",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;display:inline !important;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-29T10:07:03.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-05-06T04:39:07.913Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "quoracle; Spec_Defect",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;display:inline !important;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-29T10:07:03.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-14T06:28:18.57Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "quoracle; Spec_Defect",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;display:inline !important;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-29T10:07:03.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-05-20T04:32:04.167Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "quoracle; Spec_Defect",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13068802,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;display:inline !important;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-29T10:07:03.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-28T04:31:27.073Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.History": "<div>Went live on 25/05/2026. Hence I am closing this Bug.</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "quoracle; Spec_Defect",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Spec Defect",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;display:inline !important;\">Fix shortfall form validation for whitespaces or N values</span><br> </div>",
+    "Custom.RFTDate": "2026-04-28T05:46:56.777Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-28T05:44:58.447Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-05-28T04:31:34.32Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-28T04:31:34.32Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>In pre auth backend, we are able to create a shortfall by pressing enter on &quot;Other Queries&quot; section and raising a shortfall with empty/no reason being selected. This can be fixed with a validation by doing a trim on the &quot;Other <span style=\"display:inline !important;\">Queries</span>&quot; free text and checking if the query is empty, then a validation error should be thrown.<br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: bdde2802b5ba411282f5addec4a619e2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: cross-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;statusTypeID&quot;:&quot;OPN&quot;,&quot;shortfallTypeID&quot;:&quot;MDI&quot;,&quot;preauthSeqId&quot;:&quot;6369201&quot;,&quot;shortfallSeqID&quot;:null,&quot;correspondenceTime&quot;:&quot;&quot;,&quot;correspondenceDay&quot;:&quot;&quot;,&quot;selectedSRTQuestions&quot;:{&quot;Others.1&quot;:&quot;\\n\\n&quot;},&quot;receivedDateAsString&quot;:&quot;&quot;}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-28T04:31:34.32Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f4826034"
+    },
+    "System.CreatedDate": "2026-04-27T10:54:00.963Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "quoracle; Spec_Defect",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Shortfall being raised without a reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 64366,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-05-28T04:31:27.073Z",
+   "format": "html",
+   "id": 13068802,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-05-28T04:31:27.073Z",
+   "renderedText": "",
+   "text": "<div>Went live on 25/05/2026. Hence I am closing this Bug.</div>",
+   "version": 1,
+   "workItemId": 64366
+  },
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-04-28T12:47:51.25Z",
+   "format": "html",
+   "id": 12995685,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12995685,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    },
+    {
+     "artifactId": "95d2bbe3-8755-467b-ae69-825f21b30262",
+     "artifactType": "Person",
+     "commentId": 12995685,
+     "targetId": "95d2bbe3-8755-467b-ae69-825f21b30262"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-04-29T10:06:45.11Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,95d2bbe3-8755-467b-ae69-825f21b30262\">@deepak sundaram</a>&nbsp; working As expected in UAT.<img src=\"[internal-url]\" alt=Image> </div>",
+   "version": 2,
+   "workItemId": 64366
+  }
+ ],
+ "fetched_at": "2026-12-04T18:27:02.299Z"
+}

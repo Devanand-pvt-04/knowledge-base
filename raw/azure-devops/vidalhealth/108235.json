@@ -1,0 +1,499 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Added validation for shortfall category and reasons field </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>TESTED </div>",
+   "Custom.RFTDate": "2026-12-01T09:47:13.987Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T09:46:47.34Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-12-02T06:44:51.697Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span><b>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</b></span> </p><p><span><b>Same system allows to save without selecting reason also</b></span> </p><p><span><b>Same scenario not working for</b></span> </p><p><span><b>\n\n\t\n\t\n\t\n\t<ul><li><p align=justify style=\"color:rgb(26, 26, 46);text-indent:-0.02cm;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-right:0.02cm;margin-bottom:0.06cm;text-indent:0cm;\">\n\tIf the user clicks on “Add to selected” button without selecting\n\ta category and without entering the shortfall reason, display the\n\terror message: <b>&quot;Error - Category and Shortfall Reason are\n\trequired.&quot;</b> </p> </li> </ul><br></b></span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br></strong></span></span> </p><div style=\"text-indent:0px;\"><strong><b style=\"color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b></strong> </div><p> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedDate": "2026-12-02T06:44:51.697Z",
+   "System.ChangedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.ChangedDate": "2026-12-02T06:44:51.697Z",
+   "System.CommentCount": 0,
+   "System.CreatedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+   "System.Id": 108235,
+   "System.IterationId": 506,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Nov",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 91896,
+   "System.PersonId": 279488182,
+   "System.Reason": "Moved out of state RFT",
+   "System.Rev": 10,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+   "System.Watermark": 1105675,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 108235,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-12-01T09:47:09.92Z",
+     "id": 19632754,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-12-01T09:47:09.92Z",
+     "resourceModifiedDate": "2026-12-01T09:47:09.92Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 10
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:27:53.497Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;</strong></span></span> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-12-01T09:27:53.497Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:27:53.497Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>Same system allows to save without selecting reason also</span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;</strong></span></span> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-12-01T09:30:09.72Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:27:53.497Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>Same system allows to save without selecting reason also</span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br><div style=\"text-indent:0px;\"><b style=\"background-color:transparent;color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b> </div></strong></span></span> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-12-01T09:30:34.483Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:27:53.497Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span><b>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</b></span> </p><p><span><b>Same system allows to save without selecting reason also</b></span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br></strong></span></span> </p><div style=\"text-indent:0px;\"><strong><b style=\"color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b></strong> </div><p> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-12-01T09:30:40.783Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:27:53.497Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span><b>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</b></span> </p><p><span><b>Same system allows to save without selecting reason also</b></span> </p><p><span><b>Same scenario not working for</b></span> </p><p><span><b>\n\n\t\n\t\n\t\n\t<ul><li><p align=justify style=\"color:rgb(26, 26, 46);text-indent:-0.02cm;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-right:0.02cm;margin-bottom:0.06cm;text-indent:0cm;\">\n\tIf the user clicks on “Add to selected” button without selecting\n\ta category and without entering the shortfall reason, display the\n\terror message: <b>&quot;Error - Category and Shortfall Reason are\n\trequired.&quot;</b> </p> </li> </ul><br></b></span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br></strong></span></span> </p><div style=\"text-indent:0px;\"><strong><b style=\"color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b></strong> </div><p> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-12-01T09:31:51.48Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T09:46:47.34Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:46:47.34Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span><b>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</b></span> </p><p><span><b>Same system allows to save without selecting reason also</b></span> </p><p><span><b>Same scenario not working for</b></span> </p><p><span><b>\n\n\t\n\t\n\t\n\t<ul><li><p align=justify style=\"color:rgb(26, 26, 46);text-indent:-0.02cm;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-right:0.02cm;margin-bottom:0.06cm;text-indent:0cm;\">\n\tIf the user clicks on “Add to selected” button without selecting\n\ta category and without entering the shortfall reason, display the\n\terror message: <b>&quot;Error - Category and Shortfall Reason are\n\trequired.&quot;</b> </p> </li> </ul><br></b></span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br></strong></span></span> </p><div style=\"text-indent:0px;\"><strong><b style=\"color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b></strong> </div><p> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-12-01T09:46:47.34Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for shortfall category and reasons field </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T09:46:47.34Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:46:47.34Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span><b>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</b></span> </p><p><span><b>Same system allows to save without selecting reason also</b></span> </p><p><span><b>Same scenario not working for</b></span> </p><p><span><b>\n\n\t\n\t\n\t\n\t<ul><li><p align=justify style=\"color:rgb(26, 26, 46);text-indent:-0.02cm;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-right:0.02cm;margin-bottom:0.06cm;text-indent:0cm;\">\n\tIf the user clicks on “Add to selected” button without selecting\n\ta category and without entering the shortfall reason, display the\n\terror message: <b>&quot;Error - Category and Shortfall Reason are\n\trequired.&quot;</b> </p> </li> </ul><br></b></span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br></strong></span></span> </p><div style=\"text-indent:0px;\"><strong><b style=\"color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b></strong> </div><p> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-12-01T09:46:58.29Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for shortfall category and reasons field </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T09:46:47.34Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:46:47.34Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span><b>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</b></span> </p><p><span><b>Same system allows to save without selecting reason also</b></span> </p><p><span><b>Same scenario not working for</b></span> </p><p><span><b>\n\n\t\n\t\n\t\n\t<ul><li><p align=justify style=\"color:rgb(26, 26, 46);text-indent:-0.02cm;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-right:0.02cm;margin-bottom:0.06cm;text-indent:0cm;\">\n\tIf the user clicks on “Add to selected” button without selecting\n\ta category and without entering the shortfall reason, display the\n\terror message: <b>&quot;Error - Category and Shortfall Reason are\n\trequired.&quot;</b> </p> </li> </ul><br></b></span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br></strong></span></span> </p><div style=\"text-indent:0px;\"><strong><b style=\"color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b></strong> </div><p> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-12-01T09:47:09.92Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for shortfall category and reasons field </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-12-01T09:47:13.987Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T09:46:47.34Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-01T09:47:17.467Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span><b>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</b></span> </p><p><span><b>Same system allows to save without selecting reason also</b></span> </p><p><span><b>Same scenario not working for</b></span> </p><p><span><b>\n\n\t\n\t\n\t\n\t<ul><li><p align=justify style=\"color:rgb(26, 26, 46);text-indent:-0.02cm;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-right:0.02cm;margin-bottom:0.06cm;text-indent:0cm;\">\n\tIf the user clicks on “Add to selected” button without selecting\n\ta category and without entering the shortfall reason, display the\n\terror message: <b>&quot;Error - Category and Shortfall Reason are\n\trequired.&quot;</b> </p> </li> </ul><br></b></span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br></strong></span></span> </p><div style=\"text-indent:0px;\"><strong><b style=\"color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b></strong> </div><p> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-12-01T09:47:17.467Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for shortfall category and reasons field </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>TESTED </div>",
+    "Custom.RFTDate": "2026-12-01T09:47:13.987Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-12-01T09:46:47.34Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-12-02T06:44:51.697Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>As per the requirement, users must select a Shortfall Category from the predefined dropdown before adding a new Shortfall Reason using the free-text field.</span> </p><p><span>However, the system allows users to click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button and save a new Shortfall Reason without selecting any Shortfall Category.</span> </p><p><span><span><strong>Steps to Reproduce:</strong></span></span> </p><ol><li><div><div><p><span>Navigate to the Shortfall Reason section.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add&quot;</strong></span></span><span> option to create a new Shortfall Reason.</span> </p> </div> </div> </li><li><div><div><p><span>Enter a new Shortfall Reason in the free-text field.</span> </p> </div> </div> </li><li><div><div><p><span>Do not select any Shortfall Category from the dropdown.</span> </p> </div> </div> </li><li><div><div><p><span>Click on the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button.</span> </p> </div> </div> </li> </ol><p><span><span><strong>Actual Result:</strong></span></span> </p><p><span><b>The system allows the user to add/save the new Shortfall Reason without selecting a Shortfall Category.</b></span> </p><p><span><b>Same system allows to save without selecting reason also</b></span> </p><p><span><b>Same scenario not working for</b></span> </p><p><span><b>\n\n\t\n\t\n\t\n\t<ul><li><p align=justify style=\"color:rgb(26, 26, 46);text-indent:-0.02cm;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-left:0.05cm;margin-right:0.18cm;margin-bottom:0.25cm;background:transparent;margin-right:0.02cm;margin-bottom:0.06cm;text-indent:0cm;\">\n\tIf the user clicks on “Add to selected” button without selecting\n\ta category and without entering the shortfall reason, display the\n\terror message: <b>&quot;Error - Category and Shortfall Reason are\n\trequired.&quot;</b> </p> </li> </ul><br></b></span> </p><p><span><span><strong>Expected Result:</strong></span></span> </p><p><span>The system should prevent users from adding a new Shortfall Reason without selecting a Shortfall Category.</span> </p><p><span>On clicking the </span><span><span><strong>&quot;Add to Selected&quot;</strong></span></span><span> button without selecting a category, the following validation message should be displayed:</span> </p><p><span><span><strong>&quot;Error - Category is required.&quot;<br></strong></span></span> </p><div style=\"text-indent:0px;\"><strong><b style=\"color:rgb(26, 26, 46);text-indent:-0.64cm;\">&quot;Error - Shortfall reason is required.&quot;</b></strong> </div><p> </p><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-12-02T06:44:51.697Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.CreatedDate": "2026-12-01T09:27:53.497Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 PA--Shortfall Reason can be added without selecting a Shortfall Category/Shortfall Reason",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 108235,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  }
+ ],
+ "comments": [],
+ "fetched_at": "2026-12-04T18:39:14.920Z"
+}

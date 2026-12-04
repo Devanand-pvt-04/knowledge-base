@@ -1,0 +1,924 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>Added validation of lineItemNbr length </div><div><br> </div>",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-10-09T05:01:48.5Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-10-09T05:01:48.5Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-f46ed1bf"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-f46ed1bf"
+   },
+   "System.AuthorizedDate": "2025-10-10T06:17:58.46Z",
+   "System.ChangedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "System.ChangedDate": "2025-10-10T06:17:58.46Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+   "System.Id": 39320,
+   "System.IterationId": 293,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 10C",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282309869,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 15,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+   "System.Watermark": 393504,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 39320,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2025-10-08T06:55:39.317Z",
+     "id": 17897826,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-10-08T06:55:39.317Z",
+     "resourceModifiedDate": "2025-10-08T06:55:39.317Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-10-08T12:08:30.843Z",
+     "id": 17900399,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-10-08T12:08:30.843Z",
+     "resourceModifiedDate": "2025-10-08T12:08:30.843Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 15
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T06:35:22.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2025-10-08T06:35:22.367Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-10-08T06:54:13.603Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-10-08T06:55:26.923Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-10-08T06:55:39.317Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T06:56:56.39Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-10-08T06:56:56.39Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T06:56:56.39Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-10-08T07:26:40.12Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T07:29:14.91Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-10-08T07:29:14.91Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine, Please move the same changes to stage server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T07:29:14.91Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-10-08T09:46:58.24Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine, Please move the same changes to stage server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T09:47:02.653Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-10-08T09:47:02.653Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine, Please move the same changes to stage server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T09:47:02.653Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-10-08T12:08:30.843Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12593832,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine, Please move the same changes to stage server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T12:42:48.91Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-10-08T12:42:48.91Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine, move the same changes to prod. </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12594375,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine, Please move the same changes to stage server. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T12:42:48.91Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-10-08T17:51:53.493Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a> </div><div><br> </div><div>&nbsp;do prod sanity and Update valid QA RCA for this Bug. </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><br> </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-08T12:42:48.91Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-10-09T05:00:19.27Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12594758,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><br> </div><div><br> </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-10-09T05:01:48.5Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-09T05:01:48.5Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-10-09T05:01:48.5Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine in Prod server. Went live on 08-10-2025 </div><div><br> </div><div><br> </div><div>CC: <a href=\"#\" data-vss-mention=\"version:2.0,53da00d3-e311-6536-a572-c4e9923f5cf6\">@sunilkumar.gs</a><a href=\"#\" data-vss-mention=\"version:2.0,eb79964d-ce7d-6544-8644-a08e2d56b077\">@Dhirendra Sakhare Software Engineer HO Vidal Health TPA</a> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation of lineItemNbr length<br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Added validation of lineItemNbr length </div><div><br> </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-08T06:54:13.603Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-10-09T05:01:48.5Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-09T05:01:48.5Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\">lineItemNbr length should be max 60 characters&nbsp;</span><br> </div><div><span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:13.7142px;background-color:rgb(250, 251, 253);display:inline !important;\"><br></span> </div><div><table tabindex=-1 style=\"box-sizing:border-box;border:none;margin:0px;border-collapse:collapse;outline:none;font-feature-settings:&quot;calt&quot;, &quot;kern&quot;, &quot;liga&quot;, &quot;tnum&quot;;table-layout:fixed;width:1013px;color:rgb(52, 55, 65);font-family:Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><tbody style=\"box-sizing:border-box;border:none;margin:0px;\"><tr style=\"box-sizing:border-box;border:none;margin:0px;background-color:rgb(250, 251, 253);\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"><span style=\"box-sizing:border-box;margin:0px;border:none;min-width:0px;text-overflow:ellipsis;word-break:break-word;\">{&quot;preauthSeqId&quot;:&quot;12354725&quot;,&quot;lineBillSeqid&quot;:&quot;4062200&quot;,&quot;lineItemSeqId&quot;:&quot;&quot;,&quot;lineItemNbr&quot;:&quot;RYLES T(,BE INSERTION TRANSFUSION PUMP YCATIIETMISATION CINTRAL LINE&quot;,&quot;accountHeadTypeId&quot;:&quot;SPC#N&quot;,&quot;requestedAmt&quot;:395,&quot;ucrDeduAmt&quot;:0,&quot;propDeduAmt&quot;:0,&quot;allowedAmt&quot;:395,&quot;vidalCfgDist&quot;:0,&quot;editFlag&quot;:&quot;N&quot;,&quot;nbrofDays&quot;:0,&quot;nbrofVisits&quot;:0,&quot;implantUnit&quot;:0,&quot;hospRoomSeqid&quot;:&quot;&quot;,&quot;hospSeqId&quot;:&quot;&quot;,&quot;roomTypeId&quot;:&quot;&quot;,&quot;vaccineTypeId&quot;:&quot;&quot;,&quot;immuneTypeId&quot;:&quot;&quot;,&quot;wellchildTypeId&quot;:&quot;&quot;,&quot;routadultTypeId&quot;:&quot;&quot;,&quot;allowyn&quot;:&quot;N&quot;,&quot;remarks&quot;:&quot;&quot;,&quot;nonMedicalExpen&quot;:&quot;&quot;,&quot;implantcomponentId&quot;:&quot;&quot;,&quot;implantMaterialId&quot;:&quot;&quot;,&quot;implantManufacturer&quot;:&quot;&quot;,&quot;wardFromDate&quot;:&quot;&quot;,&quot;wardToDate&quot;:&quot;&quot;,&quot;ambulanceUsedId&quot;:&quot;&quot;,&quot;deductionGroup&quot;:&quot;&quot;,&quot;nbrOfBallons&quot;:&quot;&quot;,&quot;usedFor&quot;:&quot;&quot;,&quot;stuntID&quot;:&quot;&quot;,&quot;nbrofStent&quot;:&quot;&quot;,&quot;startDate&quot;:&quot;&quot;,&quot;endDate&quot;:&quot;&quot;}</span> </div> </td></tr><tr style=\"box-sizing:border-box;border:none;margin:0px;\"><td style=\"box-sizing:border-box;border-top:1px solid rgb(211, 218, 230);border-right:none;border-bottom:1px solid rgb(211, 218, 230);border-left:none;margin:0px;vertical-align:middle;\"><div style=\"box-sizing:border-box;margin:0px;padding:4px;border:none;align-items:center;display:flex;overflow:hidden;font-size:0.85714rem;\"> </div> </td></tr></tbody></table><div style=\"box-sizing:border-box;margin:0px 0px 8px;border:none;font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-weight:bold;font-size:16px;color:rgb(52, 55, 65);\">ORA-12899: value too large for column &quot;APP&quot;.&quot;PAT_TARIFF_DETAILS&quot;.&quot;DESCRIPTION&quot; (actual: 68, maximum: 60) ORA-06512: at &quot;V3APP.PREAUTH_PROCESS_TARIFF&quot;, line 3841 ORA-06512: at line 1 </div><br><br><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2025-10-10T06:17:58.46Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2025-10-08T06:35:22.367Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Details lineItemNbr Length",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 39320,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2025-10-09T05:01:48.5Z",
+   "format": "html",
+   "id": 12594758,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12594758,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    },
+    {
+     "artifactId": "53da00d3-e311-6536-a572-c4e9923f5cf6",
+     "artifactType": "Person",
+     "commentId": 12594758,
+     "targetId": "53da00d3-e311-6536-a572-c4e9923f5cf6"
+    },
+    {
+     "artifactId": "eb79964d-ce7d-6544-8644-a08e2d56b077",
+     "artifactType": "Person",
+     "commentId": 12594758,
+     "targetId": "eb79964d-ce7d-6544-8644-a08e2d56b077"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2025-10-09T05:01:48.5Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine in Prod server. Went live on 08-10-2025 </div><div><br> </div><div><br> </div><div>CC: <a href=\"#\" data-vss-mention=\"version:2.0,53da00d3-e311-6536-a572-c4e9923f5cf6\">@sunilkumar.gs</a><a href=\"#\" data-vss-mention=\"version:2.0,eb79964d-ce7d-6544-8644-a08e2d56b077\">@Dhirendra Sakhare Software Engineer HO Vidal Health TPA</a> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 39320
+  },
+  {
+   "createdBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "createdDate": "2025-10-08T17:51:53.493Z",
+   "format": "html",
+   "id": 12594375,
+   "mentions": [
+    {
+     "artifactId": "92d4155c-c696-616f-abbf-13627ca703d7",
+     "artifactType": "Person",
+     "commentId": 12594375,
+     "targetId": "92d4155c-c696-616f-abbf-13627ca703d7"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "modifiedDate": "2025-10-08T17:51:53.493Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,92d4155c-c696-616f-abbf-13627ca703d7\">@Swaroop S Kabbur Sushilendra Kabbur Tester HO</a> </div><div><br> </div><div>&nbsp;do prod sanity and Update valid QA RCA for this Bug. </div>",
+   "version": 1,
+   "workItemId": 39320
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2025-10-08T12:42:48.91Z",
+   "format": "html",
+   "id": 12593832,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12593832,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2025-10-08T12:42:48.91Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine, move the same changes to prod. </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 39320
+  }
+ ],
+ "fetched_at": "2026-12-04T18:07:45.048Z"
+}

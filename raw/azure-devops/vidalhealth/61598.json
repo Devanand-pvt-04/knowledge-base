@@ -1,0 +1,818 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.ProdOwner": {
+    "identity": "person-5a670859"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.USType": "Engg Item",
+   "Custom.ValueStreamMetric": "No",
+   "Custom.WorkInvolved": "Frontend Only",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e30067f5"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-04-23T06:09:35.22Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-04-23T06:09:35.22Z",
+   "Microsoft.VSTS.Common.ValueArea": "Architectural",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e30067f5"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedDate": "2026-05-18T09:45:54.66Z",
+   "System.ChangedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.ChangedDate": "2026-05-18T09:45:54.66Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-f359358b"
+   },
+   "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+   "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+   "System.Id": 61598,
+   "System.IterationId": 371,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 4C",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282473841,
+   "System.Reason": "Moved out of state CheckedIn",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "DRN_26Sprint4C; TBDL; TCNA",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+   "System.Watermark": 723639,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 61598,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+   "System.Description": "markdown"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-04-17T05:42:25.673Z",
+     "id": 18641646,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-04-17T05:42:25.673Z",
+     "resourceModifiedDate": "2026-04-17T05:42:25.673Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-05-18T09:45:54.66Z",
+     "id": 18774890,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-05-18T09:45:54.66Z",
+     "resourceModifiedDate": "2026-05-18T09:45:54.66Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-07T10:18:38.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2026-04-07T10:18:38.96Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-07T10:18:38.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2026-04-07T10:18:52.96Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-07T10:18:38.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2026-04-07T10:19:38.96Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-07T10:18:38.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-04-08T10:14:52.29Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-07T10:18:38.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-04-08T10:15:12.92Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-07T10:18:38.96Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-04-14T09:21:25.45Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprint4C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-15T05:31:16.893Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprint4C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-17T05:42:25.673Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprint4C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-17T10:09:33.007Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-17T10:09:33.007Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "DRN_26Sprint4C",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-17T10:09:33.007Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-04-20T05:34:27.29Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "DRN_26Sprint4C; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12982282,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-17T10:09:33.007Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-04-22T05:32:55.647Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,52eea2dd-e51d-4a58-9386-fe559b6f1d9f\">@Mitali Gandhi</a>&nbsp;The scope of this US has been done and reviewed.&nbsp;<br><a href=\"[internal-url]\" tabindex=0 style=\"box-sizing:border-box;color:rgb(152, 198, 255);border-radius:2px;cursor:pointer;outline:transparent;text-decoration:underline;transition:color 80ms cubic-bezier(0.165, 0.84, 0.44, 1), background 80ms linear;\">User Story 63654</a><span style=\"display:inline !important;\">: [Core][FE] - Consume New Auth Manager on all applications and fix known issues. A new story has been given to accommodate some new changes and fixes. Hence, please mark this closed, the changes will be moved along with the US 63654</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "DRN_26Sprint4C; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-17T10:09:33.007Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-04-22T06:54:51.207Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "DRN_26Sprint4C; TBDL; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e30067f5"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-04-23T06:09:35.22Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-23T06:09:35.22Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-04-23T06:09:35.22Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "Closed",
+    "System.Tags": "DRN_26Sprint4C; TBDL; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-5a670859"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "Engg Item",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "\n### **Core Functionality**\n\n*    IdentityManager initializes with default or provided config    \n*    Auth state is correctly restored from storage (if enabled)\n*    Login updates:\n    *   user\n    *   permissions\n    *   tokens\n    *   expiry\n        \n*    Logout clears:\n    *   state\n    *   storage\n    *   session\n\n* * *\n\n### **Extensibility**\n\n*    Custom `TUser`, `TPermissions`, `TState` work without type conflicts\n*    Custom `refreshTokenFunction` overrides default API\n*    Custom `fetchUserDetails` integrates correctly\n*    Lifecycle hooks execute in correct order\n\n* * *\n\n### **React Integration**\n\n*    Provider reflects manager state changes in real time\n*    Context exposes only safe methods\n*    No direct mutation of internal manager state from UI\n*    State updates trigger re-renders reliably\n\n* * *\n\n### **Token Lifecycle**\n\n*    Auto-refresh triggers at configured interval\n*    Expired sessions trigger logout\n*    Refresh failures trigger logout\n*    Manual `setTokens` updates state correctly\n    \n\n* * *\n\n### **Query Param Login**\n\n*    Detects token from URL\n*    Validates token via refresh API\n*    Fetches user if configured\n*    Redirects correctly based on params/config\n    \n\n* * *\n\n### **Permissions Handling**\n\n*    Works with any permission structure\n*    Default permissions applied when not provided\n*    Permissions persist across refresh/restore\n\n* * *\n\n### **State Sync**\n\n*    `attachStateListener` syncs manager → provider\n*    UI always reflects latest auth state\n*    No stale state issues during async flows\n   \n* * *\n\n### **Developer Experience**\n\n*    Minimal setup required for basic usage\n*    Fully configurable for advanced use cases\n*    Debug logs available for state transitions\n\n* * *\n\n**Success Metrics (because someone will ask)**\n----------------------------------------------\n\n*   Reduced auth-related duplication across apps\n*   Faster onboarding of new apps/modules\n*   Zero breaking changes when swapping permission models\n*   Stable session handling across SSR/CSR",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-04-15T05:31:16.893Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e30067f5"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-04-23T06:09:35.22Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-04-23T06:09:35.22Z",
+    "Microsoft.VSTS.Common.ValueArea": "Architectural",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-05-18T09:45:54.66Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2026-04-07T10:18:38.96Z",
+    "System.Description": "The Identity Manager V2 system is designed to support multiple applications with varying authentication requirements.\n\nIt enables applications to:\n*   Manage authentication state (user, tokens, permissions) in a **centralized yet customizable way**\n*   Support **custom user types, permission models, and state structures**\n*   Provide **pluggable lifecycle hooks and token strategies**\n*   Allow **multiple authentication flows** (standard login, query param login, SSO, etc.)\n*   Maintain **session persistence and token refresh logic**\n*   Expose a **safe, minimal API to UI layers via context**\n    \nThe system is designed to be:\n*   **Generic-first** (no assumptions about user or permission shape)\n*   **Extensible via config and hooks**\n*   **Reusable across multiple apps/modules**\n*   **Compatible with SSR/CSR environments**\n    \nYour `IdentityManager` already does the heavy lifting (storage, refresh, lifecycle, etc.), and the `IdentityProviderV2` wraps it into a consumable React abstraction.\n\n* * *\n\n**Core Objectives**\n-------------------\n\n*   Decouple authentication logic from application code    \n*   Support **custom permission systems (RBAC, ABAC, etc.)**\n*   Allow **custom token refresh strategies**\n*   Provide **safe UI exposure via context**\n*   Enable **multi-app compatibility with configurable behavior**\n*   Ensure **predictable state sync between manager and UI**\n    \n\n* * *\n\n**Key Features**\n----------------\n\n### 1. **Generic Typing System**\n\n*   Supports custom:\n    *   `TUser`\n    *   `TPermissions`\n    *   `TState`\n        \n*   No enforced schema → full flexibility\n    \n\n* * *\n\n### 2. **Pluggable Identity Manager**\n\n*   Handles:\n    *   Login / Logout\n    *   Token storage\n    *   Token refresh\n    *   Session restore\n    *   Query param login\n        \n*   Config-driven behavior:\n    *   `refreshTokenFunction`\n    *   `fetchUserDetails`\n    *   `defaultPermissions`\n    *   lifecycle hooks\n        \n\n* * *\n\n### 3. **Lifecycle Hooks**\n\n*   `beforeLogin`, `afterLogin`\n*   `beforeLogout`, `afterLogout`\n    \nUse cases:\n*   analytics\n*   audit logging\n*   permission transformation\n*   redirect overrides\n    \n\n* * *\n\n### 4. **React Provider (IdentityProviderV2)**\n\n*   Syncs manager state → React state\n    \n*   Provides:\n    *   `authState`\n    *   `login`\n    *   `logout`\n    *   `setTokens`\n    *   `updateUser`\n        \n*   Handles:\n    *   token refresh interval\n    *   session restore\n    *   query param login\n    *   debug logging\n        \n* * *\n\n### 5. **Permission Agnostic System**\n\n*   Permissions are fully customizable:\n    *   array\n    *   object\n    *   nested structures\n        \n*   No internal assumptions or transformations\n    \n\n* * *\n\n### 6. **Session &amp; Token Management**\n\n*   Local storage persistence (optional)\n*   Auto refresh (configurable interval)\n*   Expiry handling\n*   Manual token injection support\n    \n\n* * *\n\n### 7. **Query Param Login Support**\n\n*   Supports flows like:\n    *   magic link login\n    *   SSO redirects\n        \n*   Automatically:\n    *   validates token\n    *   fetches user\n    *   redirects\n       ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 4C",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "Closed",
+    "System.Tags": "DRN_26Sprint4C; TBDL; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Core] - Generic Identity Manager & Provider (V2)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 61598,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "markdown",
+    "System.Description": "markdown"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-04-22T05:32:55.647Z",
+   "format": "html",
+   "id": 12982282,
+   "mentions": [
+    {
+     "artifactId": "52eea2dd-e51d-4a58-9386-fe559b6f1d9f",
+     "artifactType": "Person",
+     "commentId": 12982282,
+     "targetId": "52eea2dd-e51d-4a58-9386-fe559b6f1d9f"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-04-22T05:32:55.647Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,52eea2dd-e51d-4a58-9386-fe559b6f1d9f\">@Mitali Gandhi</a>&nbsp;The scope of this US has been done and reviewed.&nbsp;<br><a href=\"[internal-url]\" tabindex=0 style=\"box-sizing:border-box;color:rgb(152, 198, 255);border-radius:2px;cursor:pointer;outline:transparent;text-decoration:underline;transition:color 80ms cubic-bezier(0.165, 0.84, 0.44, 1), background 80ms linear;\">User Story 63654</a><span style=\"display:inline !important;\">: [Core][FE] - Consume New Auth Manager on all applications and fix known issues. A new story has been given to accommodate some new changes and fixes. Hence, please mark this closed, the changes will be moved along with the US 63654</span><br> </div>",
+   "version": 1,
+   "workItemId": 61598
+  }
+ ],
+ "fetched_at": "2026-12-04T18:26:26.729Z"
+}

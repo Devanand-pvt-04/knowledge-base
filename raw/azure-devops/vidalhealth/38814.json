@@ -1,0 +1,900 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>regression bug&nbsp; </div>",
+   "Custom.Source": "Backend",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-10-14T06:13:39.633Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-10-14T06:13:39.633Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.AuthorizedDate": "2025-10-14T06:13:39.633Z",
+   "System.ChangedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.ChangedDate": "2025-10-14T06:13:39.633Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+   "System.Id": 38814,
+   "System.IterationId": 293,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 10C",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 277194782,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "pre-auth-v2",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+   "System.Watermark": 397529,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 38814,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2025-10-06T07:35:32.057Z",
+     "id": 17887695,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-10-06T07:35:32.057Z",
+     "resourceModifiedDate": "2025-10-06T07:35:32.057Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-10-06T14:01:32.883Z",
+     "id": 17890261,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-10-06T14:01:32.883Z",
+     "resourceModifiedDate": "2025-10-06T14:01:32.883Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-10-03T06:05:37.343Z",
+     "id": 17881905,
+     "name": "Vidal Health _ Pre Authorization - Google Chrome 2025-10-03 11-34-24.mp4",
+     "resourceCreatedDate": "2025-10-03T06:05:16.227Z",
+     "resourceModifiedDate": "2025-10-03T06:05:16.227Z",
+     "resourceSize": 14392469,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-03T06:04:11.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-10-03T06:04:11.817Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-03T06:04:11.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-10-03T06:05:37.343Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12585260,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-03T06:04:11.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-10-06T07:10:49.87Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;sortvar&nbsp; mentioned api should be &quot;<span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:12px;background-color:rgb(250, 251, 253);display:inline !important;\">pre_auth_number&quot;</span></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-03T06:04:11.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-10-06T07:10:55.113Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-10-06T07:35:05.33Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-10-06T07:35:32.057Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T07:36:34.35Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-10-06T07:36:34.35Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T10:02:12.37Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-10-06T10:02:12.37Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12586288,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T10:02:12.37Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-10-06T11:21:02.52Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>regression bug&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T11:21:12.94Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-10-06T11:21:12.94Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12586288,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>regression bug&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T11:21:12.94Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-10-06T11:22:39.667Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.History": "<div>UAT tested </div><div>PFA</div><div><img src=\"[internal-url]\" alt=Image>&nbsp;</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>regression bug&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T11:21:12.94Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2025-10-06T14:01:32.883Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>regression bug&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-06T11:21:12.94Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-10-08T00:53:05.567Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>regression bug&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-09T12:23:20.44Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-10-09T12:23:20.44Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>regression bug&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-09T12:23:20.44Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2025-10-13T16:21:05.61Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "Conditionally set sortVar for TodoTaskList based on Active Dashboard<br><div style=\"box-sizing:border-box;margin-left:8px;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"box-sizing:border-box;margin:0px;align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:none;padding:8px;transition:background 80ms linear;background:transparent;\"><span style=\"box-sizing:border-box;display:inline-flex;\"><br></span></button> </div><br>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>regression bug&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-10-06T07:35:05.33Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-10-14T06:13:39.633Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-14T06:13:39.633Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps :&nbsp; </div><div>go to dashboard </div><div>click on billing , management and dashboard and click one by one on process </div><div><br> </div><div>Actual&nbsp; : Internal server error&nbsp; </div><div><br> </div><div>PFA&nbsp; </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source;' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:100,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:1}'</span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-10-14T06:13:39.633Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-10-03T06:04:11.817Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "pre-auth-v2",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Rewrite > Processing/Management/TodoTaskList API giving 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 38814,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-10-06T11:21:02.52Z",
+   "format": "html",
+   "id": 12586288,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-10-06T11:22:39.667Z",
+   "renderedText": "",
+   "text": "<div>UAT tested </div><div>PFA</div><div><img src=\"[internal-url]\" alt=Image>&nbsp;</div>",
+   "version": 2,
+   "workItemId": 38814
+  },
+  {
+   "createdBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "createdDate": "2025-10-06T07:10:49.87Z",
+   "format": "html",
+   "id": 12585260,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12585260,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "modifiedDate": "2025-10-06T07:10:49.87Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;sortvar&nbsp; mentioned api should be &quot;<span style=\"color:rgb(52, 55, 65);font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:12px;background-color:rgb(250, 251, 253);display:inline !important;\">pre_auth_number&quot;</span></div>",
+   "version": 1,
+   "workItemId": 38814
+  }
+ ],
+ "fetched_at": "2026-12-04T18:07:22.874Z"
+}

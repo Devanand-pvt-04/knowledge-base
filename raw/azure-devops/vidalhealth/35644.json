@@ -1,0 +1,935 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 12552434,
+   "version": 1
+  },
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>raised while US testing&nbsp; </div>",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-09-17T10:26:20.527Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-09-17T10:26:20.527Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-62ff3c71"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.AuthorizedDate": "2025-09-17T10:26:20.527Z",
+   "System.ChangedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "System.ChangedDate": "2025-09-17T10:26:20.527Z",
+   "System.CommentCount": 5,
+   "System.CreatedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+   "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a> </div><div><br> </div><div>Went live on 16/09/2025<br> </div>",
+   "System.Id": 35644,
+   "System.IterationId": 292,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 10A",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 277194782,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 15,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+   "System.Watermark": 358853,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 35644,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-10T10:54:54.25Z",
+     "id": 17796051,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-09-10T10:54:54.25Z",
+     "resourceModifiedDate": "2025-09-10T10:54:54.25Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-10T10:24:37.637Z",
+     "id": 17795850,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-09-10T10:24:37.637Z",
+     "resourceModifiedDate": "2025-09-10T10:24:37.637Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 15
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 12532839,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T05:17:24.13Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T05:17:24.13Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a>&nbsp;kindly check&nbsp; </div><div><br> </div><div>cc <a href=\"#\" data-vss-mention=\"version:2.0,53da00d3-e311-6536-a572-c4e9923f5cf6\">@sunilkumar.gs</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12534503,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T05:17:24.13Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-10T09:03:26.183Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T05:17:24.13Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-10T09:03:30.897Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12534503,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T05:17:24.13Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-10T09:12:13.207Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;please check if in any case path param is missing expected api should be as :&nbsp;<br><span>curl '[internal-url]</span><span style=\"background-color:rgb(255, 255, 0);\">preauth/common/masterdata/citylist/BR</span><span>' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'priority: u=1, i' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;135&quot;, &quot;Not-A.Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;135&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br></div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br></div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-timestamp: 1757494883814' \\<br></div><span>&nbsp; -H 'x-transaction-id: cad642df-3877-48c8-bb6d-f8078af39c63'</span><br></div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T05:17:24.13Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-10T10:24:37.637Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-10T10:24:53.787Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T10:25:02.347Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-10T10:25:02.347Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T10:36:32.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T10:36:32.373Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12534954,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T10:36:32.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T10:52:41.29Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.History": "<div>Api is not calling if no result marking it as UAT tested&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>raised while US testing&nbsp; </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T10:52:58.127Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T10:52:58.127Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>raised while US testing&nbsp; </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T10:52:58.127Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T10:54:54.25Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12546995,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>raised while US testing&nbsp; </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T10:52:58.127Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-15T18:53:32.757Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.History": "<div>no API calling Preprod tested&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>raised while US testing&nbsp; </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-15T18:53:40.357Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-15T18:53:40.357Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>raised while US testing&nbsp; </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-15T18:53:40.357Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-09-17T01:45:27.35Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12552434,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>When no state was selected the API was being called with empty params, for which null checks have been added to only call the API when value exists </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>raised while US testing&nbsp; </div>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-10T10:24:53.787Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-09-17T10:26:20.527Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-17T10:26:20.527Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Steps to Reproduce:</strong> </p><ul style=\"list-style-type:none;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Perform the action that triggers the request to fetch the city list (e.g., opening a specific form or page that requires city data). </li><li style=\"margin-top:8px;display:list-item;list-style-type:disc;\">Observe the network request made to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code>.</li></ul><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Actual Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>returns a 404 Not Found status code.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><strong>Expected Result:</strong></p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\">The GET request to<span>&nbsp;</span><code style=\"font-family:monospace;font-size:11px;cursor:text;border-radius:2px;padding:1px 3px;\">[internal-url]</code><span>&nbsp;</span>should return a 200 OK status code and a list of cities in the response body.</p><p style=\"margin:0px 0px 10px;color:rgb(31, 31, 31);font-family:system-ui, sans-serif;font-size:12px;\"><br></p><div>curl '[internal-url]' \\<br></div><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-encoding: gzip, deflate, br, zstd' \\<br></div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-timestamp: &lt;redacted&gt;' \\<br></div><div>&nbsp; -H 'x-transaction-id: &lt;redacted&gt;'<br></div><div><br></div><span></span><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-09-17T10:26:20.527Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.CreatedDate": "2025-09-10T05:17:24.13Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a> </div><div><br> </div><div>Went live on 16/09/2025<br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "GET request to /preauth/common/masterdata/citylist/ fails with 404 Not Found",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35644,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "createdDate": "2025-09-17T10:26:20.527Z",
+   "format": "html",
+   "id": 12552434,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12552434,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    },
+    {
+     "artifactId": "4a831782-9435-459e-ac0f-d1a2da06ed4d",
+     "artifactType": "Person",
+     "commentId": 12552434,
+     "targetId": "4a831782-9435-459e-ac0f-d1a2da06ed4d"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-d1fe3ffe"
+   },
+   "modifiedDate": "2025-09-17T10:26:20.527Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a> </div><div><br> </div><div>Went live on 16/09/2025<br> </div>",
+   "version": 1,
+   "workItemId": 35644
+  },
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-15T18:53:32.757Z",
+   "format": "html",
+   "id": 12546995,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-15T18:53:32.757Z",
+   "renderedText": "",
+   "text": "<div>no API calling Preprod tested&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 35644
+  },
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-10T10:52:41.29Z",
+   "format": "html",
+   "id": 12534954,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-10T10:52:41.29Z",
+   "renderedText": "",
+   "text": "<div>Api is not calling if no result marking it as UAT tested&nbsp; </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 35644
+  },
+  {
+   "createdBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "createdDate": "2025-09-10T09:03:26.183Z",
+   "format": "html",
+   "id": 12534503,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12534503,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "modifiedDate": "2025-09-10T09:12:13.207Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;please check if in any case path param is missing expected api should be as :&nbsp;<br><span>curl '[internal-url]</span><span style=\"background-color:rgb(255, 255, 0);\">preauth/common/masterdata/citylist/BR</span><span>' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br></div><div>&nbsp; -H 'origin: [internal-url]' \\<br></div><div>&nbsp; -H 'priority: u=1, i' \\<br></div><div>&nbsp; -H 'referer: [internal-url]' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;135&quot;, &quot;Not-A.Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;135&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br></div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br></div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br></div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br></div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><div>&nbsp; -H 'x-timestamp: 1757494883814' \\<br></div><span>&nbsp; -H 'x-transaction-id: cad642df-3877-48c8-bb6d-f8078af39c63'</span><br></div>",
+   "version": 2,
+   "workItemId": 35644
+  },
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-10T05:17:24.13Z",
+   "format": "html",
+   "id": 12532839,
+   "mentions": [
+    {
+     "artifactId": "4dc4b623-e96f-499f-8623-a370cbfa80f9",
+     "artifactType": "Person",
+     "commentId": 12532839,
+     "targetId": "4dc4b623-e96f-499f-8623-a370cbfa80f9"
+    },
+    {
+     "artifactId": "53da00d3-e311-6536-a572-c4e9923f5cf6",
+     "artifactType": "Person",
+     "commentId": 12532839,
+     "targetId": "53da00d3-e311-6536-a572-c4e9923f5cf6"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-10T05:17:24.13Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a>&nbsp;kindly check&nbsp; </div><div><br> </div><div>cc <a href=\"#\" data-vss-mention=\"version:2.0,53da00d3-e311-6536-a572-c4e9923f5cf6\">@sunilkumar.gs</a> </div>",
+   "version": 1,
+   "workItemId": 35644
+  }
+ ],
+ "fetched_at": "2026-12-04T18:06:20.093Z"
+}

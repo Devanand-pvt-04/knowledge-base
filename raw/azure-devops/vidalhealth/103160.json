@@ -1,0 +1,752 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Return 404. </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>now returning 404 instead of 200 </div>",
+   "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+   "Custom.Source": "Backend",
+   "Custom.TestingSource": "Automation",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:54:46.257Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:11:59.973Z",
+   "System.ChangedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+   "System.Id": 103160,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282473841,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 13,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; KANBAN; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+   "System.Watermark": 1101059,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 103160,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-18T06:02:01.46Z",
+     "id": 19564852,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-18T06:02:01.46Z",
+     "resourceModifiedDate": "2026-11-18T06:02:01.46Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-19T05:11:47.143Z",
+     "id": 19571933,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-19T05:11:47.143Z",
+     "resourceModifiedDate": "2026-11-19T05:11:47.143Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 13
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T05:23:33.307Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-18T05:23:33.307Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T05:23:33.307Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-18T05:24:02.677Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T05:23:33.307Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-18T06:02:01.46Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-18T06:02:09.593Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:02:38.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-0b310b67"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-18T06:02:38.52Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T06:02:38.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-18T08:53:30.3Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:36:14.153Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-18T11:36:14.153Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13473173,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:36:14.153Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-18T11:54:17.027Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.History": "<div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br></div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '1654577'&quot;,<br></div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_7bfafe44-c357-4aa8-a78e-c129f7eba444&quot;,<br></div><div>&nbsp; &quot;successful&quot;: false,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;f65191dd0df5b154f4d461dbf8c9b445&quot;<br></div><span>}<br></span><br><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br></div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '1655395'&quot;,<br></div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4d8f3874-6ebd-45b0-9d7d-45b4a1e8ea6a&quot;,<br></div><div>&nbsp; &quot;successful&quot;: false,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;74f789add06b6784116367b9d2100b45&quot;<br></div><span>}<br></span><br><br></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>now returning 404 instead of 200 </div>",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:54:46.257Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-18T11:54:46.257Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>now returning 404 instead of 200 </div>",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:54:46.257Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-19T05:11:47.143Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492043,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>now returning 404 instead of 200 </div>",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:54:46.257Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:09.04Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>now returning 404 instead of 200 </div>",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:54:46.257Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:47.75Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Return 404. </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>now returning 404 instead of 200 </div>",
+    "Custom.RFTDate": "2026-11-18T06:02:11.387Z",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-18T06:02:09.593Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-18T11:54:46.257Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>\t1)&nbsp;Check that&nbsp;1654577&nbsp;isn't a product. It returns 404&nbsp;Product not found with prodPolicySeqId: '1654577'.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product not found with prodPolicySeqId: '1654577'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9af8a496-74be-4c4f-8295-e89d19189843&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;7acca82aebddb429c2079fbe47596bd0&quot;<br> </div><span>}</span><br> </div><div> </div><div><br> </div><div>2) Call Bill Entry Level with the same ID. <br> </div><div>It returns&nbsp;200&nbsp;with&nbsp;registrationPayable: null,&nbsp;admissionPayable: null. <br> </div><div>This is a policy-level ID, and in the database that policy has Registration = Y saved<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1654577,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4357c515-42d3-4ab9-9846-ec920ab0d5b0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;fd304ee4997b831e07d05d136d66c582&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div><div>\t3)\tSame check with an orphan row (1655395, with no product and no policy). It also returns&nbsp;200&nbsp;with null values.<br> </div><div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'</span></code></pre><span>response : <br>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1655395,<br> </div><div>&nbsp; &nbsp; &quot;registrationPayable&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;admissionPayable&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_71c09181-2f3f-47fd-89a3-e21eefc4b39e&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;a022d0a43f126d9b496742befdcd5e7b&quot;<br> </div><span>}</span><br><br> </div><div>4) For comparison, an ID that doesn't exist correctly returns 404&nbsp;Product policy not found.<br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br> </div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '999999999'&quot;,<br> </div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_bdc1b2f5-93f8-4d05-ae6e-783680891be5&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: false,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;20bb7f86542ce061355a61a57e139fe5&quot;<br> </div><span>}</span><br><br> </div><div><br> </div><div>Actual result: steps 2 and 3 return 200 with null flags. For 1654577, the policy's saved value (Registration = Y) is shown as null.<br><br> </div><div>Expected result: 404 Product policy not found for any prodPolicySeqId that isn't a product, the same as step 4 and the product API in step 1. </div> </div><p style=\"font-style:normal;font-variant:normal;font-size-adjust:none;font-feature-settings:normal;font-stretch:normal;line-height:normal;margin:0px;\"><span style=\"font-family:&quot;Helvetica Neue&quot;;font-size:13px;\"><br><br></span> </p><p style=\"margin:0px 0px 2px;text-align:center;font:16px &quot;Helvetica Neue&quot;;\"><b></b> </p><br><br>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-11-18T05:23:33.307Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure at Bill Entry Level || API accepts a prodPolicySeqId that is not a product (policy-level / orphan) - returns 200 with wrong data instead of 404",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 103160,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:09.04Z",
+   "format": "html",
+   "id": 13492043,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:09.04Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 103160
+  },
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-11-18T11:54:17.027Z",
+   "format": "html",
+   "id": 13473173,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-11-18T11:54:17.027Z",
+   "renderedText": "",
+   "text": "<div><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br></div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '1654577'&quot;,<br></div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_7bfafe44-c357-4aa8-a78e-c129f7eba444&quot;,<br></div><div>&nbsp; &quot;successful&quot;: false,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;f65191dd0df5b154f4d461dbf8c9b445&quot;<br></div><span>}<br></span><br><br><pre><code><span>curl --request GET \\<br></span><div>&nbsp; --url '[internal-url]' \\<br></div><span>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}'<br></span></code></pre>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;FAIL&quot;,<br></div><div>&nbsp; &quot;message&quot;: &quot;Product policy not found with prodPolicySeqId: '1655395'&quot;,<br></div><div>&nbsp; &quot;type&quot;: &quot;CLIENT_DATA_NOT_FOUND&quot;,<br></div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_4d8f3874-6ebd-45b0-9d7d-45b4a1e8ea6a&quot;,<br></div><div>&nbsp; &quot;successful&quot;: false,<br></div><div>&nbsp; &quot;otel_trace&quot;: &quot;74f789add06b6784116367b9d2100b45&quot;<br></div><span>}<br></span><br><br></div>",
+   "version": 1,
+   "workItemId": 103160
+  }
+ ],
+ "fetched_at": "2026-12-04T18:38:16.092Z"
+}

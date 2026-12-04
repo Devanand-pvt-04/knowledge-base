@@ -1,0 +1,1739 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+   "Custom.Env": "Staging",
+   "Custom.QARCA": "<div>. </div>",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-f8988a37"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-10-30T11:32:44.493Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.ResolvedBy": {
+    "identity": "person-f8988a37"
+   },
+   "Microsoft.VSTS.Common.ResolvedDate": "2025-10-30T11:32:38.807Z",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-10-30T11:32:44.493Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-f8988a37"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-f8988a37"
+   },
+   "System.AuthorizedDate": "2025-10-30T11:32:44.493Z",
+   "System.ChangedBy": {
+    "identity": "person-f8988a37"
+   },
+   "System.ChangedDate": "2025-10-30T11:32:44.493Z",
+   "System.CommentCount": 8,
+   "System.CreatedBy": {
+    "identity": "person-f1f56c99"
+   },
+   "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+   "System.Id": 35254,
+   "System.IterationId": 294,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 11A",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 281420241,
+   "System.Reason": "Verified",
+   "System.Rev": 34,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Execute Rule Data api give 500",
+   "System.Watermark": 415585,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 35254,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Child"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Forward"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-30T06:41:09.14Z",
+     "id": 17873337,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-09-30T06:41:09.14Z",
+     "resourceModifiedDate": "2025-09-30T06:41:09.14Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 34
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-26202e72"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.ChangedDate": "2025-09-07T12:41:33.52Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-26202e72"
+    },
+    "System.ChangedDate": "2025-09-08T07:53:42.83Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T06:33:55.263Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T06:33:59.92Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12534878,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-10T10:35:32.547Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12534881,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-10T10:35:54.703Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.History": "<a href=\"[internal-url]\">[internal-url]</a>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-39d7130f"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-10T10:35:59.787Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12534878,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-39d7130f"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-10T10:36:38.727Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-8a0a70cb"
+    },
+    "System.ChangedBy": {
+     "identity": "person-39d7130f"
+    },
+    "System.ChangedDate": "2025-09-10T10:49:07.13Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12536107,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-8a0a70cb"
+    },
+    "System.ChangedBy": {
+     "identity": "person-8a0a70cb"
+    },
+    "System.ChangedDate": "2025-09-10T13:25:01.067Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,f9421e20-e4e3-6302-a92c-f090b4c8df0f\">@Ayush Aggarwal Executive HO</a>&nbsp;Check this</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-39d7130f"
+    },
+    "System.ChangedBy": {
+     "identity": "person-8a0a70cb"
+    },
+    "System.ChangedDate": "2025-09-10T13:25:06.76Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12536774,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-39d7130f"
+    },
+    "System.ChangedBy": {
+     "identity": "person-39d7130f"
+    },
+    "System.ChangedDate": "2025-09-11T04:46:02.203Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,407b56b6-43cd-4957-b93e-9a643a4eb5c1\">@Aniket Hazra</a>&nbsp;please check this rule bug</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-4cd5157e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-39d7130f"
+    },
+    "System.ChangedDate": "2025-09-11T04:46:04.013Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12548124,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-4cd5157e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.ChangedDate": "2025-09-16T08:44:21.083Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,392bc795-3a4f-624a-812b-b7effc8d82db\">@vineet singh8</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a>&nbsp;please put validation , for days of hospitalization </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-4cd5157e"
+    },
+    "System.ChangedDate": "2025-09-16T08:44:25.59Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-09-17T01:45:16.367Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 16
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12560565,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-22T09:58:25.873Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-0a5f4b97"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-22T09:58:31.527Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 18
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12560565,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-0a5f4b97"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-22T10:10:28.14Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 19
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12560565,
+    "version": 3
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-07T12:41:33.52Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-0a5f4b97"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-09-22T10:10:33.977Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> please add validation on hospital duration on medical page and tarrif page i.e should be greater than 0</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown",
+    "System.History": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-30T06:40:44.73Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-30T06:41:09.14Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-30T06:42:50.46Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 23
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-30T06:55:26.61Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 24
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-2233ba2a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d1fe3ffe"
+    },
+    "System.ChangedDate": "2025-09-30T07:18:33.463Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 25
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12577691,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-2233ba2a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2233ba2a"
+    },
+    "System.ChangedDate": "2025-09-30T09:36:56.377Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,52d294b7-920b-44d8-b06d-2c9b959fea49\">@Shubham Sharma</a>&nbsp;raised concern stating that issue fixed, please look into this&nbsp;</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown",
+    "System.History": "html"
+   },
+   "rev": 26
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f1f56c99"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2233ba2a"
+    },
+    "System.ChangedDate": "2025-09-30T09:36:58.26Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 27
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.ChangedDate": "2025-10-03T11:50:24.43Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 28
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12583927,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedDate": "2025-10-04T05:42:10.15Z",
+    "System.CommentCount": 8,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 29
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12583927,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedDate": "2025-10-04T05:48:17.707Z",
+    "System.CommentCount": 8,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.History": "<div><a href=\"[internal-url]\" tabindex=0 style=\"box-sizing:border-box;color:rgb(0, 90, 158);border-radius:2px;cursor:pointer;outline:transparent;text-decoration:underline;transition:color 80ms cubic-bezier(0.165, 0.84, 0.44, 1), background 80ms linear;\">Bug 38860</a><span style=\"display:inline !important;\">: Unable to fetch details of pre-auth || V4<br></span></div><div><br>Not able to proceed , will retest this bug after resolving this issue.</div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown",
+    "System.History": "html"
+   },
+   "rev": 30
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-10-08T00:51:57.95Z",
+    "System.CommentCount": 8,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 31
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-30T06:42:50.46Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-10-22T01:24:30.687Z",
+    "System.CommentCount": 8,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 32
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-f8988a37"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2025-10-30T11:32:38.807Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-30T11:32:38.807Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedDate": "2025-10-30T11:32:38.807Z",
+    "System.CommentCount": 8,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Resolved",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 33
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added validation for hospitalization duration on medical page to be greater than 0 </div>",
+    "Custom.Env": "Staging",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-30T06:40:44.73Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-f8988a37"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-10-30T11:32:44.493Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-f8988a37"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2025-10-30T11:32:38.807Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-30T11:32:44.493Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "![image.png]([internal-url])\n\n\ncurl '[internal-url]' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: en-US,en;q=0.9' \\\n  -H 'content-type: application/json' \\\n  -H 'ocp-apim-subscription-key: d387f2ff423346b786c323882eaebfa8' \\\n  -H 'origin: [internal-url]' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: [internal-url]' \\\n  -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot;' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: &quot;macOS&quot;' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-site' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \\\n  -H 'x-authorization: [REDACTED-SECRET]' \\\n  -H 'x-timestamp: 1757248636989' \\\n  -H 'x-transaction-id: 9c9f9ccc-8c9b-45bd-90e7-a806cd2e4fc9' \\\n  --data-raw '{&quot;preauthSeqId&quot;:&quot;6362768&quot;}'",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f8988a37"
+    },
+    "System.ChangedDate": "2025-10-30T11:32:44.493Z",
+    "System.CommentCount": 8,
+    "System.CreatedBy": {
+     "identity": "person-f1f56c99"
+    },
+    "System.CreatedDate": "2025-09-07T12:41:33.52Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 11A",
+    "System.Reason": "Verified",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Execute Rule Data api give 500",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 35254,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "markdown"
+   },
+   "rev": 34
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-f8988a37"
+   },
+   "createdDate": "2025-10-04T05:42:10.15Z",
+   "format": "html",
+   "id": 12583927,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-f8988a37"
+   },
+   "modifiedDate": "2025-10-04T05:48:17.707Z",
+   "renderedText": "",
+   "text": "<div><a href=\"[internal-url]\" tabindex=0 style=\"box-sizing:border-box;color:rgb(0, 90, 158);border-radius:2px;cursor:pointer;outline:transparent;text-decoration:underline;transition:color 80ms cubic-bezier(0.165, 0.84, 0.44, 1), background 80ms linear;\">Bug 38860</a><span style=\"display:inline !important;\">: Unable to fetch details of pre-auth || V4<br></span></div><div><br>Not able to proceed , will retest this bug after resolving this issue.</div>",
+   "version": 2,
+   "workItemId": 35254
+  },
+  {
+   "createdBy": {
+    "identity": "person-2233ba2a"
+   },
+   "createdDate": "2025-09-30T09:36:56.377Z",
+   "format": "html",
+   "id": 12577691,
+   "mentions": [
+    {
+     "artifactId": "52d294b7-920b-44d8-b06d-2c9b959fea49",
+     "artifactType": "Person",
+     "commentId": 12577691,
+     "targetId": "52d294b7-920b-44d8-b06d-2c9b959fea49"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-2233ba2a"
+   },
+   "modifiedDate": "2025-09-30T09:36:56.377Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,52d294b7-920b-44d8-b06d-2c9b959fea49\">@Shubham Sharma</a>&nbsp;raised concern stating that issue fixed, please look into this&nbsp;</div>",
+   "version": 1,
+   "workItemId": 35254
+  },
+  {
+   "createdBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "createdDate": "2025-09-22T09:58:25.873Z",
+   "format": "html",
+   "id": 12560565,
+   "mentions": [
+    {
+     "artifactId": "9e673add-c406-45b5-af57-3faf92f22790",
+     "artifactType": "Person",
+     "commentId": 12560565,
+     "targetId": "9e673add-c406-45b5-af57-3faf92f22790"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "modifiedDate": "2025-09-22T10:10:33.977Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,9e673add-c406-45b5-af57-3faf92f22790\">@arnab deep</a> please add validation on hospital duration on medical page and tarrif page i.e should be greater than 0</div>",
+   "version": 3,
+   "workItemId": 35254
+  },
+  {
+   "createdBy": {
+    "identity": "person-4cd5157e"
+   },
+   "createdDate": "2025-09-16T08:44:21.083Z",
+   "format": "html",
+   "id": 12548124,
+   "mentions": [
+    {
+     "artifactId": "392bc795-3a4f-624a-812b-b7effc8d82db",
+     "artifactType": "Person",
+     "commentId": 12548124,
+     "targetId": "392bc795-3a4f-624a-812b-b7effc8d82db"
+    },
+    {
+     "artifactId": "4dc4b623-e96f-499f-8623-a370cbfa80f9",
+     "artifactType": "Person",
+     "commentId": 12548124,
+     "targetId": "4dc4b623-e96f-499f-8623-a370cbfa80f9"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-4cd5157e"
+   },
+   "modifiedDate": "2025-09-16T08:44:21.083Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,392bc795-3a4f-624a-812b-b7effc8d82db\">@vineet singh8</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a>&nbsp;please put validation , for days of hospitalization </div>",
+   "version": 1,
+   "workItemId": 35254
+  },
+  {
+   "createdBy": {
+    "identity": "person-39d7130f"
+   },
+   "createdDate": "2025-09-11T04:46:02.203Z",
+   "format": "html",
+   "id": 12536774,
+   "mentions": [
+    {
+     "artifactId": "407b56b6-43cd-4957-b93e-9a643a4eb5c1",
+     "artifactType": "Person",
+     "commentId": 12536774,
+     "targetId": "407b56b6-43cd-4957-b93e-9a643a4eb5c1"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-39d7130f"
+   },
+   "modifiedDate": "2025-09-11T04:46:02.203Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,407b56b6-43cd-4957-b93e-9a643a4eb5c1\">@Aniket Hazra</a>&nbsp;please check this rule bug</div>",
+   "version": 1,
+   "workItemId": 35254
+  },
+  {
+   "createdBy": {
+    "identity": "person-8a0a70cb"
+   },
+   "createdDate": "2025-09-10T13:25:01.067Z",
+   "format": "html",
+   "id": 12536107,
+   "mentions": [
+    {
+     "artifactId": "f9421e20-e4e3-6302-a92c-f090b4c8df0f",
+     "artifactType": "Person",
+     "commentId": 12536107,
+     "targetId": "f9421e20-e4e3-6302-a92c-f090b4c8df0f"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-8a0a70cb"
+   },
+   "modifiedDate": "2025-09-10T13:25:01.067Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,f9421e20-e4e3-6302-a92c-f090b4c8df0f\">@Ayush Aggarwal Executive HO</a>&nbsp;Check this</div>",
+   "version": 1,
+   "workItemId": 35254
+  },
+  {
+   "createdBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "createdDate": "2025-09-10T10:35:54.703Z",
+   "format": "html",
+   "id": 12534881,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "modifiedDate": "2025-09-10T10:35:54.703Z",
+   "renderedText": "",
+   "text": "<a href=\"[internal-url]\">[internal-url]</a>",
+   "version": 1,
+   "workItemId": 35254
+  },
+  {
+   "createdBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "createdDate": "2025-09-10T10:35:32.547Z",
+   "format": "html",
+   "id": 12534878,
+   "mentions": [
+    {
+     "artifactId": "f9421e20-e4e3-6302-a92c-f090b4c8df0f",
+     "artifactType": "Person",
+     "commentId": 12534878,
+     "targetId": "f9421e20-e4e3-6302-a92c-f090b4c8df0f"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "modifiedDate": "2025-09-10T10:36:38.727Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,f9421e20-e4e3-6302-a92c-f090b4c8df0f\">@Ayush Aggarwal Executive HO</a>&nbsp;please check&nbsp;<br><br> {&quot;preauthSeqId&quot;:&quot;6362768&quot;}<br><br><br>getting issue&nbsp;<br>ORA-01476: divisor is equal to zero ORA-06512: at &quot;V3APP.RULE_FIELD_DATA_PKG2&quot;, line 16292 ORA-06512: at &quot;V3APP.RULE_FIELD_DATA_PKG2&quot;, line 16213 ORA-06512: at line 1 ORA-06512: at &quot;V3APP.PROD_POLICY_RULES_PKG2&quot;, line 54 ORA-06512: at &quot;V3APP.PROD_POLICY_RULES_PKG2&quot;, line 791 ORA-06512: at &quot;V3APP.DEFINE_RULE_PKG2&quot;, line 3073 ORA-06512: at line 1<span style=\"color:rgb(52, 55, 65);font-family:&quot;Roboto Mono&quot;, Consolas, Menlo, Courier, monospace;font-size:16px;font-weight:700;display:inline !important;\">ORA-01476: divisor is equal to zero ORA-06512: at &quot;V3APP.RULE_FIELD_DATA_PKG2&quot;, line 16292 ORA-06512: at &quot;V3APP.RULE_FIELD_DATA_PKG2&quot;, line 16213 ORA-06512: at line 1 ORA-06512: at &quot;V3APP.PROD_POLICY_RULES_PKG2&quot;, line 54 ORA-06512: at &quot;V3APP.PROD_POLICY_RULES_PKG2&quot;, line 791 ORA-06512: at &quot;V3APP.DEFINE_RULE_PKG2&quot;, line 3073 ORA-06512: at line 1</span></div>",
+   "version": 2,
+   "workItemId": 35254
+  }
+ ],
+ "fetched_at": "2026-12-04T18:06:12.817Z"
+}

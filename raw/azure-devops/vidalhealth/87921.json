@@ -1,0 +1,601 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span tabindex=0 style=\"overflow:hidden;text-overflow:ellipsis;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\">Add max length validation for special investigation</span><div style=\"margin-left:8px;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:0px;padding:8px;transition:background 80ms linear;background:transparent;margin:0px;\"><span style=\"display:inline-flex;\"></span></button> </div><br><br> </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div><p><span>The issue was observed during initial testing where the frontend did not display the character limit validation message for the Complaints and Special Investigation fields.</span> </p><p><span>After the fix, the fields were retested and the character limit validation is now working as expected. No issue was observed during retesting.</span> </p><br> </div>",
+   "Custom.RFTDate": "2026-09-07T04:40:27.103Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:00:28.367Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:00:28.367Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedDate": "2026-09-30T06:00:28.367Z",
+   "System.ChangedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.ChangedDate": "2026-09-30T06:00:28.367Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-7612cbcd"
+   },
+   "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+   "System.Id": 87921,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 279488182,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 10,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "bug bash",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "v4Preauth || missing character limit validations on frontend",
+   "System.Watermark": 966875,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 87921,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-07T04:39:41.907Z",
+     "id": 19225815,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-09-07T04:39:41.907Z",
+     "resourceModifiedDate": "2026-09-07T04:39:41.907Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-09T07:22:04.1Z",
+     "id": 19240138,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-09-09T07:22:04.1Z",
+     "resourceModifiedDate": "2026-09-09T07:22:04.1Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 10
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T06:26:19.527Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.ChangedDate": "2026-09-05T06:26:19.527Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-05T06:26:19.527Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.ChangedDate": "2026-09-05T06:26:32.4Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T04:38:19.94Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T04:39:41.907Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span tabindex=0 style=\"overflow:hidden;text-overflow:ellipsis;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\">Add max length validation for special investigation</span><div style=\"margin-left:8px;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:0px;padding:8px;transition:background 80ms linear;background:transparent;margin:0px;\"><span style=\"display:inline-flex;\"></span></button> </div><br><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T04:40:27.103Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-07T04:40:43.58Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-07T04:40:43.58Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13302959,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span tabindex=0 style=\"overflow:hidden;text-overflow:ellipsis;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\">Add max length validation for special investigation</span><div style=\"margin-left:8px;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:0px;padding:8px;transition:background 80ms linear;background:transparent;margin:0px;\"><span style=\"display:inline-flex;\"></span></button> </div><br><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T04:40:27.103Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T05:01:10.353Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-08T05:01:10.353Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13302968,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span tabindex=0 style=\"overflow:hidden;text-overflow:ellipsis;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\">Add max length validation for special investigation</span><div style=\"margin-left:8px;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:0px;padding:8px;transition:background 80ms linear;background:transparent;margin:0px;\"><span style=\"display:inline-flex;\"></span></button> </div><br><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-09-07T04:40:27.103Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T05:01:10.353Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-08T05:02:45.657Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.History": "<span>The issue has been retested for both the </span><strong><span>Complaints</span></strong><span> and </span><strong><span>Special Investigation</span></strong><span> fields. The character limit validation message is now displayed correctly when the entered text exceeds the allowed character limit</span>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span tabindex=0 style=\"overflow:hidden;text-overflow:ellipsis;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\">Add max length validation for special investigation</span><div style=\"margin-left:8px;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:0px;padding:8px;transition:background 80ms linear;background:transparent;margin:0px;\"><span style=\"display:inline-flex;\"></span></button> </div><br><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><p><span>The issue was observed during initial testing where the frontend did not display the character limit validation message for the Complaints and Special Investigation fields.</span> </p><p><span>After the fix, the fields were retested and the character limit validation is now working as expected. No issue was observed during retesting.</span> </p><br> </div>",
+    "Custom.RFTDate": "2026-09-07T04:40:27.103Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T05:03:23.933Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-08T05:03:23.933Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span tabindex=0 style=\"overflow:hidden;text-overflow:ellipsis;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\">Add max length validation for special investigation</span><div style=\"margin-left:8px;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:0px;padding:8px;transition:background 80ms linear;background:transparent;margin:0px;\"><span style=\"display:inline-flex;\"></span></button> </div><br><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><p><span>The issue was observed during initial testing where the frontend did not display the character limit validation message for the Complaints and Special Investigation fields.</span> </p><p><span>After the fix, the fields were retested and the character limit validation is now working as expected. No issue was observed during retesting.</span> </p><br> </div>",
+    "Custom.RFTDate": "2026-09-07T04:40:27.103Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-08T05:03:23.933Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-09T07:22:04.1Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span tabindex=0 style=\"overflow:hidden;text-overflow:ellipsis;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\">Add max length validation for special investigation</span><div style=\"margin-left:8px;font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:21px;font-weight:600;letter-spacing:-0.42px;background-color:rgb(37, 36, 35);\"><button tabindex=0 type=button style=\"align-items:center;border-radius:2px;border:1px solid transparent;cursor:pointer;display:inline-flex;flex-direction:row;flex-shrink:0;font-weight:normal;justify-content:center;outline:0px;padding:8px;transition:background 80ms linear;background:transparent;margin:0px;\"><span style=\"display:inline-flex;\"></span></button> </div><br><br> </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div><p><span>The issue was observed during initial testing where the frontend did not display the character limit validation message for the Complaints and Special Investigation fields.</span> </p><p><span>After the fix, the fields were retested and the character limit validation is now working as expected. No issue was observed during retesting.</span> </p><br> </div>",
+    "Custom.RFTDate": "2026-09-07T04:40:27.103Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-07T04:38:19.94Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T06:00:28.367Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T06:00:28.367Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong>Summary:</strong> Character limit message is not displayed for Complaints field and Special Investigation Field </p><p><strong>Module:</strong> V4 Preauth </p><p><strong>Environment:</strong> V4 Preauth </p><p><strong>Description:</strong><br>The <span style=\"display:inline !important;\">Complaints</span> field and <span style=\"display:inline !important;\">Special Investigation Field&nbsp;</span>does not display a character limit message on the frontend when entering. </p><p><strong>Steps to Reproduce:</strong> </p><ol><li><p>Go to V4 Preauth. </p> </li><li><p>Navigate to <strong>Medical → Medical Details</strong>. </p> </li><li><p>Enter remarks exceeding the allowed character limit. </p> </li> </ol><p><strong>Actual Result:</strong><br>No character limit validation message is displayed on the frontend. </p><p><strong>Expected Result:</strong><br>A proper character limit message should be displayed on the frontend when the remarks exceed the allowed character limit. </p><p><strong>Impact:</strong><br>Users are not informed about the character limit for the Remarks field. </p><div><br> </div><div><img src=\"[internal-url]\" alt=\"Screenshot 2026-09-05 at 11.06.44 AM.png\"><br> </div> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-30T06:00:28.367Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-7612cbcd"
+    },
+    "System.CreatedDate": "2026-09-05T06:26:19.527Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "v4Preauth || missing character limit validations on frontend",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 87921,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-09-08T05:02:45.657Z",
+   "format": "html",
+   "id": 13302968,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-09-08T05:02:45.657Z",
+   "renderedText": "",
+   "text": "<span>The issue has been retested for both the </span><strong><span>Complaints</span></strong><span> and </span><strong><span>Special Investigation</span></strong><span> fields. The character limit validation message is now displayed correctly when the entered text exceeds the allowed character limit</span>",
+   "version": 1,
+   "workItemId": 87921
+  },
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-09-08T05:01:10.353Z",
+   "format": "html",
+   "id": 13302959,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-09-08T05:01:10.353Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 87921
+  }
+ ],
+ "fetched_at": "2026-12-04T18:33:50.990Z"
+}

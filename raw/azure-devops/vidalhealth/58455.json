@@ -1,0 +1,993 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Env": "UAT",
+   "Custom.QAOwner": {
+    "identity": "person-f46ed1bf"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-03-26T06:35:26.24Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-03-26T06:35:26.24Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-f46ed1bf"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-1eac4ce3"
+   },
+   "System.AuthorizedDate": "2026-09-17T13:39:54.97Z",
+   "System.ChangedBy": {
+    "identity": "person-1eac4ce3"
+   },
+   "System.ChangedDate": "2026-09-17T13:39:54.97Z",
+   "System.CommentCount": 4,
+   "System.CreatedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+   "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+   "System.Id": 58455,
+   "System.IterationId": 367,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 3C",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 57405,
+   "System.PersonId": 277194781,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 15,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+   "System.Watermark": 945258,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 58455,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #58455 in #58462",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-03-17T05:12:09.79Z",
+     "id": 18512629,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-03-17T05:12:09.79Z",
+     "resourceModifiedDate": "2026-03-17T05:12:09.79Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-03-20T04:59:35.833Z",
+     "id": 18529391,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-03-20T04:59:35.833Z",
+     "resourceModifiedDate": "2026-03-20T04:59:35.833Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 15
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 12908680,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T07:02:03.31Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-16T07:02:03.31Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,52eea2dd-e51d-4a58-9386-fe559b6f1d9f\">@Mitali Gandhi</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Please discuss and revert. </div><div><br> </div><div>CC : <a href=\"#\" data-vss-mention=\"version:2.0,223d2598-667e-6498-b881-c7c262271a61\">@Kaarthikeyan Rajamani Sr. Software Engineer HO Vidal Health TPA</a><a href=\"#\" data-vss-mention=\"version:2.0,eb79964d-ce7d-6544-8644-a08e2d56b077\">@Dhirendra Sakhare Software Engineer HO Vidal Health TPA</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctors name is acepting with Special characters and numerics.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T07:02:03.31Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-16T07:03:11.997Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Treating doctors name is accepting with Special characters and numerics.",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T07:02:03.31Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-03-16T07:09:51.65Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T07:02:03.31Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-03-16T07:10:24.86Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-16T07:02:03.31Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-16T08:57:27.52Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-17T04:50:10.557Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-17T05:11:50.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-17T05:11:50.54Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-17T05:11:50.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-17T05:12:09.79Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-17T06:06:42.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-17T06:06:42.817Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12914534,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-18T05:51:58.803Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-18T05:51:58.803Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine in UAT server, Please move the same changes to stage server. </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-18T05:51:58.803Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-03-20T04:59:35.833Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12928481,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-25T05:49:11.093Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-25T05:49:11.093Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine in stage environment, Please move the same changes to prod. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12931341,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-25T05:49:11.093Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-26T06:35:24.663Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.History": "<div>Went live on 25-03-2026</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-26T06:35:26.24Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-26T06:35:26.24Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedDate": "2026-03-26T06:35:26.24Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.QAOwner": {
+     "identity": "person-f46ed1bf"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><p>As a user entering treating doctor details, I want the system to validate the <strong>Treating Doctor Name field</strong> on the frontend so that only valid doctor names containing alphabets and limited special characters (like <code>Dr.</code>) are accepted, preventing invalid inputs such as numbers or special characters. </p><p> </p><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-03-17T04:50:10.557Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-26T06:35:26.24Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-26T06:35:26.24Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>pa no -&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-0326-PA-0001543 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eac4ce3"
+    },
+    "System.ChangedDate": "2026-09-17T13:39:54.97Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f46ed1bf"
+    },
+    "System.CreatedDate": "2026-03-16T07:02:03.31Z",
+    "System.Description": "<div><b><u><br></u></b> </div><b><u></u></b><p>Currently, the Treating Doctor Name field accepts <strong>numeric values and special characters</strong>, which leads to invalid data entry.<br>\nFrontend validation should ensure that the field only accepts: </p><ul><li><p>Alphabets (A–Z, a–z) </p> </li><li><p>Spaces </p> </li><li><p>Period (<code>.</code>) for titles like <strong>Dr.</strong> </p> </li> </ul><p>It should <strong>reject numerics and special characters</strong>. </p><p><strong>Examples</strong> </p><div><div tabindex=-1><table><thead><tr><th>Input</th><th>Expected Result</th></tr></thead><tbody><tr><td>Dr. Mitali </td><td>✅ Accepted </td></tr><tr><td>Mitali Gandhi </td><td>✅ Accepted </td></tr><tr><td>DR. Mitali </td><td>✅ Accepted </td></tr><tr><td>1234Mitali </td><td>❌ Rejected </td></tr><tr><td>mit@li </td><td>❌ Rejected </td></tr><tr><td>Mitali123 </td><td>❌ Rejected </td></tr></tbody></table> </div> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><br></span> </div><div><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;\"><img src=\"[internal-url]\" alt=Image><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[Claims & PA] Add Frontend Validation for Treating Doctor Name Field",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 58455,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2026-03-26T06:35:24.663Z",
+   "format": "html",
+   "id": 12931341,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2026-03-26T06:35:24.663Z",
+   "renderedText": "",
+   "text": "<div>Went live on 25-03-2026</div>",
+   "version": 1,
+   "workItemId": 58455
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2026-03-25T05:49:11.093Z",
+   "format": "html",
+   "id": 12928481,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12928481,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2026-03-25T05:49:11.093Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine in stage environment, Please move the same changes to prod. </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 58455
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2026-03-18T05:51:58.803Z",
+   "format": "html",
+   "id": 12914534,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12914534,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2026-03-18T05:51:58.803Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Its working fine in UAT server, Please move the same changes to stage server. </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div>",
+   "version": 1,
+   "workItemId": 58455
+  },
+  {
+   "createdBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "createdDate": "2026-03-16T07:02:03.31Z",
+   "format": "html",
+   "id": 12908680,
+   "mentions": [
+    {
+     "artifactId": "52eea2dd-e51d-4a58-9386-fe559b6f1d9f",
+     "artifactType": "Person",
+     "commentId": 12908680,
+     "targetId": "52eea2dd-e51d-4a58-9386-fe559b6f1d9f"
+    },
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12908680,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    },
+    {
+     "artifactId": "223d2598-667e-6498-b881-c7c262271a61",
+     "artifactType": "Person",
+     "commentId": 12908680,
+     "targetId": "223d2598-667e-6498-b881-c7c262271a61"
+    },
+    {
+     "artifactId": "eb79964d-ce7d-6544-8644-a08e2d56b077",
+     "artifactType": "Person",
+     "commentId": 12908680,
+     "targetId": "eb79964d-ce7d-6544-8644-a08e2d56b077"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f46ed1bf"
+   },
+   "modifiedDate": "2026-03-16T07:02:03.31Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,52eea2dd-e51d-4a58-9386-fe559b6f1d9f\">@Mitali Gandhi</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;Please discuss and revert. </div><div><br> </div><div>CC : <a href=\"#\" data-vss-mention=\"version:2.0,223d2598-667e-6498-b881-c7c262271a61\">@Kaarthikeyan Rajamani Sr. Software Engineer HO Vidal Health TPA</a><a href=\"#\" data-vss-mention=\"version:2.0,eb79964d-ce7d-6544-8644-a08e2d56b077\">@Dhirendra Sakhare Software Engineer HO Vidal Health TPA</a> </div>",
+   "version": 1,
+   "workItemId": 58455
+  }
+ ],
+ "fetched_at": "2026-12-04T18:25:12.654Z"
+}

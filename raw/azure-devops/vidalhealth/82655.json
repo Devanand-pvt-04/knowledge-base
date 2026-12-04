@@ -1,0 +1,726 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:33:51.183Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:33:51.183Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.AuthorizedDate": "2026-08-26T12:01:16.1Z",
+   "System.ChangedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.ChangedDate": "2026-08-26T12:01:16.1Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+   "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+   "System.Id": 82655,
+   "System.IterationId": 427,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8D",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282621650,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 12,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "ADHOC; Released_26_8D; TCNA",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+   "System.Watermark": 907532,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 82655,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #82654 in #82655",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Child"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Forward"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-18T08:51:55.423Z",
+     "id": 19145761,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-08-18T08:51:55.423Z",
+     "resourceModifiedDate": "2026-08-18T08:51:55.423Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-13T09:36:36.923Z",
+     "id": 19128854,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-08-13T09:36:36.923Z",
+     "resourceModifiedDate": "2026-08-13T09:36:36.923Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 12
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13238804,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T09:35:23.927Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-08-13T09:35:23.927Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.History": "Copied from #82654",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-13T09:36:26.29Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-13T09:36:36.923Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T09:42:04.95Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-13T09:42:04.95Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-14T06:39:30.267Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-14T06:39:30.267Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-14T06:39:30.267Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-18T08:38:49.163Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13248892,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-18T08:39:53.87Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-18T08:39:53.87Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.History": "<div>Checked Tarrif page item calculation scenarios it is working fine. </div><div><br> </div><div>cc <a href=\"#\" data-vss-mention=\"version:2.0,79b29976-1731-46e9-9203-26adab401658\">@parul sharma2</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-18T08:39:53.87Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-18T08:51:55.423Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-18T08:39:53.87Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-24T05:01:48.277Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; TCNA; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:33:51.183Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:33:51.183Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-26T05:33:51.183Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; TCNA; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:33:51.183Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:33:51.183Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T11:59:58.563Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; Released_26_8D; TCNA; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span></span> </div><span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><h3><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;font-size:14px;\">Acceptance Criteria</span> </h3><ol><li><strong>Calculation on field change</strong><ul><li>When the user modifies <code>requestedAmt</code>, <code>ucrDeduAmt</code>, or <code>propDeduAmt</code>, the calculation intent is set to <code>REJ</code>. </li><li>When the user modifies <code>allowedAmt</code>, the calculation intent is set to <code>APR</code>. </li> </ul> </li><li><strong>Calculation on blur</strong><ul><li>When a calculation-related field loses focus, the latest form values are used to trigger the calculation API. </li><li>The calculated values returned by the API are reflected in the form. </li> </ul> </li><li><strong>Calculation on Save</strong><ul><li>Clicking Save always ensures that the latest calculation is completed before the line item is saved. </li><li>Save must not depend on the <code>onBlur</code> calculation having already completed. </li><li>If a calculation is already in progress because of <code>onBlur</code>, Save should reuse that request rather than triggering a duplicate API call. </li> </ul> </li><li><strong>Latest values are used</strong><ul><li>Calculations must use the current values from the form at the time the calculation is triggered. </li><li>The user should be able to modify a field and immediately click Save without stale calculation values being persisted. </li> </ul> </li><li><strong>Correct APR/REJ type</strong><ul><li>The calculation API receives <code>REJ</code> when deduction/requested amount fields are modified. </li><li>The calculation API receives <code>APR</code> when <code>allowedAmt</code> is modified. </li> </ul> </li><li><strong>Calculation errors</strong><ul><li>Calculation errors returned by the API are displayed to the user. </li><li>The line item must not be saved using stale or uncalculated values when the calculation fails. </li> </ul> </li><li><strong>No last-touched-field dependency</strong><ul><li>The implementation must not maintain a <code>lastTouchedField</code> or equivalent field-history mechanism solely to determine the calculation type. </li><li>Calculation intent should be derived directly when the relevant field is changed. </li> </ul> </li><li><strong>Calculated fields remain consistent</strong><ul><li>After a successful calculation, <code>allowedAmt</code>, <code>rejectedAmt</code>, <code>ucrDeduAmt</code>, <code>propDeduAmt</code>, and <code>vidalCfgDist</code> are updated with the values returned by the calculation API. </li><li>These calculated updates should not incorrectly mark the fields as user-edited. </li><li>&nbsp; </li> </ul> </li> </ol>&nbsp;</span></span><span><span style=\"font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Web&quot;, sans-serif;\"><p><a href=\"[internal-url]\" rel=\"noreferrer noopener\" title=\"[internal-url]\" target=_blank>User Story 82654</a><span>: Handle Enigma API Failures and Display Error State</span> </p><p style=\"margin:0px;\">\n\t\n            Azure DevOps Services | Sign In\n        \n</p>&nbsp;</span></span></span><div><span></span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:36:26.29Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:33:51.183Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:33:51.183Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T12:01:16.1Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:35:23.927Z",
+    "System.Description": "<div><span></span> </div><span><p>As a user processing a bill line item, I want the line-item calculations to be consistently triggered and applied when I modify calculation-related fields or save the line item, so that the saved amounts always reflect the latest entered values and the correct APR/REJ calculation type. </p><p>The frontend should coordinate calculation requests so that Save does not depend on a previous <code>onBlur</code> event completing. Calculation intent should be determined from the field being edited rather than maintaining a <code>lastTouchedField</code>-style state. </p></span><div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; Released_26_8D; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRE-AUTH]Ensure consistent line-item calculations on Save and field changes | TARRIF",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82655,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-08-18T08:39:53.87Z",
+   "format": "html",
+   "id": 13248892,
+   "mentions": [
+    {
+     "artifactId": "79b29976-1731-46e9-9203-26adab401658",
+     "artifactType": "Person",
+     "commentId": 13248892,
+     "targetId": "79b29976-1731-46e9-9203-26adab401658"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-08-18T08:39:53.87Z",
+   "renderedText": "",
+   "text": "<div>Checked Tarrif page item calculation scenarios it is working fine. </div><div><br> </div><div>cc <a href=\"#\" data-vss-mention=\"version:2.0,79b29976-1731-46e9-9203-26adab401658\">@parul sharma2</a> </div>",
+   "version": 1,
+   "workItemId": 82655
+  },
+  {
+   "createdBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "createdDate": "2026-08-13T09:35:23.927Z",
+   "format": "html",
+   "id": 13238804,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "modifiedDate": "2026-08-13T09:35:23.927Z",
+   "renderedText": "",
+   "text": "Copied from #82654",
+   "version": 1,
+   "workItemId": 82655
+  }
+ ],
+ "fetched_at": "2026-12-04T18:32:28.897Z"
+}

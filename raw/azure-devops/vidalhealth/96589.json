@@ -1,0 +1,822 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>. </div>",
+   "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+   "Custom.Source": "Web",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-10-30T05:02:56.65Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-10-30T05:02:56.65Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-2b26cef9"
+   },
+   "System.AuthorizedDate": "2026-11-20T06:32:37.54Z",
+   "System.ChangedBy": {
+    "identity": "person-2b26cef9"
+   },
+   "System.ChangedDate": "2026-11-20T06:32:37.54Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+   "System.Id": 96589,
+   "System.IterationId": 505,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Oct",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282598779,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+   "System.Watermark": 1076349,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 96589,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-20T06:32:37.54Z",
+     "id": 19578591,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-20T06:32:37.54Z",
+     "resourceModifiedDate": "2026-11-20T06:32:37.54Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-23T13:00:46.21Z",
+     "id": 19452481,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-10-23T13:00:46.21Z",
+     "resourceModifiedDate": "2026-10-23T13:00:46.21Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-20T06:18:35.663Z",
+     "id": 19578486,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-20T06:18:35.663Z",
+     "resourceModifiedDate": "2026-11-20T06:18:35.663Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-10-27T04:42:41.887Z",
+     "id": 19464855,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-10-27T04:42:41.887Z",
+     "resourceModifiedDate": "2026-10-27T04:42:41.887Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T11:26:56.633Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-23T11:26:56.633Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T13:00:32.087Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T13:00:46.21Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:01:06.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-23T13:01:06.05Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13407227,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:01:06.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-23T13:22:33.607Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13407229,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:01:06.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-23T13:24:13.097Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br>corporate policy</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13407227,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:01:06.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-23T13:24:31.753Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:24:38.847Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-23T13:24:38.847Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:24:57.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-23T13:24:57.063Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:24:57.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-10-26T06:58:39.067Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-23T13:24:57.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-10-27T04:42:41.887Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-10-30T05:02:56.65Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-30T05:02:56.65Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-10-30T05:02:56.65Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-10-30T05:02:56.65Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-30T05:02:56.65Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2b26cef9"
+    },
+    "System.ChangedDate": "2026-11-20T06:18:35.663Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Added correct api error parsing </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>. </div>",
+    "Custom.RFTDate": "2026-10-23T13:00:51.783Z",
+    "Custom.Source": "Web",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-10-23T13:00:32.087Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-10-30T05:02:56.65Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-30T05:02:56.65Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><strong><span>Description:</span></strong><br><span>For individual policies, when product-level Important Notes consent is required, the API returns an error indicating that consent has not been provided. However, the Product Important Notes consent popup is not displayed on the UI.</span> </p><p><strong><span>Steps to Reproduce:</span></strong> </p><ol start=1><li><p><span>Open a Preauth case associated with an individual policy.</span> </p> </li><li><p><span>Trigger the Product Important Notes consent validation.</span> </p> </li><li><p><span>Verify the API response.</span> </p> </li><li><p><span>Observe whether the Product Important Notes consent popup appears on the UI.</span> </p> </li> </ol><p><strong><span>Actual Result:</span></strong><br><span>The API returns the following response, but the Product Important Notes consent popup is not displayed.</span> </p><pre><code><span>{\n  &quot;status&quot;: &quot;ERROR&quot;,\n  &quot;statusMsg&quot;: &quot;Bad Request&quot;,\n  &quot;error&quot;: {\n    &quot;code&quot;: &quot;ORA-20650&quot;,\n    &quot;message&quot;: &quot;Product Important note consent is not provided&quot;,\n    &quot;timeStamp&quot;: &quot;23/10/2026 11:25:06&quot;\n  },\n  &quot;imp_note_con&quot;: &quot;PRD&quot;\n}</span></code></pre><p><strong><span>Expected Result:</span></strong><br><span>When the API returns </span><code dir=ltr><span>imp_note_con: &quot;PRD&quot;</span></code><span>, the Product Important Notes consent popup should be displayed, allowing the user to review the notes and provide the required consent.</span> </p><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2b26cef9"
+    },
+    "System.ChangedDate": "2026-11-20T06:32:37.54Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.CreatedDate": "2026-10-23T11:26:56.633Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth | Product Important Notes Consent Popup Is Not Displayed for Individual Policies",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 96589,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-10-23T13:24:13.097Z",
+   "format": "html",
+   "id": 13407229,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-10-23T13:24:13.097Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br>corporate policy</div>",
+   "version": 1,
+   "workItemId": 96589
+  },
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-10-23T13:22:33.607Z",
+   "format": "html",
+   "id": 13407227,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-10-23T13:24:31.753Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br>individual policy</div>",
+   "version": 2,
+   "workItemId": 96589
+  }
+ ],
+ "fetched_at": "2026-12-04T18:36:41.864Z"
+}

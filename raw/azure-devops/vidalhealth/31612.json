@@ -1,0 +1,1262 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>elk bug Api' are not visible while testing the flow&nbsp; </div>",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-10-09T05:22:58.653Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-10-09T05:22:58.653Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+   "System.AreaId": 35,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vidal Domestic - Domestic Change Request",
+   "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+   "System.AssignedTo": {
+    "identity": "person-62ff3c71"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-62ff3c71"
+   },
+   "System.AuthorizedDate": "2025-10-09T05:22:58.653Z",
+   "System.ChangedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "System.ChangedDate": "2025-10-09T05:22:58.653Z",
+   "System.CommentCount": 5,
+   "System.CreatedBy": {
+    "identity": "person-f359358b"
+   },
+   "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+   "System.Id": 31612,
+   "System.IterationId": 293,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 10C",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+   "System.NodeName": "Vidal Domestic - Domestic Change Request",
+   "System.PersonId": 280567241,
+   "System.Reason": "Moved out of state Pre Prod Tested",
+   "System.Rev": 22,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "elk-errors-v4; V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+   "System.Watermark": 391275,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 31612,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Rishit Shivesh mentioned work item #31612 in #31618",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-10T08:59:25.923Z",
+     "id": 17795134,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2025-09-10T08:59:25.923Z",
+     "resourceModifiedDate": "2025-09-10T08:59:25.923Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-09-04T05:18:31.93Z",
+     "id": 17768625,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-09-04T05:18:31.93Z",
+     "resourceModifiedDate": "2025-09-04T05:18:31.93Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 22
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2025-08-08T06:47:22.74Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 8C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-08-20T01:15:28.867Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12507752,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-08-29T07:12:07.477Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12507752,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-08-29T07:12:27.107Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;until and unless user go through the joureny of preauth and save on authorization tab authorisation number is not generated ... as confirm with <a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedBy": {
+     "identity": "person-ddb0eaf8"
+    },
+    "System.ChangedDate": "2025-08-29T07:12:32.817Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12508035,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2025-08-29T08:56:58.643Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.History": "<p><a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a> <a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a> <a href=\"#\" data-vss-mention=\"version:2.0,44b67d89-21d4-6001-b183-2069424d721a\">@poornachandra.reddy</a> , </p>\n<p>Pls confirm, should we disable the button or something when authorization number is not present? </p>\n<p>Cc <a href=\"#\" data-vss-mention=\"version:2.0,90a778ad-9f83-44c9-a2ab-c88b9a8a3a81\">@sameer sawakare</a> </p>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2025-08-29T08:57:04.013Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-09-03T01:16:48.653Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12516562,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e81bc65a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2025-09-03T05:41:23.08Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,90a778ad-9f83-44c9-a2ab-c88b9a8a3a81\">@sameer sawakare</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,b2b90121-e014-43e4-bcab-a5b5b85ef85b\">@kaushik sharma</a>&nbsp;with out authorization number you should not call API, please check&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-08-08T06:47:22.74Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e81bc65a"
+    },
+    "System.ChangedDate": "2025-09-03T07:18:58.053Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-03T09:09:54.797Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-04T05:18:31.93Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-04T05:21:55.967Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-09-04T05:21:55.967Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-04T07:25:24.697Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-04T07:25:24.697Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12534487,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-04T07:25:24.697Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T08:57:22.52Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.History": "<a href=\"#\" data-vss-mention=\"version:2.0,44b67d89-21d4-6001-b183-2069424d721a\">@poornachandra.reddy</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,90a778ad-9f83-44c9-a2ab-c88b9a8a3a81\">@sameer sawakare</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,b2b90121-e014-43e4-bcab-a5b5b85ef85b\">@kaushik sharma</a>&nbsp;have tested for&nbsp;<span style=\"font-family:Inter, sans-serif;font-size:11px;\"><b>BLR-0925-PA-0033151 and as discussed with <a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;have check the flow after deploying the PR changes and everthing is working as expected hence marking it as UAT tested&nbsp;</b></span>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>elk bug&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T08:57:34.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T08:57:34.81Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>elk bug Api' are not visible while testing the flow&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T08:57:34.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T08:57:53.947Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>elk bug Api' are not visible while testing the flow&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-10T08:57:34.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-10T08:59:25.923Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12546998,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>elk bug Api' are not visible while testing the flow&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-15T18:56:01.76Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-09-15T18:56:01.76Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.History": "<div>Journey is working as expected&nbsp; </div><div><p style=\"box-sizing:border-box;margin:0px 0px 4px;text-shadow:none;font-size:11px;font-family:Inter, sans-serif;font-weight:500;\">BLR-0925-PA-0025360 </p><span style=\"box-sizing:border-box;margin:0px 0px 0px 5px;padding:2px 10px;text-shadow:none;font-family:Roboto, sans-serif;font-size:10px;background:rgb(23, 138, 141);border-radius:20px;display:inline-block;\"><br></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 9C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 19
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>elk bug Api' are not visible while testing the flow&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-15T18:56:01.76Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-09-17T01:44:21.52Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>elk bug Api' are not visible while testing the flow&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-09-15T18:56:01.76Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-10-08T00:51:29.65Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Pre Prod Tested",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Disabled the Override Insurance Config button if authorizationNo is not yet generated, or if getAuthorizationDetails API fails, preventing Bad Requests with empty authorizationNo in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>elk bug Api' are not visible while testing the flow&nbsp; </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-09-03T09:09:54.797Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-10-09T05:22:58.653Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-10-09T05:22:58.653Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>The authorizationNumber is missing while calling&nbsp;<a href=\"[internal-url]\" rel=noreferrer style=\"box-sizing:border-box;border:none;margin:0px;color:rgb(0, 113, 194);font-weight:500;text-align:left;font-family:Inter, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\"><div style=\"box-sizing:border-box;margin:0px 0px 0px 8px;border:none;vertical-align:middle;display:inline-block;\">AuthorizationController#saveInsuranceConfigOverrideDetails </div></a> </div><div><br> </div><div><a href=\"[internal-url]\">[internal-url]</a><br> </div><div><br> </div><div><br> </div><div>However, authorizationNo is a readonly field on FE received from the getAuthorizationDetails. </div><div>There are certain cases that need to be checked for data/BE issue.&nbsp; </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedBy": {
+     "identity": "person-62ff3c71"
+    },
+    "System.ChangedDate": "2025-10-09T05:22:58.653Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.CreatedDate": "2025-08-08T06:47:22.74Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 10C",
+    "System.Reason": "Moved out of state Pre Prod Tested",
+    "System.State": "Closed",
+    "System.Tags": "elk-errors-v4; V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PreAuth][4xx] - Authorization Number Mismatch - AuthorizationController#saveInsuranceConfigOverrideDetails",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 31612,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 22
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-15T18:56:01.76Z",
+   "format": "html",
+   "id": 12546998,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-15T18:56:01.76Z",
+   "renderedText": "",
+   "text": "<div>Journey is working as expected&nbsp; </div><div><p style=\"box-sizing:border-box;margin:0px 0px 4px;text-shadow:none;font-size:11px;font-family:Inter, sans-serif;font-weight:500;\">BLR-0925-PA-0025360 </p><span style=\"box-sizing:border-box;margin:0px 0px 0px 5px;padding:2px 10px;text-shadow:none;font-family:Roboto, sans-serif;font-size:10px;background:rgb(23, 138, 141);border-radius:20px;display:inline-block;\"><br></span><br> </div>",
+   "version": 1,
+   "workItemId": 31612
+  },
+  {
+   "createdBy": {
+    "identity": "person-62ff3c71"
+   },
+   "createdDate": "2025-09-10T08:57:22.52Z",
+   "format": "html",
+   "id": 12534487,
+   "mentions": [
+    {
+     "artifactId": "44b67d89-21d4-6001-b183-2069424d721a",
+     "artifactType": "Person",
+     "commentId": 12534487,
+     "targetId": "44b67d89-21d4-6001-b183-2069424d721a"
+    },
+    {
+     "artifactId": "e1bee644-7413-420e-ae2d-c3a6b13e1e4f",
+     "artifactType": "Person",
+     "commentId": 12534487,
+     "targetId": "e1bee644-7413-420e-ae2d-c3a6b13e1e4f"
+    },
+    {
+     "artifactId": "4dc4b623-e96f-499f-8623-a370cbfa80f9",
+     "artifactType": "Person",
+     "commentId": 12534487,
+     "targetId": "4dc4b623-e96f-499f-8623-a370cbfa80f9"
+    },
+    {
+     "artifactId": "90a778ad-9f83-44c9-a2ab-c88b9a8a3a81",
+     "artifactType": "Person",
+     "commentId": 12534487,
+     "targetId": "90a778ad-9f83-44c9-a2ab-c88b9a8a3a81"
+    },
+    {
+     "artifactId": "b2b90121-e014-43e4-bcab-a5b5b85ef85b",
+     "artifactType": "Person",
+     "commentId": 12534487,
+     "targetId": "b2b90121-e014-43e4-bcab-a5b5b85ef85b"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-62ff3c71"
+   },
+   "modifiedDate": "2025-09-10T08:57:22.52Z",
+   "renderedText": "",
+   "text": "<a href=\"#\" data-vss-mention=\"version:2.0,44b67d89-21d4-6001-b183-2069424d721a\">@poornachandra.reddy</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,90a778ad-9f83-44c9-a2ab-c88b9a8a3a81\">@sameer sawakare</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,b2b90121-e014-43e4-bcab-a5b5b85ef85b\">@kaushik sharma</a>&nbsp;have tested for&nbsp;<span style=\"font-family:Inter, sans-serif;font-size:11px;\"><b>BLR-0925-PA-0033151 and as discussed with <a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;have check the flow after deploying the PR changes and everthing is working as expected hence marking it as UAT tested&nbsp;</b></span>",
+   "version": 1,
+   "workItemId": 31612
+  },
+  {
+   "createdBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "createdDate": "2025-09-03T05:41:23.08Z",
+   "format": "html",
+   "id": 12516562,
+   "mentions": [
+    {
+     "artifactId": "e1bee644-7413-420e-ae2d-c3a6b13e1e4f",
+     "artifactType": "Person",
+     "commentId": 12516562,
+     "targetId": "e1bee644-7413-420e-ae2d-c3a6b13e1e4f"
+    },
+    {
+     "artifactId": "4a831782-9435-459e-ac0f-d1a2da06ed4d",
+     "artifactType": "Person",
+     "commentId": 12516562,
+     "targetId": "4a831782-9435-459e-ac0f-d1a2da06ed4d"
+    },
+    {
+     "artifactId": "4dc4b623-e96f-499f-8623-a370cbfa80f9",
+     "artifactType": "Person",
+     "commentId": 12516562,
+     "targetId": "4dc4b623-e96f-499f-8623-a370cbfa80f9"
+    },
+    {
+     "artifactId": "90a778ad-9f83-44c9-a2ab-c88b9a8a3a81",
+     "artifactType": "Person",
+     "commentId": 12516562,
+     "targetId": "90a778ad-9f83-44c9-a2ab-c88b9a8a3a81"
+    },
+    {
+     "artifactId": "b2b90121-e014-43e4-bcab-a5b5b85ef85b",
+     "artifactType": "Person",
+     "commentId": 12516562,
+     "targetId": "b2b90121-e014-43e4-bcab-a5b5b85ef85b"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "modifiedDate": "2025-09-03T05:41:23.08Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,90a778ad-9f83-44c9-a2ab-c88b9a8a3a81\">@sameer sawakare</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,b2b90121-e014-43e4-bcab-a5b5b85ef85b\">@kaushik sharma</a>&nbsp;with out authorization number you should not call API, please check&nbsp; </div>",
+   "version": 1,
+   "workItemId": 31612
+  },
+  {
+   "createdBy": {
+    "identity": "person-f359358b"
+   },
+   "createdDate": "2025-08-29T08:56:58.643Z",
+   "format": "html",
+   "id": 12508035,
+   "mentions": [
+    {
+     "artifactId": "4a831782-9435-459e-ac0f-d1a2da06ed4d",
+     "artifactType": "Person",
+     "commentId": 12508035,
+     "targetId": "4a831782-9435-459e-ac0f-d1a2da06ed4d"
+    },
+    {
+     "artifactId": "4dc4b623-e96f-499f-8623-a370cbfa80f9",
+     "artifactType": "Person",
+     "commentId": 12508035,
+     "targetId": "4dc4b623-e96f-499f-8623-a370cbfa80f9"
+    },
+    {
+     "artifactId": "44b67d89-21d4-6001-b183-2069424d721a",
+     "artifactType": "Person",
+     "commentId": 12508035,
+     "targetId": "44b67d89-21d4-6001-b183-2069424d721a"
+    },
+    {
+     "artifactId": "90a778ad-9f83-44c9-a2ab-c88b9a8a3a81",
+     "artifactType": "Person",
+     "commentId": 12508035,
+     "targetId": "90a778ad-9f83-44c9-a2ab-c88b9a8a3a81"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-f359358b"
+   },
+   "modifiedDate": "2025-08-29T08:56:58.643Z",
+   "renderedText": "",
+   "text": "<p><a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a> <a href=\"#\" data-vss-mention=\"version:2.0,4dc4b623-e96f-499f-8623-a370cbfa80f9\">@Om kshirsagar</a> <a href=\"#\" data-vss-mention=\"version:2.0,44b67d89-21d4-6001-b183-2069424d721a\">@poornachandra.reddy</a> , </p>\n<p>Pls confirm, should we disable the button or something when authorization number is not present? </p>\n<p>Cc <a href=\"#\" data-vss-mention=\"version:2.0,90a778ad-9f83-44c9-a2ab-c88b9a8a3a81\">@sameer sawakare</a> </p>",
+   "version": 1,
+   "workItemId": 31612
+  },
+  {
+   "createdBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "createdDate": "2025-08-29T07:12:07.477Z",
+   "format": "html",
+   "id": 12507752,
+   "mentions": [
+    {
+     "artifactId": "e1bee644-7413-420e-ae2d-c3a6b13e1e4f",
+     "artifactType": "Person",
+     "commentId": 12507752,
+     "targetId": "e1bee644-7413-420e-ae2d-c3a6b13e1e4f"
+    },
+    {
+     "artifactId": "4a831782-9435-459e-ac0f-d1a2da06ed4d",
+     "artifactType": "Person",
+     "commentId": 12507752,
+     "targetId": "4a831782-9435-459e-ac0f-d1a2da06ed4d"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-ddb0eaf8"
+   },
+   "modifiedDate": "2025-08-29T07:12:27.107Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;until and unless user go through the joureny of preauth and save on authorization tab authorisation number is not generated ... as confirm with <a href=\"#\" data-vss-mention=\"version:2.0,4a831782-9435-459e-ac0f-d1a2da06ed4d\">@snehal parkor</a> </div>",
+   "version": 2,
+   "workItemId": 31612
+  }
+ ],
+ "fetched_at": "2026-12-04T18:04:43.406Z"
+}

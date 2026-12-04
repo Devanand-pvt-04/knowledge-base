@@ -1,0 +1,1064 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+   "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-04T05:37:48.847Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T05:37:48.847Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-1eac4ce3"
+   },
+   "System.AuthorizedDate": "2026-08-04T19:35:38.92Z",
+   "System.ChangedBy": {
+    "identity": "person-1eac4ce3"
+   },
+   "System.ChangedDate": "2026-08-04T19:35:38.92Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+   "System.Id": 77539,
+   "System.IterationId": 426,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 277194781,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 18,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "qa-team; ToBeReleased",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+   "System.Watermark": 867388,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 77539,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-07-21T12:44:14.873Z",
+     "id": 19037486,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-07-21T12:44:14.873Z",
+     "resourceModifiedDate": "2026-07-21T12:44:14.873Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-07-21T11:59:38.293Z",
+     "id": 19037187,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-07-21T11:59:38.293Z",
+     "resourceModifiedDate": "2026-07-21T11:59:38.293Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-07-21T12:19:57.813Z",
+     "id": 19037312,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-07-21T12:19:57.813Z",
+     "resourceModifiedDate": "2026-07-21T12:19:57.813Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-07-21T11:31:40.443Z",
+     "id": 19036951,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-07-21T11:31:40.443Z",
+     "resourceModifiedDate": "2026-07-21T11:31:40.443Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-07-21T12:20:09.203Z",
+     "id": 19037313,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-07-21T12:20:09.203Z",
+     "resourceModifiedDate": "2026-07-21T12:20:09.203Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 18
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13186620,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T07:39:53.137Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-07-21T07:39:53.137Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,64401cc2-1ffa-6e6d-a5e2-00a3c9025b86\">@Shubham Jangir</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,f096c61f-6919-442e-9acf-5e3e5de476db\">@ashish chaurasiya</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,b204c338-0c89-6c00-aaa8-b8185df8c7ab\">@Harshavardhan Reddy</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,fb71e2b1-a2b5-643e-9839-91b9349083f0\">@manjunath.bm</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,44b67d89-21d4-6001-b183-2069424d721a\">@Siripireddy Poornachandra Reddy AM BLR Vidal Health TPA</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head Approved amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T07:39:53.137Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-07-21T07:40:22.553Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T07:39:53.137Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-07-21T09:37:19.963Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T07:39:53.137Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-21T10:24:03.867Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T07:39:53.137Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-21T11:28:43.79Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-21T11:30:28.68Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-21T11:31:40.443Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-21T11:58:45.863Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-21T11:58:54.31Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-21T11:59:38.293Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-21T12:19:57.813Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-07-21T12:20:09.203Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-21T12:44:14.873Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13187963,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-21T12:47:21.25Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Added recordig for Fix </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13188043,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-21T13:19:43.573Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13188043,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-07-21T11:58:45.863Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-07-21T13:20:33.137Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.History": "<div>Prod--</div><div><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">GUR-0726-PA-0113863 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><img src=\"[internal-url]\" alt=Image><br></div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-04T05:37:48.847Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T05:37:48.847Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-04T05:37:48.847Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed tariff calculations </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The scenario of validating the API payload for the first-time Account Head creation with a modified Allowed Amount was not covered during testing. Test cases will be enhanced to include API request validation for initial save and edit scenarios.<br> </div>",
+    "Custom.RFTDate": "2026-07-21T11:29:39.36Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-07-21T11:30:28.68Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-04T05:37:48.847Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-04T05:37:48.847Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><p><span>In </span><strong><span>V4 Preauth → Tariff</span></strong><span>, while adding </span><strong><span>Account Heads</span></strong><span> for the first time, doctors enter the </span><strong><span>Requested Amount</span></strong><span> (e.g., </span><strong><span>150000</span></strong><span>) and then modify the </span><strong><span>Allowed Amount</span></strong><span> to </span><strong><span>75000</span></strong><span>.</span> </p><p><span>However, the FE is incorrectly calling the API by sending the </span><strong><span>Allowed Amount as 0</span></strong><span>. As a result, the Allowed Amount is being calculated and saved as </span><strong><span>142500</span></strong><span> instead of the value entered by the doctor.</span> </p><p><span>If the doctor edits the same Account Head and changes the Allowed Amount to </span><strong><span>75000</span></strong><span>, the save operation works correctly.</span> </p><p><span>This issue is impacting all doctors on the floor, as they are facing the same problem while processing cases.</span> </p><p><span>Kindly investigate the FE API request and fix this issue on priority so that the correct Allowed Amount entered by the doctor is passed to the Backend during the initial save.</span> </p> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eac4ce3"
+    },
+    "System.ChangedDate": "2026-08-04T19:35:38.92Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.CreatedDate": "2026-07-21T07:39:53.137Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "qa-team; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "V4 Preauth Tariff Account Head allowed amount Issue",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 77539,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-07-21T13:19:43.573Z",
+   "format": "html",
+   "id": 13188043,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-07-21T13:20:33.137Z",
+   "renderedText": "",
+   "text": "<div>Prod--</div><div><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">GUR-0726-PA-0113863 </p><span style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);border-radius:9999px;background-color:rgb(23, 138, 141);padding:0.25rem 0.5rem;font-size:0.6325rem;font-family:Roboto;color:rgb(255, 255, 255);\"></span><br> </div><div><img src=\"[internal-url]\" alt=Image><br></div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 2,
+   "workItemId": 77539
+  },
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-07-21T12:47:21.25Z",
+   "format": "html",
+   "id": 13187963,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-07-21T12:47:21.25Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div>Added recordig for Fix </div>",
+   "version": 1,
+   "workItemId": 77539
+  },
+  {
+   "createdBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "createdDate": "2026-07-21T07:39:53.137Z",
+   "format": "html",
+   "id": 13186620,
+   "mentions": [
+    {
+     "artifactId": "64401cc2-1ffa-6e6d-a5e2-00a3c9025b86",
+     "artifactType": "Person",
+     "commentId": 13186620,
+     "targetId": "64401cc2-1ffa-6e6d-a5e2-00a3c9025b86"
+    },
+    {
+     "artifactId": "f096c61f-6919-442e-9acf-5e3e5de476db",
+     "artifactType": "Person",
+     "commentId": 13186620,
+     "targetId": "f096c61f-6919-442e-9acf-5e3e5de476db"
+    },
+    {
+     "artifactId": "b204c338-0c89-6c00-aaa8-b8185df8c7ab",
+     "artifactType": "Person",
+     "commentId": 13186620,
+     "targetId": "b204c338-0c89-6c00-aaa8-b8185df8c7ab"
+    },
+    {
+     "artifactId": "fb71e2b1-a2b5-643e-9839-91b9349083f0",
+     "artifactType": "Person",
+     "commentId": 13186620,
+     "targetId": "fb71e2b1-a2b5-643e-9839-91b9349083f0"
+    },
+    {
+     "artifactId": "44b67d89-21d4-6001-b183-2069424d721a",
+     "artifactType": "Person",
+     "commentId": 13186620,
+     "targetId": "44b67d89-21d4-6001-b183-2069424d721a"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-c6cf0b68"
+   },
+   "modifiedDate": "2026-07-21T07:39:53.137Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,64401cc2-1ffa-6e6d-a5e2-00a3c9025b86\">@Shubham Jangir</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,f096c61f-6919-442e-9acf-5e3e5de476db\">@ashish chaurasiya</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,b204c338-0c89-6c00-aaa8-b8185df8c7ab\">@Harshavardhan Reddy</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,fb71e2b1-a2b5-643e-9839-91b9349083f0\">@manjunath.bm</a>&nbsp;<a href=\"#\" data-vss-mention=\"version:2.0,44b67d89-21d4-6001-b183-2069424d721a\">@Siripireddy Poornachandra Reddy AM BLR Vidal Health TPA</a> </div>",
+   "version": 1,
+   "workItemId": 77539
+  }
+ ],
+ "fetched_at": "2026-12-04T18:30:54.643Z"
+}

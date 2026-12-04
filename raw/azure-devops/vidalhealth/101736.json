@@ -1,0 +1,737 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Env": "UAT",
+   "Custom.Source": "Backend",
+   "Custom.TestingSource": "Automation",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+   "System.AreaId": 91,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaPath": "Vidal Domestic\\Vings",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedDate": "2026-11-30T12:11:00.113Z",
+   "System.ChangedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.ChangedDate": "2026-11-30T12:11:00.113Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-476716ef"
+   },
+   "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+   "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+   "System.Id": 101736,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings",
+   "System.PersonId": 282436683,
+   "System.Reason": "New",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Duplicate",
+   "System.Tags": "Admin Modernization; KANBAN; qaagent-api-bug; TBDL; vings-backend-uat",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+   "System.Watermark": 1101275,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 101736,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.TCM.ReproSteps": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "vedant.joshi bajajfinservhealth.in mentioned work item #104199 in #101736",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-09T07:48:40.66Z",
+     "id": 19529546,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-09T07:48:40.66Z",
+     "resourceModifiedDate": "2026-11-09T07:48:40.66Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-09T08:07:07.573Z",
+     "id": 19529592,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-09T08:07:07.573Z",
+     "resourceModifiedDate": "2026-11-09T08:07:07.573Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.ChangedDate": "2026-11-09T02:28:19.817Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.ChangedDate": "2026-11-09T07:48:40.66Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-09be1921"
+    },
+    "System.ChangedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.ChangedDate": "2026-11-09T08:07:07.573Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedDate": "2026-11-10T06:03:11.577Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-47e1bdac"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedDate": "2026-11-11T08:47:39.43Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13463456,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedBy": {
+     "identity": "person-47e1bdac"
+    },
+    "System.ChangedDate": "2026-11-16T07:51:06.85Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.History": "<div>Please do assign to the respective spoc of this api <a href=\"#\" data-vss-mention=\"version:2.0,fd522ed7-2714-6c5c-93d5-258b085e3d74\">@Sukhada Kulkarni</a> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-00ce626f"
+    },
+    "System.ChangedDate": "2026-11-16T08:17:24.137Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13493110,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:48.137Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedDate": "2026-11-30T04:46:19.743Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T05:22:47.193Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; qaagent-api-bug; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:45.723Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; qaagent-api-bug; TBDL; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T11:11:59.973Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; KANBAN; qaagent-api-bug; TBDL; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13505314,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T12:10:43.047Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.History": "<div>Duplicate on the bug - <a href=\"[internal-url]\" data-vss-mention=\"version:1.0\">#104199</a>&nbsp;</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization; KANBAN; qaagent-api-bug; TBDL; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Automation",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-09T02:28:19.817Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p><p><b>Steps:</b> GET the cash-benefit-rules template of a product without a revision, then POST cash-benefit-rules/configuration with those rows (Track B ConfigurationApi US 92727 TC_14 / TC_15, admin token as &lt;TOKEN&gt;). </p><p><b>Expected:</b> the template returned by GET can be saved (planSeqId null allowed on a first save, as the procedure handles it). <b>Actual:</b> 400 validation on planSeqId / productSeqId for every row. Task #101239. </p><p>Related: Track B Task #90352. </p>",
+    "System.AreaPath": "Vidal Domestic\\Vings",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T12:11:00.113Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-476716ef"
+    },
+    "System.CreatedDate": "2026-11-09T02:28:19.817Z",
+    "System.Description": "<p><b>Environment:</b> UAT. Found by Track B API automation (Vidal Domestic Automation_API, work item #90352 text only). </p><p><b>Summary:</b> for a product with no cash-benefit revision, GET cash-benefit-rules (PR_CSHBEN_SELECT, selectType NW, domestic-db product_admin_pkg.pck:2575) returns every row with planSeqId NULL and the same productSeqId, and PR_CSHBEN_SAVE expects exactly that (it allocates the id, :2919). But the API's save DTO requires planSeqId @NotNull @Positive (CashBenefitConfigurationSaveRequestDto.java:53-54) and a distinct productSeqId per row (SaveCashBenefitConfigurationService.java:71), so the first configuration of any product is rejected before the procedure runs. </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "Duplicate",
+    "System.Tags": "Admin Modernization; KANBAN; qaagent-api-bug; TBDL; vings-backend-uat",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[vings-backend admin] POST cash-benefit-rules/configuration can never save a product's first configuration - GET returns planSeqId null (PR_CSHBEN_SELECT), the save DTO requires planSeqId @NotNull @Positive",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 101736,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-59ea4157"
+   },
+   "createdDate": "2026-11-30T12:10:43.047Z",
+   "format": "html",
+   "id": 13505314,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-59ea4157"
+   },
+   "modifiedDate": "2026-11-30T12:10:43.047Z",
+   "renderedText": "",
+   "text": "<div>Duplicate on the bug - <a href=\"[internal-url]\" data-vss-mention=\"version:1.0\">#104199</a>&nbsp;</div>",
+   "version": 1,
+   "workItemId": 101736
+  },
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:48.137Z",
+   "format": "html",
+   "id": 13493110,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:48.137Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 101736
+  },
+  {
+   "createdBy": {
+    "identity": "person-47e1bdac"
+   },
+   "createdDate": "2026-11-16T07:51:06.85Z",
+   "format": "html",
+   "id": 13463456,
+   "mentions": [
+    {
+     "artifactId": "fd522ed7-2714-6c5c-93d5-258b085e3d74",
+     "artifactType": "Person",
+     "commentId": 13463456,
+     "targetId": "fd522ed7-2714-6c5c-93d5-258b085e3d74"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-47e1bdac"
+   },
+   "modifiedDate": "2026-11-16T07:51:06.85Z",
+   "renderedText": "",
+   "text": "<div>Please do assign to the respective spoc of this api <a href=\"#\" data-vss-mention=\"version:2.0,fd522ed7-2714-6c5c-93d5-258b085e3d74\">@Sukhada Kulkarni</a> </div>",
+   "version": 1,
+   "workItemId": 101736
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:45.851Z"
+}

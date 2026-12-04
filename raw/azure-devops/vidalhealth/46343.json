@@ -1,0 +1,510 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Reset lscs fields upon reason change</span><br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "Validated and closing this.&nbsp;<br>If user change maternity to ailment then LSCS rule will not execute.&nbsp;<br>Preauth No :&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;\">BLR-1125-PA-0050752</span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\"><br> </p><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\"><br> </p><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br><br>",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2025-12-10T04:29:39.683Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-922504ee"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2025-12-10T06:27:19.42Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2025-12-10T06:27:19.42Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay LSCS Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-922504ee"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-5a670859"
+   },
+   "System.AuthorizedDate": "2026-01-13T17:39:27.853Z",
+   "System.ChangedBy": {
+    "identity": "person-5a670859"
+   },
+   "System.ChangedDate": "2026-01-13T17:39:27.853Z",
+   "System.CommentCount": 0,
+   "System.CreatedBy": {
+    "identity": "person-922504ee"
+   },
+   "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+   "System.Id": 46343,
+   "System.IterationId": 297,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "25 Sprint 12C",
+   "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 36345,
+   "System.PersonId": 277760982,
+   "System.Reason": "Moved out of state RFT",
+   "System.Rev": 9,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+   "System.Watermark": 517524,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 46343,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2025-12-10T04:32:12.93Z",
+     "id": 18141819,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2025-12-10T04:32:12.93Z",
+     "resourceModifiedDate": "2025-12-10T04:32:12.93Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-01-13T17:39:27.853Z",
+     "id": 18265320,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-01-13T17:39:27.853Z",
+     "resourceModifiedDate": "2026-01-13T17:39:27.853Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 9
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-09T10:52:55.937Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedDate": "2025-12-09T10:52:55.937Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-09T10:52:55.937Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedDate": "2025-12-09T11:23:58.62Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-09T10:52:55.937Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2025-12-10T01:47:50.113Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-12-10T04:29:39.683Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-10T04:29:39.683Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-12-10T04:29:39.683Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Approved",
+    "System.State": "Active",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Reset lscs fields upon reason change</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-12-10T04:29:39.683Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-10T04:31:40.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-12-10T04:31:40.063Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Reset lscs fields upon reason change</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-12-10T04:29:39.683Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-10T04:31:40.063Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2025-12-10T04:32:12.93Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Reset lscs fields upon reason change</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "Validated and closing this.&nbsp;<br>If user change maternity to ailment then LSCS rule will not execute.&nbsp;<br>Preauth No :&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;\">BLR-1125-PA-0050752</span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\"><br> </p><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\"><br> </p><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br><br>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-12-10T04:29:39.683Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-922504ee"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-12-10T06:27:19.42Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-10T06:27:19.42Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedDate": "2025-12-10T06:27:19.42Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Reset lscs fields upon reason change</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "Validated and closing this.&nbsp;<br>If user change maternity to ailment then LSCS rule will not execute.&nbsp;<br>Preauth No :&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;\">BLR-1125-PA-0050752</span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\"><br> </p><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\"><br> </p><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br><br>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-12-10T04:29:39.683Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-922504ee"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-12-10T06:27:19.42Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-10T06:27:19.42Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay LSCS Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedDate": "2025-12-10T06:37:18.583Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-family:&quot;Segoe UI&quot;, -apple-system, &quot;system-ui&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;\">Reset lscs fields upon reason change</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "Validated and closing this.&nbsp;<br>If user change maternity to ailment then LSCS rule will not execute.&nbsp;<br>Preauth No :&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;\">BLR-1125-PA-0050752</span><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\"><br> </p><p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\"><br> </p><img src=\"[internal-url]\" alt=Image><br><img src=\"[internal-url]\" alt=Image><br><br>",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2025-12-10T04:29:39.683Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-922504ee"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2025-12-10T06:27:19.42Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2025-12-10T06:27:19.42Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Steps to recreate: </div><div><ol><li>Created a preauth for maternity and executed the Rule.&nbsp; </li><li>After that changed&nbsp;<span style=\"color:rgb(24, 26, 26);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">Reason for hospitalization</span><span style=\"border:0px solid rgb(208, 225, 225);color:rgb(239, 68, 68);font-family:Roboto;font-size:11.32px;background-color:rgb(250, 250, 250);\">*</span> Maternity to Ailment. </li><li>Then Maternity Copay rules are executing in the Rule Data page. </li> </ol><div>Expected Result : Copay LSCS rule should not execute </div> </div><div><br> </div><div>Actual Result : Copay LSCS Rule is executing </div><div><br> </div><div>Preauth No :&nbsp;<p style=\"box-sizing:border-box;border:0px solid rgb(208, 225, 225);margin:0.5rem 0px 0px;font-family:Roboto;font-size:11.32px;color:rgb(31, 41, 55);\">BLR-1125-PA-0051039 </p> </div><div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-922504ee"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5a670859"
+    },
+    "System.ChangedDate": "2026-01-13T17:39:27.853Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-922504ee"
+    },
+    "System.CreatedDate": "2025-12-09T10:52:55.937Z",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 12C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "Closed",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Preauth - Changed 'Reason for hospitalization*':  'Maternity' to 'Ailment' and Executing LSCS Copay Rule",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 46343,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  }
+ ],
+ "comments": [],
+ "fetched_at": "2026-12-04T18:10:13.973Z"
+}

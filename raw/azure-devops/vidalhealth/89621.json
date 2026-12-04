@@ -1,0 +1,246 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "No",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<li><span></span> </li><p><span>Optimize the following APIs to return the updated data required by the UI, eliminating redundant refetch API calls:</span> </p><ul><li><strong><span>Medical</span></strong><ul><li><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code><span> → Return </span><strong><span>updated ICD PCS list</span></strong> </li> </ul> </li><li><strong><span>Support Doc</span></strong><ul><li><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code><span> → Return </span><strong><span>updated Internal Shortfall list</span></strong> </li> </ul> </li> </ul><p><span>The frontend should consume the returned data directly and remove the corresponding redundant refetch calls.</span> </p><li><span></span> </li>",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-16T05:02:08.84Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "subject"
+   },
+   "System.AuthorizedAs": {
+    "identity": "subject"
+   },
+   "System.AuthorizedDate": "2026-09-16T05:04:08.387Z",
+   "System.ChangedBy": {
+    "identity": "subject"
+   },
+   "System.ChangedDate": "2026-09-16T05:04:08.387Z",
+   "System.CommentCount": 0,
+   "System.CreatedBy": {
+    "identity": "subject"
+   },
+   "System.CreatedDate": "2026-09-16T05:02:08.84Z",
+   "System.Description": "<div style=\"margin-top:14px;margin-bottom:14px;\"><div style=\"margin-top:14px;margin-bottom:14px;\"><p><span>Update the following APIs to return the required updated data, eliminating the corresponding GET/refetch calls:</span> </p><table><tbody><tr><th><span>Module</span></th><th><span>API</span></th><th><span>Response Data</span></th><th><span>GET / Refetch Eliminated</span></th></tr><tr><td><br> </td><td> </td><td> </td><td><br> </td></tr><tr><td><strong><span>Medical</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code> </td><td><strong><span>Updated ICD PCS List</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/View</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code> </td><td><strong><span>Updated Internal Shortfall List</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/getInternalShortfall</span></code> </td></tr></tbody></table><br> </div> </div>",
+   "System.Id": 89621,
+   "System.IterationId": 22,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "Tech Backlog",
+   "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 66342,
+   "System.PersonId": 282380669,
+   "System.Reason": "New",
+   "System.Rev": 4,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "New",
+   "System.Tags": "V4 Preauth",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[V4 Pre Auth][FE] - Reduce Frontend API Calls by removing Unneccessary Refetches (Part 3)",
+   "System.Watermark": 941372,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 89621,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "comment": "Devanand K mentioned work item #89621 in #89625",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   }
+  ],
+  "rev": 4
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<li><span></span> </li><p><span>Optimize the following APIs to return the updated data required by the UI, eliminating redundant refetch API calls:</span> </p><ul><li><strong><span>Medical</span></strong><ul><li><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code><span> → Return </span><strong><span>updated ICD PCS list</span></strong> </li> </ul> </li><li><strong><span>Support Doc</span></strong><ul><li><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code><span> → Return </span><strong><span>updated Internal Shortfall list</span></strong> </li> </ul> </li> </ul><p><span>The frontend should consume the returned data directly and remove the corresponding redundant refetch calls.</span> </p><li><span></span> </li>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-16T05:02:08.84Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic Release",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-16T05:02:08.84Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-16T05:02:08.84Z",
+    "System.Description": "<div style=\"margin-top:14px;margin-bottom:14px;\"><div style=\"margin-top:14px;margin-bottom:14px;\"><p><span>Update the following APIs to return the required updated data, eliminating the corresponding GET/refetch calls:</span> </p><table><tbody><tr><th><span>Module</span></th><th><span>API</span></th><th><span>Response Data</span></th><th><span>GET / Refetch Eliminated</span></th></tr><tr><td><br> </td><td> </td><td> </td><td><br> </td></tr><tr><td><strong><span>Medical</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code> </td><td><strong><span>Updated ICD PCS List</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/View</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code> </td><td><strong><span>Updated Internal Shortfall List</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/getInternalShortfall</span></code> </td></tr></tbody></table><br> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Pre Auth][FE] - Reduce Frontend API Calls by removing Unneccessary Refetches (Part 3)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 89621,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<li><span></span> </li><p><span>Optimize the following APIs to return the updated data required by the UI, eliminating redundant refetch API calls:</span> </p><ul><li><strong><span>Medical</span></strong><ul><li><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code><span> → Return </span><strong><span>updated ICD PCS list</span></strong> </li> </ul> </li><li><strong><span>Support Doc</span></strong><ul><li><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code><span> → Return </span><strong><span>updated Internal Shortfall list</span></strong> </li> </ul> </li> </ul><p><span>The frontend should consume the returned data directly and remove the corresponding redundant refetch calls.</span> </p><li><span></span> </li>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-16T05:02:08.84Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic Release",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-16T05:02:18.283Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-16T05:02:08.84Z",
+    "System.Description": "<div style=\"margin-top:14px;margin-bottom:14px;\"><div style=\"margin-top:14px;margin-bottom:14px;\"><p><span>Update the following APIs to return the required updated data, eliminating the corresponding GET/refetch calls:</span> </p><table><tbody><tr><th><span>Module</span></th><th><span>API</span></th><th><span>Response Data</span></th><th><span>GET / Refetch Eliminated</span></th></tr><tr><td><br> </td><td> </td><td> </td><td><br> </td></tr><tr><td><strong><span>Medical</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code> </td><td><strong><span>Updated ICD PCS List</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/View</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code> </td><td><strong><span>Updated Internal Shortfall List</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/getInternalShortfall</span></code> </td></tr></tbody></table><br> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Pre Auth][FE] - Reduce Frontend API Calls by removing Unneccessary Refetches (Part 3)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 89621,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<li><span></span> </li><p><span>Optimize the following APIs to return the updated data required by the UI, eliminating redundant refetch API calls:</span> </p><ul><li><strong><span>Medical</span></strong><ul><li><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code><span> → Return </span><strong><span>updated ICD PCS list</span></strong> </li> </ul> </li><li><strong><span>Support Doc</span></strong><ul><li><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code><span> → Return </span><strong><span>updated Internal Shortfall list</span></strong> </li> </ul> </li> </ul><p><span>The frontend should consume the returned data directly and remove the corresponding redundant refetch calls.</span> </p><li><span></span> </li>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-16T05:02:08.84Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic Release",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-16T05:02:31.75Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-16T05:02:08.84Z",
+    "System.Description": "<div style=\"margin-top:14px;margin-bottom:14px;\"><div style=\"margin-top:14px;margin-bottom:14px;\"><p><span>Update the following APIs to return the required updated data, eliminating the corresponding GET/refetch calls:</span> </p><table><tbody><tr><th><span>Module</span></th><th><span>API</span></th><th><span>Response Data</span></th><th><span>GET / Refetch Eliminated</span></th></tr><tr><td><br> </td><td> </td><td> </td><td><br> </td></tr><tr><td><strong><span>Medical</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code> </td><td><strong><span>Updated ICD PCS List</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/View</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code> </td><td><strong><span>Updated Internal Shortfall List</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/getInternalShortfall</span></code> </td></tr></tbody></table><br> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Pre Auth][FE] - Reduce Frontend API Calls by removing Unneccessary Refetches (Part 3)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 89621,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<li><span></span> </li><p><span>Optimize the following APIs to return the updated data required by the UI, eliminating redundant refetch API calls:</span> </p><ul><li><strong><span>Medical</span></strong><ul><li><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code><span> → Return </span><strong><span>updated ICD PCS list</span></strong> </li> </ul> </li><li><strong><span>Support Doc</span></strong><ul><li><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code><span> → Return </span><strong><span>Buffer Details</span></strong> </li><li><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code><span> → Return </span><strong><span>updated Internal Shortfall list</span></strong> </li> </ul> </li> </ul><p><span>The frontend should consume the returned data directly and remove the corresponding redundant refetch calls.</span> </p><li><span></span> </li>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-16T05:02:08.84Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-16T05:04:08.387Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-09-16T05:02:08.84Z",
+    "System.Description": "<div style=\"margin-top:14px;margin-bottom:14px;\"><div style=\"margin-top:14px;margin-bottom:14px;\"><p><span>Update the following APIs to return the required updated data, eliminating the corresponding GET/refetch calls:</span> </p><table><tbody><tr><th><span>Module</span></th><th><span>API</span></th><th><span>Response Data</span></th><th><span>GET / Refetch Eliminated</span></th></tr><tr><td><br> </td><td> </td><td> </td><td><br> </td></tr><tr><td><strong><span>Medical</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/DeleteIcdDtls</span></code> </td><td><strong><span>Updated ICD PCS List</span></strong> </td><td><code dir=ltr><span>/Processing/Medical/View</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/v2/SaveBufferDetail</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/DeleteSupportBuffer</span></code> </td><td><strong><span>Buffer Details</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/GetSupportBufferList</span></code> </td></tr><tr><td><strong><span>Support Doc</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/saveInternalShortfall</span></code> </td><td><strong><span>Updated Internal Shortfall List</span></strong> </td><td><code dir=ltr><span>/Processing/SupportDoc/getInternalShortfall</span></code> </td></tr></tbody></table><br> </div> </div>",
+    "System.IterationPath": "Vidal Domestic\\Tech Backlog",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "V4 Preauth",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[V4 Pre Auth][FE] - Reduce Frontend API Calls by removing Unneccessary Refetches (Part 3)",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 89621,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  }
+ ],
+ "comments": [],
+ "fetched_at": "2026-12-04T18:34:22.240Z"
+}

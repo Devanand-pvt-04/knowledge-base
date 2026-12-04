@@ -1,0 +1,793 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:33:58.427Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:33:58.427Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.AuthorizedDate": "2026-08-26T12:01:16.1Z",
+   "System.ChangedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.ChangedDate": "2026-08-26T12:01:16.1Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+   "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+   "System.Id": 82654,
+   "System.IterationId": 427,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8D",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282621650,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 14,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "ADHOC; Released_26_8D; TCNA",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Handle Enigma API Failures and Display Error State",
+   "System.Watermark": 907532,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 82654,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #82654 in #82655",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-18T11:43:31.54Z",
+     "id": 19147181,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-08-18T11:43:31.54Z",
+     "resourceModifiedDate": "2026-08-18T11:43:31.54Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-17T07:15:16.88Z",
+     "id": 19140074,
+     "name": "Loading Enigma details Loader added.mp4",
+     "resourceCreatedDate": "2026-08-17T07:15:09.303Z",
+     "resourceModifiedDate": "2026-08-17T07:15:09.303Z",
+     "resourceSize": 26669889,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-13T09:43:26.307Z",
+     "id": 19128898,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-08-13T09:43:26.307Z",
+     "resourceModifiedDate": "2026-08-13T09:43:26.307Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 14
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T09:34:07.2Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-08-13T09:34:07.2Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-13T09:34:21.213Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-13T09:43:26.307Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-17T04:44:56.84Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-17T04:44:56.84Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-17T07:14:26.56Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-17T07:14:26.56Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-17T07:14:26.56Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-17T07:15:16.88Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-18T06:13:34.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-18T06:13:34.54Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13248225,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-18T06:13:34.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-18T06:14:12.19Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.History": "<div>UAT Tested Added Recording for these. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-18T06:13:34.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-18T11:43:31.54Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-18T06:13:34.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-21T04:53:27.973Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-18T06:13:34.54Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-24T05:02:59.593Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; TCNA; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:33:58.427Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:33:58.427Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-26T05:33:58.427Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; TCNA; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:33:58.427Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:33:58.427Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T11:59:58.563Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; Released_26_8D; TCNA; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><span>Enigma API failure is detected<br></span><div>When the Enigma URL API fails due to a network error, HTTP error, or unavailable response, the query must be treated as failed.<br> </div><div>React Query should report:<br> </div><div>isError: true<br> </div><div>status: error<br> </div><div>Invalid Enigma response is handled<br> </div><div>If the Enigma API resolves successfully but does not return a valid copiletUrl, the query should be treated as an error.<br> </div><div>The iframe must not be rendered when copiletUrl is unavailable.<br> </div><div>Error state is displayed<br> </div><div>When the Enigma query fails, the Enigma sheet should display the existing &quot;Unable to load Enigma&quot; error state.<br> </div><div>The loading indicator should no longer be displayed once the request has failed.<br> </div><div>SSO failure is handled<br> </div><div>If fetching the SSO token fails or returns an invalid response, the combined Enigma query state should also be treated as an error.<br> </div><div>The Enigma iframe should not be rendered without a valid SSO token.<br> </div><div>Successful flow remains unchanged<br> </div><div>When both the Enigma URL and SSO token are successfully retrieved, the iframe should load as it does currently.<br> </div><div>Existing GA events for Enigma open/close should continue to work.<br> </div><div>No regression to shared error handling<br> </div><div>The change should not unintentionally alter the behavior of other APIs using the shared apiErrorHandler, unless the error-handling behavior is explicitly intended to be changed globally.<br> </div><div>Retry remains possible<br> </div><span>After a failed request, reopening/retrying Enigma should allow the API requests to execute again and display the iframe when the APIs subsequently succeed.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-13T09:34:21.213Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:33:58.427Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:33:58.427Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T12:01:16.1Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.CreatedDate": "2026-08-13T09:34:07.2Z",
+    "System.Description": "<div><span>Update the Enigma integration to correctly handle failures while fetching the Enigma URL or SSO token.<br></span><div><br> </div><div>Currently, API errors are being caught and returned as null, causing React Query to treat the request as successful (status: success, isError: false) even when the API/network request fails. This prevents the UI from displaying the appropriate Enigma error state.<br> </div><div><br> </div><div>The change should ensure that an invalid or missing Enigma URL response is treated as a query failure, allowing the existing error UI to be displayed to the user.<br> </div><div><br> </div><span></span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; Released_26_8D; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Handle Enigma API Failures and Display Error State",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 82654,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-08-18T06:14:12.19Z",
+   "format": "html",
+   "id": 13248225,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-08-18T06:14:12.19Z",
+   "renderedText": "",
+   "text": "<div>UAT Tested Added Recording for these. </div>",
+   "version": 1,
+   "workItemId": 82654
+  }
+ ],
+ "fetched_at": "2026-12-04T18:32:26.354Z"
+}

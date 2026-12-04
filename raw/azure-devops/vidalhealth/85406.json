@@ -1,0 +1,676 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "No",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-67c6a8cc"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-01T11:09:15.18Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-01T11:09:15.18Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-67c6a8cc"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e73c61f5"
+   },
+   "System.AuthorizedDate": "2026-12-04T11:37:48.52Z",
+   "System.ChangedBy": {
+    "identity": "person-e73c61f5"
+   },
+   "System.ChangedDate": "2026-12-04T11:37:48.52Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "subject"
+   },
+   "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+   "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+   "System.Id": 85406,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282595076,
+   "System.Reason": "Moved out of state CheckedIn",
+   "System.Rev": 11,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "DRN_26sprintSep; TCNA",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+   "System.Watermark": 1113083,
+   "System.WorkItemType": "User Story"
+  },
+  "id": 85406,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Automated Test Case generated by AI",
+     "isLocked": false,
+     "name": "Child"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Forward"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-06T05:18:32.677Z",
+     "id": 19522245,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-06T05:18:32.677Z",
+     "resourceModifiedDate": "2026-11-06T05:18:32.677Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-12-04T11:37:48.52Z",
+     "id": 19648514,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-12-04T11:37:48.52Z",
+     "resourceModifiedDate": "2026-12-04T11:37:48.52Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-31T08:15:34.727Z",
+     "id": 19197943,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-08-31T08:15:34.727Z",
+     "resourceModifiedDate": "2026-08-31T08:15:34.727Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-01T06:07:25.037Z",
+     "id": 19201955,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-09-01T06:07:25.037Z",
+     "resourceModifiedDate": "2026-09-01T06:07:25.037Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 11
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-31T08:14:28.223Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-31T08:14:28.223Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-31T08:15:06.533Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-31T08:15:34.727Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-08-31T08:52:59.153Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-31T09:59:20.683Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-31T09:59:20.683Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-31T09:59:20.683Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-01T06:07:25.037Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13286674,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-31T09:59:20.683Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-01T06:09:41.08Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,eab8d09a-6e63-6f5c-8be6-44c893681d7b\">@Mitali Gandhi</a>&nbsp;You can close this story as the relevant changes have been merged. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state CheckedIn",
+    "System.State": "CheckedIn",
+    "System.Tags": "TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-01T11:09:15.18Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-01T11:09:15.18Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedDate": "2026-09-01T11:09:15.18Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "Closed",
+    "System.Tags": "TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-01T11:09:15.18Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-01T11:09:15.18Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedBy": {
+     "identity": "person-3d0a2667"
+    },
+    "System.ChangedDate": "2026-09-02T11:59:52.417Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "Closed",
+    "System.Tags": "DRN_26sprintSep; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-01T11:09:15.18Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-01T11:09:15.18Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e73c61f5"
+    },
+    "System.ChangedDate": "2026-11-06T05:18:32.677Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "Closed",
+    "System.Tags": "DRN_26sprintSep; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><h2>Module isolation </h2><ul><li><p>Each <code>PermissionSection</code> contains only permissions belonging to its own top-level registry module. </p> </li><li><p>The Administration section contains only paths equal to <code>administration</code> or beginning with <code>administration.</code>. </p> </li><li><p>The Claims section contains only paths equal to <code>claims</code> or beginning with <code>claims.</code>. </p> </li><li><p>The Pre-Authorization section contains only paths equal to <code>pre-authorization</code> or beginning with <code>pre-authorization.</code>. </p> </li><li><p>The Finance section contains only paths equal to <code>finance</code> or beginning with <code>finance.</code>. </p> </li><li><p>Permission chips from Claims, Pre-Authorization, Finance, Dashboard, or any other module must not be rendered under Administration. </p> </li> </ul><h2>Recursive registry traversal </h2><ul><li><p>The permission builder traverses registry nodes recursively at any depth. </p> </li><li><p>Permissions stored on deeply nested nodes are included in the result. </p> </li><li><p>A path such as <code>pre-authorization.processing.search</code> is traversed even though both <code>pre-authorization</code> and <code>pre-authorization.processing</code> have no direct permissions. </p> </li><li><p>Permission keys found through <code>availablePermissions</code> are included in the matrix. </p> </li><li><p>When <code>availablePermissions</code> is unavailable, permission keys are derived from the registry node’s <code>permissions</code> map. </p> </li> </ul><h2>Role-to-registry diffing </h2><ul><li><p>If a permission exists in the registry but is absent in the role payload, it is returned with <code>granted: false</code> and <code>inRegistry: true</code>. </p> </li><li><p>If a permission exists in both the registry and the role payload, the returned <code>granted</code> value matches the role’s stored boolean value. </p> </li><li><p>If a permission exists in the role payload but is not found in the registry, it is included with <code>inRegistry: false</code>. </p> </li><li><p>A valid but empty role permission array still produces permission sections from the registry, with all registry permissions marked <code>granted: false</code>. </p> </li> </ul><h2>Path correctness </h2><ul><li><p>Permission paths use the registry node’s full key directly. </p> </li><li><p>A permission path is generated as: </p> </li> </ul><div><pre><figure><figcaption><span>ts</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>`</span><span>${</span><span>registryNode</span><span>.</span><span>key</span><span>}</span><span>.</span><span>${</span><span>permissionKey</span><span>}</span><span>`</span></span></code></span></figure></pre> </div><ul><li><p>Nested paths must not contain duplicated prefixes. </p> </li><li><p>For example, the following is valid: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.products.search.view</span></span></code></span></figure></pre> </div><ul><li><p>The following is invalid and must not be produced: </p> </li> </ul><div><pre><figure><figcaption><span>text</span><div><button type=button><div><div style=\"opacity:1;transition:opacity 150ms 150ms;\"> </div><div style=\"opacity:0;transition:opacity 150ms;\"> </div> </div></button> </div></figcaption><span style=\"border-radius:3px;display:flex;overflow-x:auto;margin:0px;\"><code style=\"box-sizing:border-box;min-width:100%;\"><span style=\"opacity:1;flex-shrink:0;padding:8px;text-align:right;\"><span>administration.administration.products.administration.products.search.view</span></span></code></span></figure></pre> </div><h2>Disabled-state handling </h2><ul><li><p>A top-level section’s <code>moduleEnabled</code> value reflects the matching root role node’s <code>enabled</code> state. </p> </li><li><p>A permission has <code>moduleDisabled: true</code> when its root module is disabled. </p> </li><li><p>A permission also has <code>moduleDisabled: true</code> when any ancestor node between the root module and the permission-bearing node is disabled. </p> </li><li><p>A disabled nested tab cannot display its permissions as effectively active merely because its parent module is enabled. </p> </li> </ul><h2>UI rendering </h2><ul><li><p><code>PermissionSectionBlock</code> renders only the permissions supplied in <code>section.permissions</code>. </p> </li><li><p>Permission chips render only when <code>section.moduleEnabled</code> is <code>true</code>, following the existing UI behavior. </p> </li><li><p>A disabled section displays the “Module Disabled” state and does not render active permission chips. </p> </li><li><p>The Administration permission count must represent Administration-only permission paths, not the combined count of all registry modules. </p> </li> </ul><h2>Regression checks </h2><ul><li><p><code>Administration.permissions !== Claims.permissions</code>. </p> </li><li><p><code>Administration.permissions !== PreAuthorization.permissions</code>. </p> </li><li><p>No two permission sections reuse the same mutable permission-array reference. </p> </li><li><p>Registry nodes whose key does not match the current root namespace are ignored or reported through a diagnostic warning. </p> </li><li><p>The permission matrix continues to support generic non-registry object payloads through the existing fallback flattener. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-31T08:15:06.533Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-67c6a8cc"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-01T11:09:15.18Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-01T11:09:15.18Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-67c6a8cc"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e73c61f5"
+    },
+    "System.ChangedDate": "2026-12-04T11:37:48.52Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "subject"
+    },
+    "System.CreatedDate": "2026-08-31T08:14:28.223Z",
+    "System.Description": "<div><p>Enhance the role-permission display logic to build permission sections by recursively traversing the privilege registry and matching nodes against the role’s stored permission tree. </p><p>The updated permission matrix must: </p><ul><li><p>Treat each top-level registry node as an isolated permission section. </p> </li><li><p>Recursively traverse arbitrary nested <code>children</code> structures to find permission-bearing nodes. </p> </li><li><p>Resolve role permission values using the registry node’s fully qualified <code>key</code>. </p> </li><li><p>Render registry permissions that are missing from the role as <code>granted: false</code>. </p> </li><li><p>Preserve role permissions that are not present in the registry and mark them as <code>inRegistry: false</code>. </p> </li><li><p>Prevent a section from collecting permissions belonging to another root module. </p> </li><li><p>Preserve module and nested-node disabled state when determining whether permissions are effectively disabled. </p> </li><li><p>Avoid duplicating path segments because registry node keys are already full paths. </p> </li> </ul><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state CheckedIn",
+    "System.State": "Closed",
+    "System.Tags": "DRN_26sprintSep; TCNA",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[User Management][FE] - Enhance Permission Matrix to Display Permissions Preview for Enabled Modules",
+    "System.WorkItemType": "User Story"
+   },
+   "id": 85406,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-09-01T06:09:41.08Z",
+   "format": "html",
+   "id": 13286674,
+   "mentions": [
+    {
+     "artifactId": "eab8d09a-6e63-6f5c-8be6-44c893681d7b",
+     "artifactType": "Person",
+     "commentId": 13286674,
+     "targetId": "eab8d09a-6e63-6f5c-8be6-44c893681d7b"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-09-01T06:09:41.08Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,eab8d09a-6e63-6f5c-8be6-44c893681d7b\">@Mitali Gandhi</a>&nbsp;You can close this story as the relevant changes have been merged. </div>",
+   "version": 1,
+   "workItemId": 85406
+  }
+ ],
+ "fetched_at": "2026-12-04T18:33:28.718Z"
+}

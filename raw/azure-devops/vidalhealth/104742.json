@@ -1,0 +1,977 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 13499387,
+   "version": 1
+  },
+  "fields": {
+   "Custom.Businessowner": {
+    "identity": "person-5de8e13c"
+   },
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.ProdOwner": {
+    "identity": "person-c035bf11"
+   },
+   "Custom.QAOwner": {
+    "identity": "person-894af863"
+   },
+   "Custom.Source": "Backend",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li> </li><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\"><br>Overview</b><span style=\"box-sizing:border-box;\"> To streamline data entry and reduce manual effort across both </span><b style=\"box-sizing:border-box;\">Pre-Authorization</b><span style=\"box-sizing:border-box;\"> and </span><b style=\"box-sizing:border-box;\">Claims</b><span style=\"box-sizing:border-box;\"> workflows,</span><span style=\"box-sizing:border-box;\"> the </span><b style=\"box-sizing:border-box;\">System of Medicine</b><span style=\"box-sizing:border-box;\"> field on the Medical Page will now auto-populate based on the empanelled </span><b style=\"box-sizing:border-box;\">Hospital Type</b><span style=\"box-sizing:border-box;\">,</span><span style=\"box-sizing:border-box;\"> while retaining existing edit permissions and validation rules.</span> </p><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">What’s Changing</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Automated Default Selection:</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> When the hospital is empanelled under the </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> category,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\">.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Non-AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> For all other hospital types,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\">.</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">User Editability Retained:</b><span style=\"box-sizing:border-box;\"> Users can still manually modify the auto-selected value from the dropdown list if required.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Existing Validation Preserved at claims:</b><span style=\"box-sizing:border-box;\"> For </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> hospitals,</span><span style=\"box-sizing:border-box;\"> selecting </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\"> remains restricted and continues to trigger the validation error:</span><span style=\"box-sizing:border-box;\"> </span><i style=\"box-sizing:border-box;\">&quot;System of Medicine cannot be Allopathy for AYUSH hospital.&quot;</i> </p> </li> </ul> </ul><br><li> </li> </ul>",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e1906599"
+   },
+   "System.AuthorizedAs": {
+    "identity": "subject"
+   },
+   "System.AuthorizedDate": "2026-11-27T05:05:33.443Z",
+   "System.ChangedBy": {
+    "identity": "subject"
+   },
+   "System.ChangedDate": "2026-11-27T05:05:33.443Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-3a5e953e"
+   },
+   "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+   "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+   "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,77093951-4da7-6187-8189-d267a2177e2f\">@drashti.dhakar</a>&nbsp;Please remove this story, frontend changes are not required </div>",
+   "System.Id": 104742,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 104566,
+   "System.PersonId": 282380669,
+   "System.Reason": "New",
+   "System.Rev": 13,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "New",
+   "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth-FE",
+   "System.Watermark": 1097100,
+   "System.WorkItemType": "User Story",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+   "WEF_588C6349A4524739B2011B30C2D6B08B_System.ExtensionMarker": false,
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false,
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_System.ExtensionMarker": false
+  },
+  "id": 104742,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Automated Test Case generated by Spec2Test",
+     "isLocked": false,
+     "name": "Test Case"
+    },
+    "rel": "Microsoft.VSTS.TestCase.SharedStepReferencedBy-Forward"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T14:52:26.8Z",
+     "comment": "Solutioning.pdf",
+     "id": 19603743,
+     "name": "Solutioning.pdf",
+     "resourceCreatedDate": "2026-11-25T14:52:26.8Z",
+     "resourceModifiedDate": "2026-11-25T14:52:26.8Z",
+     "resourceSize": 306789,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T14:52:27.363Z",
+     "comment": "Implementation Prompt - Auto-Population of System of Medicine _ Frontend.md",
+     "id": 19603746,
+     "name": "Implementation Prompt - Auto-Population of System of Medicine _ Frontend.md",
+     "resourceCreatedDate": "2026-11-25T14:52:27.363Z",
+     "resourceModifiedDate": "2026-11-25T14:52:27.363Z",
+     "resourceSize": 5993,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T14:52:26.35Z",
+     "comment": "PRD.md",
+     "id": 19603742,
+     "name": "PRD.md",
+     "resourceCreatedDate": "2026-11-25T14:52:26.35Z",
+     "resourceModifiedDate": "2026-11-25T14:52:26.35Z",
+     "resourceSize": 7570,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T14:52:26.167Z",
+     "comment": "PRD.pdf",
+     "id": 19603741,
+     "name": "PRD.pdf",
+     "resourceCreatedDate": "2026-11-25T14:52:26.167Z",
+     "resourceModifiedDate": "2026-11-25T14:52:26.167Z",
+     "resourceSize": 103247,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T14:52:27.173Z",
+     "comment": "Implementation Prompt - Auto-Population of System of Medicine _ Frontend.pdf",
+     "id": 19603745,
+     "name": "Implementation Prompt - Auto-Population of System of Medicine _ Frontend.pdf",
+     "resourceCreatedDate": "2026-11-25T14:52:27.173Z",
+     "resourceModifiedDate": "2026-11-25T14:52:27.173Z",
+     "resourceSize": 92709,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-25T14:52:26.97Z",
+     "comment": "Solutioning.md",
+     "id": 19603744,
+     "name": "Solutioning.md",
+     "resourceCreatedDate": "2026-11-25T14:52:26.97Z",
+     "resourceModifiedDate": "2026-11-25T14:52:26.97Z",
+     "resourceSize": 13925,
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "AttachedFile"
+   }
+  ],
+  "rev": 13
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T14:52:23.737Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto-Population of System of Medicine — Frontend",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T14:52:26.167Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto-Population of System of Medicine — Frontend",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T14:52:26.35Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto-Population of System of Medicine — Frontend",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T14:52:26.8Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto-Population of System of Medicine — Frontend",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T14:52:26.97Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto-Population of System of Medicine — Frontend",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T14:52:27.173Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto-Population of System of Medicine — Frontend",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.ChangedDate": "2026-11-25T14:52:27.363Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto-Population of System of Medicine — Frontend",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li> </li><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\"><br>Overview</b><span style=\"box-sizing:border-box;\"> To streamline data entry and reduce manual effort across both </span><b style=\"box-sizing:border-box;\">Pre-Authorization</b><span style=\"box-sizing:border-box;\"> and </span><b style=\"box-sizing:border-box;\">Claims</b><span style=\"box-sizing:border-box;\"> workflows,</span><span style=\"box-sizing:border-box;\"> the </span><b style=\"box-sizing:border-box;\">System of Medicine</b><span style=\"box-sizing:border-box;\"> field on the Medical Page will now auto-populate based on the empanelled </span><b style=\"box-sizing:border-box;\">Hospital Type</b><span style=\"box-sizing:border-box;\">,</span><span style=\"box-sizing:border-box;\"> while retaining existing edit permissions and validation rules.</span> </p><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">What’s Changing</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Automated Default Selection:</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> When the hospital is empanelled under the </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> category,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\">.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Non-AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> For all other hospital types,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\">.</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">User Editability Retained:</b><span style=\"box-sizing:border-box;\"> Users can still manually modify the auto-selected value from the dropdown list if required.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Existing Validation Preserved at claims:</b><span style=\"box-sizing:border-box;\"> For </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> hospitals,</span><span style=\"box-sizing:border-box;\"> selecting </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\"> remains restricted and continues to trigger the validation error:</span><span style=\"box-sizing:border-box;\"> </span><i style=\"box-sizing:border-box;\">&quot;System of Medicine cannot be Allopathy for AYUSH hospital.&quot;</i> </p> </li> </ul> </ul><br><li> </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T14:55:36.817Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Auto-Population of System of Medicine — Frontend",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-fa2ed6c8"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li> </li><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\"><br>Overview</b><span style=\"box-sizing:border-box;\"> To streamline data entry and reduce manual effort across both </span><b style=\"box-sizing:border-box;\">Pre-Authorization</b><span style=\"box-sizing:border-box;\"> and </span><b style=\"box-sizing:border-box;\">Claims</b><span style=\"box-sizing:border-box;\"> workflows,</span><span style=\"box-sizing:border-box;\"> the </span><b style=\"box-sizing:border-box;\">System of Medicine</b><span style=\"box-sizing:border-box;\"> field on the Medical Page will now auto-populate based on the empanelled </span><b style=\"box-sizing:border-box;\">Hospital Type</b><span style=\"box-sizing:border-box;\">,</span><span style=\"box-sizing:border-box;\"> while retaining existing edit permissions and validation rules.</span> </p><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">What’s Changing</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Automated Default Selection:</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> When the hospital is empanelled under the </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> category,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\">.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Non-AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> For all other hospital types,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\">.</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">User Editability Retained:</b><span style=\"box-sizing:border-box;\"> Users can still manually modify the auto-selected value from the dropdown list if required.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Existing Validation Preserved at claims:</b><span style=\"box-sizing:border-box;\"> For </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> hospitals,</span><span style=\"box-sizing:border-box;\"> selecting </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\"> remains restricted and continues to trigger the validation error:</span><span style=\"box-sizing:border-box;\"> </span><i style=\"box-sizing:border-box;\">&quot;System of Medicine cannot be Allopathy for AYUSH hospital.&quot;</i> </p> </li> </ul> </ul><br><li> </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T14:57:49.863Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li> </li><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\"><br>Overview</b><span style=\"box-sizing:border-box;\"> To streamline data entry and reduce manual effort across both </span><b style=\"box-sizing:border-box;\">Pre-Authorization</b><span style=\"box-sizing:border-box;\"> and </span><b style=\"box-sizing:border-box;\">Claims</b><span style=\"box-sizing:border-box;\"> workflows,</span><span style=\"box-sizing:border-box;\"> the </span><b style=\"box-sizing:border-box;\">System of Medicine</b><span style=\"box-sizing:border-box;\"> field on the Medical Page will now auto-populate based on the empanelled </span><b style=\"box-sizing:border-box;\">Hospital Type</b><span style=\"box-sizing:border-box;\">,</span><span style=\"box-sizing:border-box;\"> while retaining existing edit permissions and validation rules.</span> </p><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">What’s Changing</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Automated Default Selection:</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> When the hospital is empanelled under the </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> category,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\">.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Non-AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> For all other hospital types,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\">.</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">User Editability Retained:</b><span style=\"box-sizing:border-box;\"> Users can still manually modify the auto-selected value from the dropdown list if required.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Existing Validation Preserved at claims:</b><span style=\"box-sizing:border-box;\"> For </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> hospitals,</span><span style=\"box-sizing:border-box;\"> selecting </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\"> remains restricted and continues to trigger the validation error:</span><span style=\"box-sizing:border-box;\"> </span><i style=\"box-sizing:border-box;\">&quot;System of Medicine cannot be Allopathy for AYUSH hospital.&quot;</i> </p> </li> </ul> </ul><br><li> </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T14:58:38.703Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT; DRN-26SprintDec",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "person-e1906599"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li> </li><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\"><br>Overview</b><span style=\"box-sizing:border-box;\"> To streamline data entry and reduce manual effort across both </span><b style=\"box-sizing:border-box;\">Pre-Authorization</b><span style=\"box-sizing:border-box;\"> and </span><b style=\"box-sizing:border-box;\">Claims</b><span style=\"box-sizing:border-box;\"> workflows,</span><span style=\"box-sizing:border-box;\"> the </span><b style=\"box-sizing:border-box;\">System of Medicine</b><span style=\"box-sizing:border-box;\"> field on the Medical Page will now auto-populate based on the empanelled </span><b style=\"box-sizing:border-box;\">Hospital Type</b><span style=\"box-sizing:border-box;\">,</span><span style=\"box-sizing:border-box;\"> while retaining existing edit permissions and validation rules.</span> </p><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">What’s Changing</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Automated Default Selection:</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> When the hospital is empanelled under the </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> category,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\">.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Non-AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> For all other hospital types,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\">.</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">User Editability Retained:</b><span style=\"box-sizing:border-box;\"> Users can still manually modify the auto-selected value from the dropdown list if required.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Existing Validation Preserved at claims:</b><span style=\"box-sizing:border-box;\"> For </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> hospitals,</span><span style=\"box-sizing:border-box;\"> selecting </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\"> remains restricted and continues to trigger the validation error:</span><span style=\"box-sizing:border-box;\"> </span><i style=\"box-sizing:border-box;\">&quot;System of Medicine cannot be Allopathy for AYUSH hospital.&quot;</i> </p> </li> </ul> </ul><br><li> </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 1,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-c6cf0b68"
+    },
+    "System.ChangedDate": "2026-11-25T15:00:38.003Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li> </li><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\"><br>Overview</b><span style=\"box-sizing:border-box;\"> To streamline data entry and reduce manual effort across both </span><b style=\"box-sizing:border-box;\">Pre-Authorization</b><span style=\"box-sizing:border-box;\"> and </span><b style=\"box-sizing:border-box;\">Claims</b><span style=\"box-sizing:border-box;\"> workflows,</span><span style=\"box-sizing:border-box;\"> the </span><b style=\"box-sizing:border-box;\">System of Medicine</b><span style=\"box-sizing:border-box;\"> field on the Medical Page will now auto-populate based on the empanelled </span><b style=\"box-sizing:border-box;\">Hospital Type</b><span style=\"box-sizing:border-box;\">,</span><span style=\"box-sizing:border-box;\"> while retaining existing edit permissions and validation rules.</span> </p><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">What’s Changing</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Automated Default Selection:</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> When the hospital is empanelled under the </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> category,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\">.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Non-AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> For all other hospital types,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\">.</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">User Editability Retained:</b><span style=\"box-sizing:border-box;\"> Users can still manually modify the auto-selected value from the dropdown list if required.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Existing Validation Preserved at claims:</b><span style=\"box-sizing:border-box;\"> For </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> hospitals,</span><span style=\"box-sizing:border-box;\"> selecting </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\"> remains restricted and continues to trigger the validation error:</span><span style=\"box-sizing:border-box;\"> </span><i style=\"box-sizing:border-box;\">&quot;System of Medicine cannot be Allopathy for AYUSH hospital.&quot;</i> </p> </li> </ul> </ul><br><li> </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-9b27c458"
+    },
+    "System.ChangedDate": "2026-11-26T06:55:32.26Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13499387,
+    "version": 1
+   },
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-5de8e13c"
+    },
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-c035bf11"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-894af863"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li> </li><ul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\"><br>Overview</b><span style=\"box-sizing:border-box;\"> To streamline data entry and reduce manual effort across both </span><b style=\"box-sizing:border-box;\">Pre-Authorization</b><span style=\"box-sizing:border-box;\"> and </span><b style=\"box-sizing:border-box;\">Claims</b><span style=\"box-sizing:border-box;\"> workflows,</span><span style=\"box-sizing:border-box;\"> the </span><b style=\"box-sizing:border-box;\">System of Medicine</b><span style=\"box-sizing:border-box;\"> field on the Medical Page will now auto-populate based on the empanelled </span><b style=\"box-sizing:border-box;\">Hospital Type</b><span style=\"box-sizing:border-box;\">,</span><span style=\"box-sizing:border-box;\"> while retaining existing edit permissions and validation rules.</span> </p><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">What’s Changing</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Automated Default Selection:</b> </p><ul dir=ltr style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> When the hospital is empanelled under the </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> category,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\">.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Non-AYUSH Hospitals:</b><span style=\"box-sizing:border-box;\"> For all other hospital types,</span><span style=\"box-sizing:border-box;\"> the </span><i style=\"box-sizing:border-box;\">System of Medicine</i><span style=\"box-sizing:border-box;\"> field automatically defaults to </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\">.</span> </p> </li> </ul> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">User Editability Retained:</b><span style=\"box-sizing:border-box;\"> Users can still manually modify the auto-selected value from the dropdown list if required.</span> </p> </li><li style=\"box-sizing:border-box;\"><p dir=ltr style=\"box-sizing:border-box;\"><b style=\"box-sizing:border-box;\">Existing Validation Preserved at claims:</b><span style=\"box-sizing:border-box;\"> For </span><b style=\"box-sizing:border-box;\">AYUSH</b><span style=\"box-sizing:border-box;\"> hospitals,</span><span style=\"box-sizing:border-box;\"> selecting </span><b style=\"box-sizing:border-box;\">Allopathy</b><span style=\"box-sizing:border-box;\"> remains restricted and continues to trigger the validation error:</span><span style=\"box-sizing:border-box;\"> </span><i style=\"box-sizing:border-box;\">&quot;System of Medicine cannot be Allopathy for AYUSH hospital.&quot;</i> </p> </li> </ul> </ul><br><li> </li> </ul>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-25T14:52:23.737Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e1906599"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-27T05:05:33.443Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-3a5e953e"
+    },
+    "System.CreatedDate": "2026-11-25T14:52:23.737Z",
+    "System.Description": "<p>As a processor, I want the System of Medicine dropdown to be automatically pre-filled when I open the medical page, so that I don't have to select it manually unless I need to override it. </p><ul><li><strong>Acceptance criteria:</strong><ul><li>The Pre-auth medical page component (in <code>apps/pre-auth/src/modules/medical/</code>) reads <code>defaultMedicineSystemTypeID</code> from the medical details response on page load. </li><li>If <code>defaultMedicineSystemTypeID</code> is present and non-null, the <code>medicineSystemTypeID</code> form field is set to that value, pre-selecting the dropdown. </li><li>If <code>defaultMedicineSystemTypeID</code> is null or absent, the dropdown remains blank (no pre-selection). </li><li>The dropdown remains editable — the user can change the value after auto-population. </li><li>The Claims medical page component (in <code>apps/claims/src/lib/modules/processing/medical/</code>) applies the same logic. </li><li>Existing validation (e.g., blocking Allopathy for AYUSH hospitals) is preserved and unchanged. </li> </ul> </li><li><strong>Unit tests:</strong><ul><li>Verify the Pre-auth medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAYS</code>. </li><li>Verify the Pre-auth medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li><li>Verify the Claims medical page pre-selects the dropdown when <code>defaultMedicineSystemTypeID</code> is <code>SAL</code>. </li><li>Verify the Claims medical page leaves the dropdown blank when <code>defaultMedicineSystemTypeID</code> is null. </li> </ul> </li><li><strong>Repo:</strong> Vidal-fe repository </li> </ul><h3>References </h3><p><strong>Refine AI reference chat:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>DocQ AI reference:</strong> <a href=\"[internal-url]\">[internal-url]</a> </p><p><strong>Created by [email]</strong> </p>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,77093951-4da7-6187-8189-d267a2177e2f\">@drashti.dhakar</a>&nbsp;Please remove this story, frontend changes are not required </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ai-cortex; DOMESTIC CHANGE MANAGEMENT",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Feature 104566 - Auto-Population of System of Medicine on Medical Page based on Hospital Type-Preauth-FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 104742,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 13
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-11-27T05:05:33.443Z",
+   "format": "html",
+   "id": 13499387,
+   "mentions": [
+    {
+     "artifactId": "77093951-4da7-6187-8189-d267a2177e2f",
+     "artifactType": "Person",
+     "commentId": 13499387,
+     "targetId": "77093951-4da7-6187-8189-d267a2177e2f"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-11-27T05:05:33.443Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,77093951-4da7-6187-8189-d267a2177e2f\">@drashti.dhakar</a>&nbsp;Please remove this story, frontend changes are not required </div>",
+   "version": 1,
+   "workItemId": 104742
+  }
+ ],
+ "fetched_at": "2026-12-04T18:38:55.916Z"
+}

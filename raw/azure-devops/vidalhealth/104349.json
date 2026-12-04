@@ -1,0 +1,955 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Frontend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>getting the result </div>",
+   "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+   "Custom.Source": "Web",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+   "Microsoft.VSTS.Common.Priority": 0,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T09:25:44.823Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-5923e4d0"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:05:49.56Z",
+   "System.ChangedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.ChangedDate": "2026-11-30T11:05:49.56Z",
+   "System.CommentCount": 5,
+   "System.CreatedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+   "System.Id": 104349,
+   "System.IterationId": 507,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Dec",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282436683,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "UAT Tested",
+   "System.Tags": "Admin Modernization; KANBAN; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+   "System.Watermark": 1101022,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 104349,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-24T08:28:00.567Z",
+     "id": 19593622,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-24T08:28:00.567Z",
+     "resourceModifiedDate": "2026-11-24T08:28:00.567Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-24T08:27:25.8Z",
+     "id": 19593621,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-11-24T08:27:25.8Z",
+     "resourceModifiedDate": "2026-11-24T08:27:25.8Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-26T06:09:00.057Z",
+     "id": 19610123,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-26T06:09:00.057Z",
+     "resourceModifiedDate": "2026-11-26T06:09:00.057Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-11-26T06:08:11.257Z",
+     "id": 19610119,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-11-26T06:08:11.257Z",
+     "resourceModifiedDate": "2026-11-26T06:08:11.257Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T06:52:15.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-24T06:52:15.68Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13487096,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T06:52:15.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-24T06:52:47.383Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 2
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13487098,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T06:52:15.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-f5d81858"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-24T06:52:59.28Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.History": "<span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; -H 'x-calling-source: V4ADMINISTRATION'</span>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T06:52:15.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-24T06:54:32.703Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T06:52:15.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-24T08:27:25.8Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T06:52:15.68Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-24T08:28:00.567Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-24T08:28:30.25Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T08:50:24.34Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-24T08:50:24.34Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13487657,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T08:50:24.34Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-24T09:24:48.18Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.History": "<div><img src=\"[internal-url]\" alt=Image><br><br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><span>&nbsp; -H 'x-calling-source: V4ADMINISTRATION'</span><br></code></pre><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13487659,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T08:50:24.34Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-24T09:25:27.49Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.History": "<div>This bug is fixed and working as expected hence marking it as UAT Tested&nbsp; </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>getting the result </div>",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T09:25:44.823Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-24T09:25:44.823Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13492425,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>getting the result </div>",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T09:25:44.823Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-11-25T11:21:26.367Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.History": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>getting the result </div>",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T09:25:44.823Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-26T06:08:11.257Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>getting the result </div>",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T09:25:44.823Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-26T06:09:00.057Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>getting the result </div>",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T09:25:44.823Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedDate": "2026-11-30T09:56:28.553Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Frontend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed loading state and added field specific validation messages </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>getting the result </div>",
+    "Custom.RFTDate": "2026-11-24T08:28:05.357Z",
+    "Custom.Source": "Web",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-11-24T08:28:30.25Z",
+    "Microsoft.VSTS.Common.Priority": 0,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-24T09:25:44.823Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span><b>Steps to Reproduce</b><br></span><div>Log in to [internal-url] as an admin user<br> </div><div>Go to Administration → Products → Search<br> </div><div>In Insurance Company, select NEW INDIA ASSURANCE COMPANY LTD<br> </div><div>Leave Product Name blank and keep Status as Any<br> </div><div>Click Search<br> </div><div><br> </div><div><b>Expected Result</b><br> </div><div>The API returns HTTP 200 with a paginated list of products belonging to NEW INDIA ASSURANCE COMPANY LTD, or an empty list if there are none<br> </div><div><br> </div><div><b>Actual Result</b><br> </div><span>The Search button stays in the &quot;Loading...&quot; state with error </span><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-5923e4d0"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:49.56Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-5923e4d0"
+    },
+    "System.CreatedDate": "2026-11-24T06:52:15.68Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Dec",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "Admin Modernization; KANBAN; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "[PRODUCTS] Product Search stays stuck on \"Loading...\" with rows after the API returns an error",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 104349,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "createdDate": "2026-11-25T11:21:26.367Z",
+   "format": "html",
+   "id": 13492425,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "modifiedDate": "2026-11-25T11:21:26.367Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moving to Sprint</span><b style=\"box-sizing:border-box;\"> 26_Sprint_DEC</b><br> </div>",
+   "version": 1,
+   "workItemId": 104349
+  },
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-11-24T09:25:27.49Z",
+   "format": "html",
+   "id": 13487659,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-11-24T09:25:27.49Z",
+   "renderedText": "",
+   "text": "<div>This bug is fixed and working as expected hence marking it as UAT Tested&nbsp; </div>",
+   "version": 1,
+   "workItemId": 104349
+  },
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-11-24T09:24:48.18Z",
+   "format": "html",
+   "id": 13487657,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-11-24T09:24:48.18Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br><br><pre><code><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br></div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br></div><div>&nbsp; -H 'Connection: keep-alive' \\<br></div><div>&nbsp; -H 'Origin: [internal-url]' \\<br></div><div>&nbsp; -H 'Referer: [internal-url]' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br></div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br></div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br></div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br></div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br></div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br></div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br></div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br></div><span>&nbsp; -H 'x-calling-source: V4ADMINISTRATION'</span><br></code></pre><br> </div>",
+   "version": 1,
+   "workItemId": 104349
+  },
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-11-24T06:52:59.28Z",
+   "format": "html",
+   "id": 13487098,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-11-24T06:52:59.28Z",
+   "renderedText": "",
+   "text": "<span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Accept-Language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'Connection: keep-alive' \\<br> </div><div>&nbsp; -H 'Origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Dest: empty' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Mode: cors' \\<br> </div><div>&nbsp; -H 'Sec-Fetch-Site: same-site' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 0869ddab6c4248d98fb5760540a6f682' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;158&quot;, &quot;Not.A/Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;158&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><span>&nbsp; -H 'x-calling-source: V4ADMINISTRATION'</span>",
+   "version": 1,
+   "workItemId": 104349
+  },
+  {
+   "createdBy": {
+    "identity": "person-5923e4d0"
+   },
+   "createdDate": "2026-11-24T06:52:47.383Z",
+   "format": "html",
+   "id": 13487096,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-5923e4d0"
+   },
+   "modifiedDate": "2026-11-24T06:52:47.383Z",
+   "renderedText": "",
+   "text": "<div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 104349
+  }
+ ],
+ "fetched_at": "2026-12-04T18:38:46.117Z"
+}

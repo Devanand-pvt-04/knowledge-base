@@ -1,0 +1,1636 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+   "Custom.Env": "PROD",
+   "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><div style=\"margin-top:13px;margin-bottom:13px;\">Invalid Preauth search scenarios, including alphabetic/irrelevant inputs and empty <code>patSearchType</code> in the API payload, were not covered during testing, resulting in a 500 error.<br><br> </div> </div>",
+   "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:36:07.313Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:36:07.313Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-e0003faa"
+   },
+   "System.AuthorizedDate": "2026-09-10T09:13:45.133Z",
+   "System.ChangedBy": {
+    "identity": "person-e0003faa"
+   },
+   "System.ChangedDate": "2026-09-10T09:13:45.133Z",
+   "System.CommentCount": 10,
+   "System.CreatedBy": {
+    "identity": "person-de3355d7"
+   },
+   "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+   "System.Id": 79786,
+   "System.IterationId": 427,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 8D",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 279488182,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 29,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "bug bash; qa-team; Released_26_8D",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+   "System.Watermark": 935845,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 79786,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-17T07:33:23.59Z",
+     "id": 19140146,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-08-17T07:33:23.59Z",
+     "resourceModifiedDate": "2026-08-17T07:33:23.59Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-08-07T06:13:59.553Z",
+     "id": 19105292,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-08-07T06:13:59.553Z",
+     "resourceModifiedDate": "2026-08-07T06:13:59.553Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 29
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-01T06:37:11.623Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13213089,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-03T06:11:16.547Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a><br><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">'{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span></div><br>From the request body, <code>patSearchType</code> is being received as <font face=monospace>&quot;&quot;</font>, which should not happen as per the current configuration. Please connect with the frontend team to check why it is being passed as <font face=monospace>&quot;&quot;</font>.<br> </div>",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-03T06:11:29.46Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13213148,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-03T06:20:21.1Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,8168ae70-7090-6e9a-a932-371fb67d8b7a\">@Prajwal P</a>&nbsp; please check </div>",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 4
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13213152,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedBy": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedDate": "2026-08-03T06:21:21.3Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "@<DF70B0CE-3A49-6370-B029-D759B03655E3> Please assign to the respective FE dev ",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "markdown"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedBy": {
+     "identity": "person-35c7a239"
+    },
+    "System.ChangedDate": "2026-08-03T06:21:25.237Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-04T05:14:33.53Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13216590,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-04T09:25:59.843Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,207b0b10-c2a2-695c-b2df-1623715a1776\">@Vinay Dupad</a>&nbsp;the GetPreauthList API is only called on the search tab.<br><img src=\"[internal-url]\" alt=Image><br>This would be the payload for an invalid pre auth number, patSearchType is not sent from FE.<br>Please check this </div>",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13216696,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-04T09:55:44.25Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<br><br>can you give me the curl that was getting internal server erorr</div>",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13216746,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-04T10:09:34.4Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,207b0b10-c2a2-695c-b2df-1623715a1776\">@Vinay Dupad</a>&nbsp;Would have to check with <a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a> </div>",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13220787,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-05T11:42:51.433Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13220787,
+    "version": 2
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-05T11:43:16.113Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a>&nbsp;can you reproduce the same in uat also and pls mention&nbsp; curl for invalid preauth number</div>",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-05T11:46:56.383Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13222270,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.ChangedDate": "2026-08-06T05:40:55.897Z",
+    "System.CommentCount": 8,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,207b0b10-c2a2-695c-b2df-1623715a1776\">@Vinay Dupad</a>&nbsp; &nbsp;below is uat curl , enter the invalid number and click on reload button visible&nbsp; beside the manual upload button.<br><br>Please try it multiple (2-3)&nbsp; time to&nbsp; replicate this issue.<br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;gkd&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;<br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 05:37:59&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13222467,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-06T06:21:22.633Z",
+    "System.CommentCount": 9,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><br>As discussed please look into this bug</div>",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-50bfbf6e"
+    },
+    "System.ChangedDate": "2026-08-06T06:21:28.45Z",
+    "System.CommentCount": 9,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "PROD",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-01T06:37:11.623Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-07T06:13:59.553Z",
+    "System.CommentCount": 9,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-07T06:14:02.153Z",
+    "System.CommentCount": 9,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-10T07:05:18.05Z",
+    "System.CommentCount": 9,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 19
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13238213,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-13T08:39:41.5Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.History": "<div>UAT Tested-- </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T08:39:52.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-13T08:39:52.763Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 21
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-13T08:39:52.763Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-08-17T07:33:23.59Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "UAT Tested",
+    "System.Tags": "bug bash",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-08-26T05:36:07.313Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 23
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T11:59:58.563Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; Released_26_8D; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 24
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-08-26T12:01:16.1Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 25
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>Bug Bash Issue </div>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eac4ce3"
+    },
+    "System.ChangedDate": "2026-09-02T10:27:03.46Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 26
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div>The search field validation for alphabetic/irrelevant PA number input was not covered during testing, so the 500 Internal Server Error was not identified. </div>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T08:58:13.883Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 27
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><p><strong>ROOT CAUSE:</strong> </p><p>The issue was not detected because the test coverage did not include scenarios for invalid input handling, specifically for the `patSearchType` parameter being sent as empty in the payload. This led to an internal server error when an invalid Preauth number was entered. </p><p><strong>TEST COVERAGE GAPS:</strong> </p><ul><li>Missing test scenarios for invalid Preauth number inputs and their corresponding API responses. </li><li>Lack of validation checks to ensure that required parameters like `patSearchType` are not empty in the payload. </li><li>Insufficient integration tests to verify the interaction between the frontend and backend when invalid data is submitted. </li> </ul><p><strong>PREVENTIVE ACTIONS:</strong> </p><ul><li>Enhance test planning to include negative test cases for all required parameters, particularly focusing on invalid inputs. </li><li>Implement validation checks in the API to ensure that mandatory fields such as `patSearchType` are populated before processing requests. </li><li>Establish quality gates that require passing tests for invalid input scenarios before any code can be merged or deployed. </li> </ul> </div><p><strong>Recommended Test Cases:</strong> </p><table border=1 cellpadding=6 cellspacing=0 style=\"border-collapse:collapse;width:100%;font-size:12px;\"><thead><tr style=\"background-color:#0B4F8A;color:white;\"><th style=\"padding:6px 10px;text-align:left;\">Test Case ID</th><th style=\"padding:6px 10px;text-align:left;\">Test Case Summary</th><th style=\"padding:6px 10px;text-align:left;\">Test Case Type</th><th style=\"padding:6px 10px;text-align:left;\">Pre-Requisite</th><th style=\"padding:6px 10px;text-align:left;\">Test Data</th><th style=\"padding:6px 10px;text-align:left;\">Steps</th><th style=\"padding:6px 10px;text-align:left;\">Expected Result</th></tr></thead><tbody><tr style=\"background-color:#ffffff;\"><td style=\"padding:6px 10px;vertical-align:top;\">TC-CAPA-001 </td><td style=\"padding:6px 10px;vertical-align:top;\">Verify API response when an invalid Preauth number is entered </td><td style=\"padding:6px 10px;vertical-align:top;\">Negative </td><td style=\"padding:6px 10px;vertical-align:top;\">null </td><td style=\"padding:6px 10px;vertical-align:top;\">Invalid Preauth number </td><td style=\"padding:6px 10px;vertical-align:top;\">1. Send a request with an invalid Preauth number<br>2. Verify the API response </td><td style=\"padding:6px 10px;vertical-align:top;\">Response should indicate an error with a relevant status message </td></tr><tr style=\"background-color:#f5f5f5;\"><td style=\"padding:6px 10px;vertical-align:top;\">TC-CAPA-002 </td><td style=\"padding:6px 10px;vertical-align:top;\">Verify API response when `patSearchType` is empty in the payload </td><td style=\"padding:6px 10px;vertical-align:top;\">Negative </td><td style=\"padding:6px 10px;vertical-align:top;\">null </td><td style=\"padding:6px 10px;vertical-align:top;\">null </td><td style=\"padding:6px 10px;vertical-align:top;\">1. Send a request with `patSearchType` as empty<br>2. Verify the API response </td><td style=\"padding:6px 10px;vertical-align:top;\">Response should indicate an error due to missing required parameter </td></tr><tr style=\"background-color:#ffffff;\"><td style=\"padding:6px 10px;vertical-align:top;\">TC-CAPA-003 </td><td style=\"padding:6px 10px;vertical-align:top;\">Verify API response when `patSearchType` is populated with invalid data </td><td style=\"padding:6px 10px;vertical-align:top;\">Negative </td><td style=\"padding:6px 10px;vertical-align:top;\">null </td><td style=\"padding:6px 10px;vertical-align:top;\">Invalid `patSearchType` value </td><td style=\"padding:6px 10px;vertical-align:top;\">1. Send a request with an invalid `patSearchType`<br>2. Verify the API response </td><td style=\"padding:6px 10px;vertical-align:top;\">Response should indicate an error due to invalid parameter </td></tr><tr style=\"background-color:#f5f5f5;\"><td style=\"padding:6px 10px;vertical-align:top;\">TC-CAPA-004 </td><td style=\"padding:6px 10px;vertical-align:top;\">Verify that the frontend correctly handles and displays errors for invalid Preauth number submissions </td><td style=\"padding:6px 10px;vertical-align:top;\">Integration </td><td style=\"padding:6px 10px;vertical-align:top;\">null </td><td style=\"padding:6px 10px;vertical-align:top;\">Invalid Preauth number </td><td style=\"padding:6px 10px;vertical-align:top;\">1. Enter an invalid Preauth number in the frontend<br>2. Submit the request<br>3. Verify the error message displayed </td><td style=\"padding:6px 10px;vertical-align:top;\">Error message should be user-friendly and indicate the issue </td></tr><tr style=\"background-color:#ffffff;\"><td style=\"padding:6px 10px;vertical-align:top;\">TC-CAPA-005 </td><td style=\"padding:6px 10px;vertical-align:top;\">Verify that the API correctly handles multiple invalid requests in succession </td><td style=\"padding:6px 10px;vertical-align:top;\">Boundary </td><td style=\"padding:6px 10px;vertical-align:top;\">null </td><td style=\"padding:6px 10px;vertical-align:top;\">Multiple invalid Preauth numbers </td><td style=\"padding:6px 10px;vertical-align:top;\">1. Send multiple requests with invalid Preauth numbers<br>2. Verify the API responses </td><td style=\"padding:6px 10px;vertical-align:top;\">All responses should indicate errors without crashing the service </td></tr></tbody></table>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-09-10T09:10:40.63Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 28
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div>Fixed patSearchType empty in payload </div>",
+    "Custom.Env": "PROD",
+    "Custom.QARCA": "<div style=\"font-family:Segoe UI, Arial, sans-serif;font-size:13px;\"><div style=\"margin-top:13px;margin-bottom:13px;\">Invalid Preauth search scenarios, including alphabetic/irrelevant inputs and empty <code>patSearchType</code> in the API payload, were not covered during testing, resulting in a 500 error.<br><br> </div> </div>",
+    "Custom.RFTDate": "2026-08-07T06:12:34.413Z",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-08-07T06:14:02.153Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-08-26T05:36:07.313Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>Trace.id :&nbsp;<span style=\"color:rgb(99, 242, 191);font-family:&quot;IBM Plex Mono&quot;, &quot;IBM Plex Mono Fallback&quot;;font-size:12px;background-color:rgba(55, 58, 64, 0.7);display:inline !important;\">d064ee09eb200f58f67fa1a6b11dba9c</span> </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div><div><br> </div><div><br> </div><div><br> </div><div>curl :&nbsp;<br><br><span>curl '[internal-url]' \\<br></span><div>&nbsp; -H 'accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'accept-language: en-US,en;q=0.9' \\<br> </div><div>&nbsp; -H 'content-type: application/json' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br> </div><div>&nbsp; -H 'origin: [internal-url]' \\<br> </div><div>&nbsp; -H 'priority: u=1, i' \\<br> </div><div>&nbsp; -H 'referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not;A=Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;150&quot;, &quot;Google Chrome&quot;;v=&quot;150&quot;' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'sec-fetch-dest: empty' \\<br> </div><div>&nbsp; -H 'sec-fetch-mode: cors' \\<br> </div><div>&nbsp; -H 'sec-fetch-site: same-site' \\<br> </div><div>&nbsp; -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>resposne <span>&#128522;<br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;01/08/2026 05:40:00&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-10T09:13:45.133Z",
+    "System.CommentCount": 10,
+    "System.CreatedBy": {
+     "identity": "person-de3355d7"
+    },
+    "System.CreatedDate": "2026-08-01T06:37:11.623Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 8D",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "bug bash; qa-team; Released_26_8D",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Getting interval server error  after entering the invalid Preauth No",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 79786,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 29
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-e0003faa"
+   },
+   "createdDate": "2026-08-13T08:39:41.5Z",
+   "format": "html",
+   "id": 13238213,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e0003faa"
+   },
+   "modifiedDate": "2026-08-13T08:39:41.5Z",
+   "renderedText": "",
+   "text": "<div>UAT Tested-- </div><div><br> </div><div><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "version": 1,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "createdDate": "2026-08-06T06:21:22.633Z",
+   "format": "html",
+   "id": 13222467,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13222467,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "modifiedDate": "2026-08-06T06:21:22.633Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a><br><br>As discussed please look into this bug</div>",
+   "version": 1,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "person-de3355d7"
+   },
+   "createdDate": "2026-08-06T05:40:55.897Z",
+   "format": "html",
+   "id": 13222270,
+   "mentions": [
+    {
+     "artifactId": "207b0b10-c2a2-695c-b2df-1623715a1776",
+     "artifactType": "Person",
+     "commentId": 13222270,
+     "targetId": "207b0b10-c2a2-695c-b2df-1623715a1776"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-de3355d7"
+   },
+   "modifiedDate": "2026-08-06T05:40:55.897Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,207b0b10-c2a2-695c-b2df-1623715a1776\">@Vinay Dupad</a>&nbsp; &nbsp;below is uat curl , enter the invalid number and click on reload button visible&nbsp; beside the manual upload button.<br><br>Please try it multiple (2-3)&nbsp; time to&nbsp; replicate this issue.<br><br><span>curl --url '[internal-url]' \\<br></span><div>&nbsp; -H 'x-calling-source: V4PREAUTH' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-platform: &quot;Windows&quot;' \\<br> </div><div>&nbsp; -H 'Referer: [internal-url]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua: &quot;Not=A?Brand&quot;;v=&quot;99&quot;, &quot;Google Chrome&quot;;v=&quot;151&quot;, &quot;Chromium&quot;;v=&quot;151&quot;' \\<br> </div><div>&nbsp; -H 'x-authorization: [REDACTED-SECRET]' \\<br> </div><div>&nbsp; -H 'sec-ch-ua-mobile: ?0' \\<br> </div><div>&nbsp; -H 'ocp-apim-subscription-key: 113efaad0f21451ea3f9085e6c37dfab' \\<br> </div><div>&nbsp; -H 'Accept: application/json, text/plain, */*' \\<br> </div><div>&nbsp; -H 'Content-Type: application/json' \\<br> </div><div>&nbsp; -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36' \\<br> </div><span>&nbsp; --data-raw '{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;gkd&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span><br> </div><div><span><br></span> </div><div><span><br></span> </div><div><span><br></span> </div><div><span>response :&nbsp;<br><br><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-1008&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Internal Server Error&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;06/08/2026 05:37:59&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br></span> </div>",
+   "version": 1,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "createdDate": "2026-08-05T11:42:51.433Z",
+   "format": "html",
+   "id": 13220787,
+   "mentions": [
+    {
+     "artifactId": "df70b0ce-3a49-6370-b029-d759b03655e3",
+     "artifactType": "Person",
+     "commentId": 13220787,
+     "targetId": "df70b0ce-3a49-6370-b029-d759b03655e3"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "modifiedDate": "2026-08-05T11:43:16.113Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a>&nbsp;can you reproduce the same in uat also and pls mention&nbsp; curl for invalid preauth number</div>",
+   "version": 2,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-08-04T10:09:34.4Z",
+   "format": "html",
+   "id": 13216746,
+   "mentions": [
+    {
+     "artifactId": "207b0b10-c2a2-695c-b2df-1623715a1776",
+     "artifactType": "Person",
+     "commentId": 13216746,
+     "targetId": "207b0b10-c2a2-695c-b2df-1623715a1776"
+    },
+    {
+     "artifactId": "df70b0ce-3a49-6370-b029-d759b03655e3",
+     "artifactType": "Person",
+     "commentId": 13216746,
+     "targetId": "df70b0ce-3a49-6370-b029-d759b03655e3"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-08-04T10:09:34.4Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,207b0b10-c2a2-695c-b2df-1623715a1776\">@Vinay Dupad</a>&nbsp;Would have to check with <a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a> </div>",
+   "version": 1,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "createdDate": "2026-08-04T09:55:44.25Z",
+   "format": "html",
+   "id": 13216696,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13216696,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "modifiedDate": "2026-08-04T09:55:44.25Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<br><br>can you give me the curl that was getting internal server erorr</div>",
+   "version": 1,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-08-04T09:25:59.843Z",
+   "format": "html",
+   "id": 13216590,
+   "mentions": [
+    {
+     "artifactId": "207b0b10-c2a2-695c-b2df-1623715a1776",
+     "artifactType": "Person",
+     "commentId": 13216590,
+     "targetId": "207b0b10-c2a2-695c-b2df-1623715a1776"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-08-04T09:25:59.843Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,207b0b10-c2a2-695c-b2df-1623715a1776\">@Vinay Dupad</a>&nbsp;the GetPreauthList API is only called on the search tab.<br><img src=\"[internal-url]\" alt=Image><br>This would be the payload for an invalid pre auth number, patSearchType is not sent from FE.<br>Please check this </div>",
+   "version": 1,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "person-35c7a239"
+   },
+   "createdDate": "2026-08-03T06:21:21.3Z",
+   "format": "markdown",
+   "id": 13213152,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-35c7a239"
+   },
+   "modifiedDate": "2026-08-03T06:21:21.3Z",
+   "renderedText": "",
+   "text": "@<DF70B0CE-3A49-6370-B029-D759B03655E3> Please assign to the respective FE dev ",
+   "version": 1,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "person-de3355d7"
+   },
+   "createdDate": "2026-08-03T06:20:21.1Z",
+   "format": "html",
+   "id": 13213148,
+   "mentions": [
+    {
+     "artifactId": "8168ae70-7090-6e9a-a932-371fb67d8b7a",
+     "artifactType": "Person",
+     "commentId": 13213148,
+     "targetId": "8168ae70-7090-6e9a-a932-371fb67d8b7a"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-de3355d7"
+   },
+   "modifiedDate": "2026-08-03T06:20:21.1Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,8168ae70-7090-6e9a-a932-371fb67d8b7a\">@Prajwal P</a>&nbsp; please check </div>",
+   "version": 1,
+   "workItemId": 79786
+  },
+  {
+   "createdBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "createdDate": "2026-08-03T06:11:16.547Z",
+   "format": "html",
+   "id": 13213089,
+   "mentions": [
+    {
+     "artifactId": "df70b0ce-3a49-6370-b029-d759b03655e3",
+     "artifactType": "Person",
+     "commentId": 13213089,
+     "targetId": "df70b0ce-3a49-6370-b029-d759b03655e3"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-50bfbf6e"
+   },
+   "modifiedDate": "2026-08-03T06:11:16.547Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,df70b0ce-3a49-6370-b029-d759b03655e3\">@BH_Sumit Mane</a><br><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">'{&quot;endNO&quot;:&quot;100&quot;,&quot;patSearchType&quot;:&quot;&quot;,&quot;patSearchTypeVal&quot;:&quot;aka&quot;,&quot;quickSearchYN&quot;:&quot;Y&quot;,&quot;sortOrder&quot;:&quot;ASC&quot;,&quot;sortVar&quot;:&quot;REFNUMBER&quot;,&quot;startNO&quot;:&quot;1&quot;}'</span></div><br>From the request body, <code>patSearchType</code> is being received as <font face=monospace>&quot;&quot;</font>, which should not happen as per the current configuration. Please connect with the frontend team to check why it is being passed as <font face=monospace>&quot;&quot;</font>.<br> </div>",
+   "version": 1,
+   "workItemId": 79786
+  }
+ ],
+ "fetched_at": "2026-12-04T18:31:19.478Z"
+}

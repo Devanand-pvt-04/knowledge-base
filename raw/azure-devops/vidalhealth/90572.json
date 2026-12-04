@@ -1,0 +1,1282 @@
+{
+ "item": {
+  "fields": {
+   "Custom.Businessowner": {
+    "identity": "person-84c2d4c2"
+   },
+   "Custom.COEName": "Pre-Auth",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.ImpactMetric": "STP & Co-Pilot",
+   "Custom.Module": "Pre-Authorization",
+   "Custom.Platform": "Enigma",
+   "Custom.ProdOwner": {
+    "identity": "person-98f57178"
+   },
+   "Custom.ProjectName": "Copilot",
+   "Custom.QAOwner": {
+    "identity": "person-57b3f2d2"
+   },
+   "Custom.Source": "Web",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.USType": "New Requirement",
+   "Custom.ValueStreamMetric": "No",
+   "Custom.WorkInvolved": "Frontend Only",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-e0003faa"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T05:55:18.517Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T05:55:18.517Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-57b3f2d2"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.AuthorizedDate": "2026-09-30T07:15:02.14Z",
+   "System.ChangedBy": {
+    "identity": "person-86a3e9b6"
+   },
+   "System.ChangedDate": "2026-09-30T07:15:02.14Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-98f57178"
+   },
+   "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+   "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+   "System.Id": 90572,
+   "System.IterationId": 504,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Sept",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 84469,
+   "System.PersonId": 282621650,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 17,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "ADHOC; Released_26_Sept",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+   "System.Watermark": 967580,
+   "System.WorkItemType": "User Story",
+   "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+   "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+   "WEF_73298AA349AD49F08BADB37ED1EBE95A_System.ExtensionMarker": false,
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false,
+   "WEF_78C4B14878F24C1D8EF6421D0A941AB5_System.ExtensionMarker": false
+  },
+  "id": 90572,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "comment": "Radha Agarwal mentioned work item #88197 in #90572",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-28T05:28:41.293Z",
+     "id": 19315016,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-09-28T05:28:41.293Z",
+     "resourceModifiedDate": "2026-09-28T05:28:41.293Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-09-22T05:42:16.367Z",
+     "id": 19292207,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-09-22T05:42:16.367Z",
+     "resourceModifiedDate": "2026-09-22T05:42:16.367Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 17
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13331723,
+    "version": 1
+   },
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T05:17:26.11Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "To Do",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.ChangedDate": "2026-09-22T05:17:26.11Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.History": "Copied with all links from #88197",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26sprintSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "New",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column": "To Do",
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Enigma",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-22T05:38:51.093Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26sprintSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-22T05:38:54.123Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26sprintSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-22T05:39:07.103Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-22T05:42:16.367Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T05:42:22.403Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-09-22T05:42:22.403Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-cbcdabea"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T05:42:22.403Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.ChangedDate": "2026-09-22T05:42:54.313Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-cbcdabea"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T05:55:51.937Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-22T05:55:51.937Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-cbcdabea"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T06:31:45.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-22T06:31:45.05Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T06:31:45.05Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-22T06:31:57.623Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T09:41:49.85Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-cbcdabea"
+    },
+    "System.ChangedDate": "2026-09-22T09:41:49.85Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13333092,
+    "version": 1
+   },
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T09:41:49.85Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-22T10:29:07.717Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.History": "<img src=\"[internal-url]\" alt=Image><br>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T10:29:16.067Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-22T10:29:16.067Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T10:29:16.067Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-28T05:28:41.293Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-22T10:29:16.067Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedDate": "2026-09-28T11:56:56.88Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T05:55:18.517Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T05:55:18.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e0003faa"
+    },
+    "System.ChangedDate": "2026-09-30T05:55:18.517Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; ToBeReleased",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  },
+  {
+   "fields": {
+    "Custom.Businessowner": {
+     "identity": "person-84c2d4c2"
+    },
+    "Custom.COEName": "Pre-Auth",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ImpactMetric": "STP & Co-Pilot",
+    "Custom.Module": "Pre-Authorization",
+    "Custom.Platform": "Enigma",
+    "Custom.ProdOwner": {
+     "identity": "person-98f57178"
+    },
+    "Custom.ProjectName": "Copilot",
+    "Custom.QAOwner": {
+     "identity": "person-57b3f2d2"
+    },
+    "Custom.Source": "Web",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.USType": "New Requirement",
+    "Custom.ValueStreamMetric": "No",
+    "Custom.WorkInvolved": "Frontend Only",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><ol><li><p><strong>Rule Data Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not be moved to the WIP queue for manual allocation. </p> </li> </ul> </li><li><p><strong>Authorisation Failure Auto-Allocation</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen should be automatically allocated to the appropriate processor. </p> </li><li><p>Such cases should not require manual allocation by the Team Lead. </p> </li> </ul> </li><li><p><strong>One Touch STP Auto-Allocation</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases should be automatically allocated to the appropriate processor. </p> </li><li><p>The existing auto-allocation logic should be used. </p> </li> </ul> </li><li><p><strong>Corporate-to-Processor Mapping</strong> </p><ul><li><p>Existing corporate-specific processor mappings should be honoured for all three case types. </p> </li><li><p>If a corporate is mapped to specific processors, the case should be allocated accordingly. </p> </li> </ul> </li><li><p><strong>My Task Visibility</strong> </p><ul><li><p>Once allocated, the case should be visible in the respective processor's <strong>My Task</strong> queue. </p> </li><li><p>The case type should be clearly identifiable, such as <strong>Rule Data Failure, Authorisation Failure, or One Touch STP</strong>. </p> </li> </ul> </li><li><p><strong>WIP Queue</strong> </p><ul><li><p>Rule Data Failure and Authorisation Failure cases should no longer be routed to WIP solely for the purpose of manual allocation. </p> </li> </ul> </li><li><p><strong>Existing Allocation Logic</strong> </p><ul><li><p>The enhancement should extend the <strong>existing auto-allocation mechanism</strong>. </p> </li><li><p>No separate allocation engine or independent allocation logic should be introduced. </p> </li> </ul> </li><li><p><strong>Fallback Handling</strong> </p><ul><li><p>If the required allocation/mapping information is unavailable, the case should follow the existing fallback mechanism. </p> </li> </ul> </li><li><p><strong>No Regression</strong> </p><ul><li><p>Existing auto-allocation logic, processor mappings and allocation behaviour for other Pre-Auth cases should remain unchanged. </p> </li> </ul> </li><li><p><strong>End-to-End Allocation</strong> </p> </li> </ol><ul><li><p>Once successfully allocated, the case should be assigned to the processor without any additional manual intervention from the Team Lead. </p> </li> </ul><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-09-22T05:38:51.093Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-e0003faa"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-09-30T05:55:18.517Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-09-30T05:55:18.517Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-57b3f2d2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-86a3e9b6"
+    },
+    "System.ChangedDate": "2026-09-30T07:15:02.14Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-98f57178"
+    },
+    "System.CreatedDate": "2026-09-22T05:17:26.11Z",
+    "System.Description": "<div><blockquote><p><span style=\"\"></span> </p><p dir=auto>Under <strong>Process → My Task</strong> in the left navigation panel, add a new <strong>Case Type</strong> column to the My Task table.<span></span> </p><h3 dir=auto>Case Type Values </h3><p dir=auto>The column should display one of the following: </p><ul><li><strong>One Touch</strong> </li><li><strong>Copilot</strong> </li><li><strong>STP</strong> </li> </ul><p><span style=\"\"></span> </p><p><b style=\"\">_______________</b> </p><p><b><u><i>Overall Build Synopsis:&nbsp;<br></i></u></b> </p><p><b><br></b> </p><p><b><span></span></b> </p></blockquote><h3> </h3><img src=\"[internal-url]\" alt=Image><br> </div><div> </div><div><h2>Problem </h2><ul><li><p>Currently, Enigma routes certain Pre-Auth cases to the <strong>WIP queue</strong> instead of directly allocating them to processors. </p> </li><li><p>The following cases are currently impacted: </p><ul><li><p>Cases where <strong>Rule Data validation fails</strong>. </p> </li><li><p>Cases that <strong>fail at the Authorisation screen</strong>. </p> </li> </ul> </li><li><p>These cases are then required to be <strong>manually allocated by Team Leads</strong>, creating an additional operational step. </p> </li><li><p><strong>One Touch STP cases</strong> also need to be brought into the auto-allocation flow so that eligible cases are directly assigned to the appropriate processor. </p> </li> </ul><h2>Expectation </h2><ul><li><p><span>Extending the auto allocation logic, cases should be </span><strong>automatically allocated to the appropriate processor</strong><span> without requiring manual intervention.</span> </p> </li> </ul><h2>Scope </h2><ol><li><p><strong>Rule Data Failure</strong> </p><ul><li><p>Pre-Auth cases where Rule Data validation fails. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP. </p> </li> </ul> </li><li><p><strong>Authorisation Screen Failure</strong> </p><ul><li><p>Pre-Auth cases that fail at the Authorisation screen. </p> </li><li><p>Cases should be auto-allocated directly to the appropriate processor instead of being routed to WIP for manual allocation. </p> </li> </ul> </li><li><p><strong>One Touch STP Cases</strong> </p><ul><li><p>Eligible One Touch STP Pre-Auth cases. </p> </li><li><p>Cases should be auto-allocated to the appropriate processor using the existing allocation logic and corporate-to-processor mapping. </p> </li> </ul> </li> </ol> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Sept",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; Released_26_Sept",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "<VINGS FE> Adding a Identifier on FE for One Touch on My task || Auto-Allocation for One Touch STP Cases",
+    "System.WorkItemType": "User Story",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column": "Active",
+    "WEF_73298AA349AD49F08BADB37ED1EBE95A_Kanban.Column.Done": false,
+    "WEF_78C4B14878F24C1D8EF6421D0A941AB5_Kanban.Column.Done": false
+   },
+   "id": 90572,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 17
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "createdDate": "2026-09-22T10:29:07.717Z",
+   "format": "html",
+   "id": 13333092,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-57b3f2d2"
+   },
+   "modifiedDate": "2026-09-22T10:29:07.717Z",
+   "renderedText": "",
+   "text": "<img src=\"[internal-url]\" alt=Image><br>",
+   "version": 1,
+   "workItemId": 90572
+  },
+  {
+   "createdBy": {
+    "identity": "person-98f57178"
+   },
+   "createdDate": "2026-09-22T05:17:26.11Z",
+   "format": "html",
+   "id": 13331723,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-98f57178"
+   },
+   "modifiedDate": "2026-09-22T05:17:26.11Z",
+   "renderedText": "",
+   "text": "Copied with all links from #88197",
+   "version": 1,
+   "workItemId": 90572
+  }
+ ],
+ "fetched_at": "2026-12-04T18:34:24.800Z"
+}

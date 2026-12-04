@@ -1,0 +1,498 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div>rejected </div>",
+   "Custom.Source": "Backend",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.ResolvedBy": {
+    "identity": "person-59ea4157"
+   },
+   "Microsoft.VSTS.Common.ResolvedDate": "2026-11-02T08:41:28.17Z",
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T08:41:28.17Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br><br><br>3) without X-User-details -&nbsp;<span style=\"display:inline !important;\">Delete the product<span>&nbsp;also works&nbsp;<br><span>curl --request DELETE \\<br></span><span>&nbsp; --url '[internal-url]'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1683243,<br> </div><div>&nbsp; &nbsp; &quot;deletedReasonSeqIds&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; 674<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a285206f-9cba-4d99-87ee-9a98d1f749e3&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;2558eaeda59eff8e4e9d58f061e5827e&quot;<br> </div><span>}<br></span><br><br><br></span></span> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-59ea4157"
+   },
+   "System.AuthorizedDate": "2026-11-30T11:05:39.77Z",
+   "System.ChangedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.ChangedDate": "2026-11-30T11:05:39.77Z",
+   "System.CommentCount": 1,
+   "System.CreatedBy": {
+    "identity": "person-59ea4157"
+   },
+   "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+   "System.Id": 98419,
+   "System.IterationId": 506,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint Nov",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 92729,
+   "System.PersonId": 282436683,
+   "System.Reason": "Moved to state Rejected",
+   "System.Rev": 10,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Rejected",
+   "System.Tags": "Admin Modernization; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Admin Modernization || Products || Configure Pre/Post Remarks || Remarks description with spaces should not able to accepted",
+   "System.Watermark": 1100975,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 98419,
+  "multilineFieldsFormat": {
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   }
+  ],
+  "rev": 10
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T07:49:33.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-29T07:49:33.81Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T07:49:33.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-29T08:44:20.533Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T07:49:33.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-29T08:44:55.527Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T07:49:33.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br><br><br>3) without X-User-details -&nbsp;<span style=\"display:inline !important;\">Delete the product<span>&nbsp;also works&nbsp;<br><span>curl --request DELETE \\<br></span><span>&nbsp; --url '[internal-url]'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1683243,<br> </div><div>&nbsp; &nbsp; &quot;deletedReasonSeqIds&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; 674<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a285206f-9cba-4d99-87ee-9a98d1f749e3&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;2558eaeda59eff8e4e9d58f061e5827e&quot;<br> </div><span>}<br></span><br><br><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-29T08:49:38.54Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T07:49:33.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br><br><br>3) without X-User-details -&nbsp;<span style=\"display:inline !important;\">Delete the product<span>&nbsp;also works&nbsp;<br><span>curl --request DELETE \\<br></span><span>&nbsp; --url '[internal-url]'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1683243,<br> </div><div>&nbsp; &nbsp; &quot;deletedReasonSeqIds&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; 674<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a285206f-9cba-4d99-87ee-9a98d1f749e3&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;2558eaeda59eff8e4e9d58f061e5827e&quot;<br> </div><span>}<br></span><br><br><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-10-29T08:50:00.553Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Oct",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Pre/Post Remarks || Remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T07:49:33.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br><br><br>3) without X-User-details -&nbsp;<span style=\"display:inline !important;\">Delete the product<span>&nbsp;also works&nbsp;<br><span>curl --request DELETE \\<br></span><span>&nbsp; --url '[internal-url]'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1683243,<br> </div><div>&nbsp; &nbsp; &quot;deletedReasonSeqIds&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; 674<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a285206f-9cba-4d99-87ee-9a98d1f749e3&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;2558eaeda59eff8e4e9d58f061e5827e&quot;<br> </div><span>}<br></span><br><br><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedBy": {
+     "identity": "person-d261612b"
+    },
+    "System.ChangedDate": "2026-10-30T05:55:44.35Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Pre/Post Remarks || Remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T07:49:33.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br><br><br>3) without X-User-details -&nbsp;<span style=\"display:inline !important;\">Delete the product<span>&nbsp;also works&nbsp;<br><span>curl --request DELETE \\<br></span><span>&nbsp; --url '[internal-url]'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1683243,<br> </div><div>&nbsp; &nbsp; &quot;deletedReasonSeqIds&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; 674<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a285206f-9cba-4d99-87ee-9a98d1f749e3&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;2558eaeda59eff8e4e9d58f061e5827e&quot;<br> </div><span>}<br></span><br><br><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-591fde9a"
+    },
+    "System.ChangedDate": "2026-11-02T05:22:51.523Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Pre/Post Remarks || Remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13431063,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-10-29T07:49:33.81Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br><br><br>3) without X-User-details -&nbsp;<span style=\"display:inline !important;\">Delete the product<span>&nbsp;also works&nbsp;<br><span>curl --request DELETE \\<br></span><span>&nbsp; --url '[internal-url]'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1683243,<br> </div><div>&nbsp; &nbsp; &quot;deletedReasonSeqIds&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; 674<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a285206f-9cba-4d99-87ee-9a98d1f749e3&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;2558eaeda59eff8e4e9d58f061e5827e&quot;<br> </div><span>}<br></span><br><br><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-11-02T05:43:05.633Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>&nbsp;unable to repro on uat, please check </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Pre/Post Remarks || Remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>rejected </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-59ea4157"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-11-02T08:41:28.17Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T08:41:28.17Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br><br><br>3) without X-User-details -&nbsp;<span style=\"display:inline !important;\">Delete the product<span>&nbsp;also works&nbsp;<br><span>curl --request DELETE \\<br></span><span>&nbsp; --url '[internal-url]'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1683243,<br> </div><div>&nbsp; &nbsp; &quot;deletedReasonSeqIds&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; 674<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a285206f-9cba-4d99-87ee-9a98d1f749e3&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;2558eaeda59eff8e4e9d58f061e5827e&quot;<br> </div><span>}<br></span><br><br><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-02T08:41:28.17Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state Rejected",
+    "System.State": "Rejected",
+    "System.Tags": "Admin Modernization",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Pre/Post Remarks || Remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div>rejected </div>",
+    "Custom.Source": "Backend",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.ResolvedBy": {
+     "identity": "person-59ea4157"
+    },
+    "Microsoft.VSTS.Common.ResolvedDate": "2026-11-02T08:41:28.17Z",
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-11-02T08:41:28.17Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div><span style=\"display:inline !important;\">remarks description with spaces should not able to accepted:</span><br style=\"box-sizing:border-box;\"> </div><div><img src=\"[internal-url]\" alt=Image style=\"box-sizing:border-box;max-width:100%;align-self:center;\"><br style=\"box-sizing:border-box;\"><div style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\">But in V4 Its accepted&nbsp; </div><pre><code><span style=\"box-sizing:border-box;\">curl --request POST \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'Content-Type: application/json' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; --data '{<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\">&nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;<br style=\"box-sizing:border-box;\"></div><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">}'</span><br style=\"box-sizing:border-box;\"></div></code></pre><div style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;data&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;reasonSeqId&quot;: 694,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;&nbsp;&nbsp;&nbsp;&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;configuredDate&quot;: null<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trans_id&quot;: &quot;T_ID_e19259ae-aff5-4641-9df4-5587a4f93562&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;successful&quot;: true,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;otel_trace&quot;: &quot;b0ba1f8bf0da24adee591daeb0b59a62&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span> </div><br><br>2)&nbsp;the API accepts a control character inside a remark.<br><span>curl --request POST \\<br></span><div>&nbsp; --url [internal-url] \\<br> </div><div>&nbsp; --header 'Content-Type: application/json' \\<br> </div><div>&nbsp; --header 'X-User-Detail: {&quot;userId&quot;: &quot;VEDA87482&quot;, &quot;legacyUserSeqId&quot;: 374610, &quot;contactSequenceId&quot;: 374610}' \\<br> </div><div>&nbsp; --data '{<br> </div><div>&nbsp; &quot;prodPolicySeqId&quot;: 1683241,<br> </div><div>&nbsp; &quot;remarksDescription&quot;: &quot;a\\u0001b&quot;<br> </div><span>}'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;reasonSeqId&quot;: 695,<br> </div><div>&nbsp; &nbsp; &quot;remarksDescription&quot;: &quot;a&#1;b&quot;,<br> </div><div>&nbsp; &nbsp; &quot;serialNumber&quot;: null,<br> </div><div>&nbsp; &nbsp; &quot;configuredDate&quot;: null<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_9a3296ce-157c-4487-9084-1cc2d89688a0&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;b614ab6e17eb5c733a9a827b6876adb8&quot;<br> </div><span>}<br></span><br><img src=\"[internal-url]\" alt=Image><br><br><br>3) without X-User-details -&nbsp;<span style=\"display:inline !important;\">Delete the product<span>&nbsp;also works&nbsp;<br><span>curl --request DELETE \\<br></span><span>&nbsp; --url '[internal-url]'<br></span><br>response :&nbsp;<br><span>{<br></span><div>&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br> </div><div>&nbsp; &quot;data&quot;: {<br> </div><div>&nbsp; &nbsp; &quot;prodPolicySeqId&quot;: 1683243,<br> </div><div>&nbsp; &nbsp; &quot;deletedReasonSeqIds&quot;: [<br> </div><div>&nbsp; &nbsp; &nbsp; 674<br> </div><div>&nbsp; &nbsp; ]<br> </div><div>&nbsp; },<br> </div><div>&nbsp; &quot;trans_id&quot;: &quot;T_ID_a285206f-9cba-4d99-87ee-9a98d1f749e3&quot;,<br> </div><div>&nbsp; &quot;successful&quot;: true,<br> </div><div>&nbsp; &quot;otel_trace&quot;: &quot;2558eaeda59eff8e4e9d58f061e5827e&quot;<br> </div><span>}<br></span><br><br><br></span></span> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.ChangedDate": "2026-11-30T11:05:39.77Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-59ea4157"
+    },
+    "System.CreatedDate": "2026-10-29T07:49:33.81Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint Nov",
+    "System.Reason": "Moved to state Rejected",
+    "System.State": "Rejected",
+    "System.Tags": "Admin Modernization; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Admin Modernization || Products || Configure Pre/Post Remarks || Remarks description with spaces should not able to accepted",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 98419,
+   "multilineFieldsFormat": {
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-11-02T05:43:05.633Z",
+   "format": "html",
+   "id": 13431063,
+   "mentions": [
+    {
+     "artifactId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d",
+     "artifactType": "Person",
+     "commentId": 13431063,
+     "targetId": "cff5be1a-c2fd-4421-bb51-e0a7eb97b85d"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-11-02T05:43:05.633Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,cff5be1a-c2fd-4421-bb51-e0a7eb97b85d\">@vedant.joshi bajajfinservhealth.in</a>&nbsp;unable to repro on uat, please check </div>",
+   "version": 1,
+   "workItemId": 98419
+  }
+ ],
+ "fetched_at": "2026-12-04T18:37:26.392Z"
+}

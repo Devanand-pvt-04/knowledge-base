@@ -1,0 +1,1135 @@
+{
+ "item": {
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.ProdOwner": {
+    "identity": "person-53b2dee6"
+   },
+   "Custom.QAOwner": {
+    "identity": "person-3d0a2667"
+   },
+   "Custom.Source": "Backend",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "Yes",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-03-12T06:28:03.01Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-03-12T06:28:03.01Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedDate": "2026-03-12T06:28:03.01Z",
+   "System.ChangedBy": {
+    "identity": "person-14e9e303"
+   },
+   "System.ChangedDate": "2026-03-12T06:28:03.01Z",
+   "System.CommentCount": 2,
+   "System.CreatedBy": {
+    "identity": "person-e30067f5"
+   },
+   "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+   "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+   "System.Id": 52698,
+   "System.IterationId": 365,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 3A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 49332,
+   "System.PersonId": 282478231,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 16,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "DRN_26Sprin2C; DRN_26Sprint2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+   "System.Watermark": 613414,
+   "System.WorkItemType": "User Story",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+   "WEF_588C6349A4524739B2011B30C2D6B08B_System.ExtensionMarker": false
+  },
+  "id": 52698,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52677 in #52678",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52624 in #52630",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52624 in #52625",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52630 in #52677",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52696 in #52698",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52624 in #52630",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52622 in #52624",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52622 in #52624",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52698 in #52700",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52696 in #52698",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52677 in #52678",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52630 in #52672",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52677 in #52696",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "comment": "Mitali Gandhi mentioned work item #52677 in #52678",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-02-19T09:03:24.41Z",
+     "id": 18417537,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-02-19T09:03:24.41Z",
+     "resourceModifiedDate": "2026-02-19T09:03:24.41Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-02-25T19:54:47.043Z",
+     "id": 18442478,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-02-25T19:54:47.043Z",
+     "resourceModifiedDate": "2026-02-25T19:54:47.043Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 16
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 12827046,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-c7ab9e63"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:54:53.533Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-03T12:54:53.533Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.History": "Copied with all links from #52696",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-c7ab9e63"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:54:53.533Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-04T06:10:59.84Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:54:53.533Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-04T06:42:12.027Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:54:53.533Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-04T11:49:51.56Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprin2C; Medisep_V4",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-03T12:54:53.533Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-17T06:10:46.52Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "DRN_26Sprin2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-17T09:38:41.107Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprin2C; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-19T06:36:29.967Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T09:03:12.693Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-19T09:03:12.693Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T09:03:12.693Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-19T09:03:24.41Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved to state RFT",
+    "System.State": "RFT",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T16:00:26.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-19T16:00:26.103Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T16:00:26.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-02-20T07:13:35.397Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12866473,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T16:00:26.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-21T10:17:02.967Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-21T10:17:09.31Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-21T10:17:09.31Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12866473,
+    "version": 2
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-21T10:17:09.31Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-21T12:32:20.473Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;working as expected In UAT checked only in PreAuth Portal. Need To check PP case</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-21T10:17:09.31Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-f359358b"
+    },
+    "System.ChangedDate": "2026-02-25T19:54:47.043Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.ProdOwner": {
+     "identity": "person-53b2dee6"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-3d0a2667"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "Yes",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div><div style=\"font-family:'Segoe UI';\"><p><strong></strong> </p> </div><div style=\"font-family:'Segoe UI';font-weight:400;\"><li> </li> </div><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">Based on the selection of package by the provider, following information of bills need to be added in the Tariff tab. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. For package charges, an account head “PACKAGE CHARGES” should be added without a bill number. The pre-authorisation processor should be mandated to provide the correct bill number during processing. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. The requested amount for the package should be picked from the master data of packages, and should pertain to the NABH accreditation (or Govt Hospital) of the hospital. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">2. The provider enters total number of days in the hospital and the number of days in the ICU. Based on that: </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">a. An account head for “ROOM/BOARDING EXPENSES” need to be added with the number of days as entered by the provider subtracted by the number of days in ICU. This subtraction is required as Room and ICU rents are different. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">b. An account head for “ICU CHARGES” needs to be added with the number of days as entered by the provider. </p><p style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;\">c. The maximum amount payable for the room and ICU are capped, depending on the hospital accreditation level. </p><span style=\"font-family:&quot;Times New Roman&quot;;font-size:medium;display:inline !important;\">3. When adding a “PACKAGE CHARGES” account head, VINGS shouldn’t ask for the Room Type and No of Days. This data should only be defined and accounted-for under the “ROOM/BOARDING EXPENSES” or “ICU CHARGES” account heads.</span><br> </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-17T09:38:41.107Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-03-12T06:28:03.01Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-03-12T06:28:03.01Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-03-12T06:28:03.01Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.CreatedDate": "2026-02-03T12:54:53.533Z",
+    "System.Description": "<div style=\"font-family:'Segoe UI';\"><div><p><strong></strong> </p> </div><div style=\"font-weight:400;\"><p> </p> </div><div><li><div><p> </p> </div><div style=\"font-family:'Segoe UI';\"><li>Auto‑adds <strong>PACKAGE CHARGES</strong> (no bill # initially; bill # mandatory before authorization).&nbsp; </li><li>Reads <strong>requested amount</strong> from BE (accreditation‑based).&nbsp; </li><li>Adds <strong>ROOM/BOARDING EXPENSES = (Total Days − ICU Days)</strong> and <strong>ICU CHARGES = ICU Days</strong> after provider inputs days; shows accreditation <strong>caps</strong>. </li><li><strong>Must not</strong> ask Room Type/No. of Days under PACKAGE CHARGES.&nbsp; </li><li>Enforces <strong>Final Account</strong> allocation base = <strong>Total Bills − {ICU, ROOM/BOARDING, IMPLANT}</strong>; blocks submit if mismatch and shows delta. </li><li>Displays <strong>PCS cap</strong> and applies <strong>100‑50‑25</strong> multi‑package rule; shows split sections: <strong>Package / Room / ICU / Implant</strong>. </li> </div> </li> </div> </div> ",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "DRN_26Sprin2C; DRN_26Sprint2C; DRN_26Sprint3A; Medisep_V4; TBDL",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "MEDISEP | [PA] Tariff Tab | FE —Compute PACKAGE/ROOM/ICU & caps; Final Account validation; 100‑50‑25- Single Seating discount",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 52698,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-02-21T10:17:02.967Z",
+   "format": "html",
+   "id": 12866473,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12866473,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-02-21T12:32:20.473Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;working as expected In UAT checked only in PreAuth Portal. Need To check PP case</div>",
+   "version": 2,
+   "workItemId": 52698
+  },
+  {
+   "createdBy": {
+    "identity": "person-e30067f5"
+   },
+   "createdDate": "2026-02-03T12:54:53.533Z",
+   "format": "html",
+   "id": 12827046,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-e30067f5"
+   },
+   "modifiedDate": "2026-02-03T12:54:53.533Z",
+   "renderedText": "",
+   "text": "Copied with all links from #52696",
+   "version": 1,
+   "workItemId": 52698
+  }
+ ],
+ "fetched_at": "2026-12-04T18:23:19.578Z"
+}

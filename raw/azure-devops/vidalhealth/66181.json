@@ -1,0 +1,1550 @@
+{
+ "item": {
+  "commentVersionRef": {
+   "commentId": 13079691,
+   "version": 1
+  },
+  "fields": {
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.QAOwner": {
+    "identity": "person-1eac4ce3"
+   },
+   "Custom.Source": "Backend",
+   "Custom.TypeofRequirement": "Other",
+   "Custom.ValueStreamMetric": "No",
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "subject"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-06-03T05:54:44.377Z",
+   "Microsoft.VSTS.Common.Priority": 1,
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-06-03T05:54:44.377Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedDate": "2026-06-03T05:54:44.377Z",
+   "System.ChangedBy": {
+    "identity": "person-14e9e303"
+   },
+   "System.ChangedDate": "2026-06-03T05:54:44.377Z",
+   "System.CommentCount": 7,
+   "System.CreatedBy": {
+    "identity": "person-5be53ddd"
+   },
+   "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+   "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+   "System.History": "<div><span style=\"display:inline !important;\">Moved to prod on 06/03/2026. Hence I am closing this US.</span><br> </div>",
+   "System.Id": 66181,
+   "System.IterationId": 401,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 6A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.PersonId": 282478231,
+   "System.Reason": "Moved out of state UAT Tested",
+   "System.Rev": 26,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "ADHOC; Spillover_5C; whatsapp-issues",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+   "System.Watermark": 752358,
+   "System.WorkItemType": "User Story",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+   "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false,
+   "WEF_588C6349A4524739B2011B30C2D6B08B_System.ExtensionMarker": false
+  },
+  "id": 66181,
+  "multilineFieldsFormat": {
+   "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+   "System.Description": "html",
+   "System.History": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "comment": "Devansh Jain mentioned work item #66179 in #66181",
+     "isLocked": false,
+     "name": "Related"
+    },
+    "rel": "System.LinkTypes.Related"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-05-18T04:21:56.41Z",
+     "id": 18771942,
+     "name": "Pull Request",
+     "resourceCreatedDate": "2026-05-18T04:21:56.41Z",
+     "resourceModifiedDate": "2026-05-18T04:21:56.41Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   },
+   {
+    "attributes": {
+     "authorizedDate": "2026-06-02T06:36:37.243Z",
+     "id": 18831460,
+     "name": "Fixed in Commit",
+     "resourceCreatedDate": "2026-06-02T06:36:37.243Z",
+     "resourceModifiedDate": "2026-06-02T06:36:37.243Z",
+     "revisedDate": "9999-01-01T00:00:00Z"
+    },
+    "rel": "ArtifactLink"
+   }
+  ],
+  "rev": 26
+ },
+ "revisions": [
+  {
+   "commentVersionRef": {
+    "commentId": 13023638,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-5be53ddd"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5be53ddd"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.ChangedDate": "2026-05-11T10:44:17.087Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div>Change Signature for /GetUserProfilePicture API - BE<br> </div><div><br> </div><div>Currently this API is streaming the profile picture, firstly it check for profile picture on the basis of userSeqId and if the file is not present in for that path then it streams the default profile picture. </div><div><br> </div><div>In the new implementation we will be fetching profile picture from the blob only and if the file is not present there then we will be throwing 204 No Content to the FE and we will be using&nbsp;doc-storage/api/get-file-urls for doc-storage instead of stream-file. </div><div><br> </div><div>If the blobUrl is not present in the response then FE will display the fallback image else it will display the blobURLs image </div>",
+    "System.History": "Copied from #66179",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-5be53ddd"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5be53ddd"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.ChangedDate": "2026-05-11T10:44:42.743Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div>Change Signature for /GetUserProfilePicture API - BE<br> </div><div><br> </div><div>Currently this API is streaming the profile picture, firstly it check for profile picture on the basis of userSeqId and if the file is not present in for that path then it streams the default profile picture. </div><div><br> </div><div>In the new implementation we will be fetching profile picture from the blob only and if the file is not present there then we will be throwing 204 No Content to the FE and we will be using&nbsp;doc-storage/api/get-file-urls for doc-storage instead of stream-file. </div><div><br> </div><div>If the blobUrl is not present in the response then FE will display the fallback image else it will display the blobURLs image </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-5be53ddd"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5be53ddd"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.ChangedDate": "2026-05-11T10:46:58.017Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-5be53ddd"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5be53ddd"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.ChangedDate": "2026-05-11T10:47:39.29Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-5be53ddd"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5be53ddd"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.ChangedDate": "2026-05-11T10:47:44.887Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13023651,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-5be53ddd"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-5be53ddd"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.ChangedDate": "2026-05-11T10:48:30.617Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;As discussed </div><div><a href=\"#\" data-vss-mention=\"version:2.0,52eea2dd-e51d-4a58-9386-fe559b6f1d9f\">@Mitali Gandhi</a>&nbsp;Please assign this US as an ADHOC. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "person-f359358b"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "person-e30067f5"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.ChangedDate": "2026-05-11T10:48:39.73Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 7
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-11T18:03:35.533Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 8
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-e30067f5"
+    },
+    "System.ChangedDate": "2026-05-11T18:03:44.587Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 9
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13026358,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-11T10:44:17.087Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "New",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.ChangedDate": "2026-05-12T07:46:21.787Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.History": "<div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a> <br>cURL for the new API </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\">curl --request GET \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;142&quot;, &quot;Google Chrome&quot;;v=&quot;142&quot;, &quot;Not_A Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">&nbsp; --header 'x-user-detail: { &quot;userId&quot;: &quot;DJ&quot;, &quot;userSeqId&quot;: &quot;5381833108311045&quot;, &quot;legacyUserSeqId&quot;: 371988, &quot;username&quot;: &quot;DJ&quot;, &quot;name&quot;: &quot;DEVANSH&quot;, &quot;contactSequenceId&quot;: 371988, &quot;roleSeqId&quot;: &quot;5924417498414085&quot;, &quot;branchName&quot;: &quot;BANGALORE&quot;, &quot;modules&quot;: [ &quot;preauth&quot;, &quot;maintenance&quot; ], &quot;loginType&quot;: &quot;VINGS&quot;, &quot;branchId&quot;: 1, &quot;userMetadata&quot;: { &quot;userGroups&quot;: [ &quot;1455&quot;, &quot;1416&quot;, &quot;1415&quot;, &quot;1435&quot; ], &quot;usersInsurerReviewLevel&quot;: &quot;N&quot; }, &quot;sub&quot;: &quot;DJ&quot;, &quot;exp&quot;: 1778573328, &quot;iat&quot;: 1778571528 }'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\">Happy Flow Response Message </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;error&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;result&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;fileUrl&quot;: &quot;[internal-url]<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trace&quot;: &quot;T_ID_&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"></span> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\">If No Profile Picture then and status code will be '250'</span> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"></span> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;statusMsg&quot;: &quot;FAIL&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;error&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;message&quot;: &quot;No data found&quot;<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;result&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trace&quot;: null<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span></span> </div><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "New",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 10
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "Active",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-12T08:10:55.103Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Implementation started",
+    "System.State": "Active",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "Active",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 11
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-12T10:42:02.51Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vidal Domestic - Domestic Change Request",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.BoardColumn": "WOD",
+    "System.BoardColumnDone": false,
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-12T10:42:02.51Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state WOD",
+    "System.State": "WOD",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 12
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-12T10:42:02.51Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-14T05:32:57.63Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state WOD",
+    "System.State": "WOD",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 13
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-18T04:21:27.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-18T04:21:27.607Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state WOD",
+    "System.State": "Active",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 14
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-18T04:21:27.607Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-18T04:21:56.41Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state WOD",
+    "System.State": "Active",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 15
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-18T10:13:21.847Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-18T10:13:21.847Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state WOD",
+    "System.State": "WOD",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 16
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13045033,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-18T10:13:21.847Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-18T10:14:09.587Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,94c12063-a84c-4150-843f-fac7617fcf79\">@Devansh Jain</a>&nbsp;As discussed, we would not be sending the Content-Type header for GET requests, hence let me know once that is handled from your end </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved to state WOD",
+    "System.State": "WOD",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 17
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-19T05:09:37.457Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-05-19T05:09:37.457Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state WOD",
+    "System.State": "RFT",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 18
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-25T09:59:26.347Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-25T09:59:26.347Z",
+    "System.CommentCount": 4,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 19
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13060281,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-25T09:59:26.347Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-25T10:19:30.937Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,94c12063-a84c-4150-843f-fac7617fcf79\">@Devansh Jain</a>&nbsp;working as Expected in UAT.</div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state RFT",
+    "System.State": "In Testing",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 20
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-25T10:19:37.933Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-05-25T10:19:37.933Z",
+    "System.CommentCount": 5,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 5C",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 21
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13062870,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-25T10:19:37.933Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-41c99323"
+    },
+    "System.ChangedDate": "2026-05-26T06:18:24.42Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.History": "<div>Moving Story to 6A<br> </div>",
+    "System.IterationPath": "Vidal Domestic\\25 Sprint 6A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; Spillover_5C; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 22
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-25T10:19:37.933Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-41c99323"
+    },
+    "System.ChangedDate": "2026-05-26T10:38:42.113Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; Spillover_5C; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 23
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-1eac4ce3"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-25T10:19:37.933Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1eac4ce3"
+    },
+    "System.ChangedDate": "2026-05-31T17:11:59.817Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; Spillover_5C; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 24
+  },
+  {
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-1eac4ce3"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-05-25T10:19:37.933Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-06-02T06:36:37.243Z",
+    "System.CommentCount": 6,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "UAT Tested",
+    "System.Tags": "ADHOC; Spillover_5C; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html"
+   },
+   "rev": 25
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 13079691,
+    "version": 1
+   },
+   "fields": {
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.QAOwner": {
+     "identity": "person-1eac4ce3"
+    },
+    "Custom.Source": "Backend",
+    "Custom.TypeofRequirement": "Other",
+    "Custom.ValueStreamMetric": "No",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<div>Profile Picture should display in V4 Preauth </div>",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "subject"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-05-12T08:10:55.103Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-06-03T05:54:44.377Z",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-06-03T05:54:44.377Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 0.5,
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-06-03T05:54:44.377Z",
+    "System.CommentCount": 7,
+    "System.CreatedBy": {
+     "identity": "person-5be53ddd"
+    },
+    "System.CreatedDate": "2026-05-11T10:44:17.087Z",
+    "System.Description": "<div> </div><h3>Change Signature for <code>/GetUserProfilePicture</code> API - BE </h3><p>Currently, this API streams the profile picture. It first checks for the profile picture based on <code>userSeqId</code>, and if the file is not present at the specified path, it streams the default profile picture. </p><p>In the new implementation: </p><ul><li><p>The profile picture will be fetched only from Blob Storage. </p> </li><li><p>If the file is not present in Blob Storage, the API will return <strong>204 No Content</strong> to the FE. </p> </li><li><p>Instead of using <code>stream-file</code>, we will use <code>doc-storage/api/get-file-urls</code> from Doc Storage. </p> </li><li><p>If <code>blobUrl</code> is not present in the response, the FE will display the fallback image. </p> </li><li><p>Otherwise, the FE will display the image using the returned <code>blobUrl</code>. </p> </li> </ul><div> </div>",
+    "System.History": "<div><span style=\"display:inline !important;\">Moved to prod on 06/03/2026. Hence I am closing this US.</span><br> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 6A",
+    "System.Reason": "Moved out of state UAT Tested",
+    "System.State": "Closed",
+    "System.Tags": "ADHOC; Spillover_5C; whatsapp-issues",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "Change Signature for /GetUserProfilePicture API - FE",
+    "System.WorkItemType": "User Story",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column": "WOD",
+    "WEF_588C6349A4524739B2011B30C2D6B08B_Kanban.Column.Done": false
+   },
+   "id": 66181,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "html",
+    "System.Description": "html",
+    "System.History": "html"
+   },
+   "rev": 26
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-06-03T05:54:44.377Z",
+   "format": "html",
+   "id": 13079691,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-06-03T05:54:44.377Z",
+   "renderedText": "",
+   "text": "<div><span style=\"display:inline !important;\">Moved to prod on 06/03/2026. Hence I am closing this US.</span><br> </div>",
+   "version": 1,
+   "workItemId": 66181
+  },
+  {
+   "createdBy": {
+    "identity": "person-41c99323"
+   },
+   "createdDate": "2026-05-26T06:18:24.42Z",
+   "format": "html",
+   "id": 13062870,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-41c99323"
+   },
+   "modifiedDate": "2026-05-26T06:18:24.42Z",
+   "renderedText": "",
+   "text": "<div>Moving Story to 6A<br> </div>",
+   "version": 1,
+   "workItemId": 66181
+  },
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-05-25T10:19:30.937Z",
+   "format": "html",
+   "id": 13060281,
+   "mentions": [
+    {
+     "artifactId": "94c12063-a84c-4150-843f-fac7617fcf79",
+     "artifactType": "Person",
+     "commentId": 13060281,
+     "targetId": "94c12063-a84c-4150-843f-fac7617fcf79"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-05-25T10:19:30.937Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,94c12063-a84c-4150-843f-fac7617fcf79\">@Devansh Jain</a>&nbsp;working as Expected in UAT.</div>",
+   "version": 1,
+   "workItemId": 66181
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-05-18T10:14:09.587Z",
+   "format": "html",
+   "id": 13045033,
+   "mentions": [
+    {
+     "artifactId": "94c12063-a84c-4150-843f-fac7617fcf79",
+     "artifactType": "Person",
+     "commentId": 13045033,
+     "targetId": "94c12063-a84c-4150-843f-fac7617fcf79"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-05-18T10:14:09.587Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,94c12063-a84c-4150-843f-fac7617fcf79\">@Devansh Jain</a>&nbsp;As discussed, we would not be sending the Content-Type header for GET requests, hence let me know once that is handled from your end </div>",
+   "version": 1,
+   "workItemId": 66181
+  },
+  {
+   "createdBy": {
+    "identity": "person-5be53ddd"
+   },
+   "createdDate": "2026-05-12T07:46:21.787Z",
+   "format": "html",
+   "id": 13026358,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 13026358,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-5be53ddd"
+   },
+   "modifiedDate": "2026-05-12T07:46:21.787Z",
+   "renderedText": "",
+   "text": "<div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a> <br>cURL for the new API </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\">curl --request GET \\<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; --url [internal-url] \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'accept: application/json, text/plain, */*' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'content-type: application/json' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'ocp-apim-subscription-key: 33d5484b251349c1a20ba190c082ecb2' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'referer: [internal-url]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'sec-ch-ua: &quot;Chromium&quot;;v=&quot;142&quot;, &quot;Google Chrome&quot;;v=&quot;142&quot;, &quot;Not_A Brand&quot;;v=&quot;99&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'sec-ch-ua-mobile: ?0' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'sec-ch-ua-platform: &quot;macOS&quot;' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'x-authorization: [REDACTED-SECRET]' \\<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; --header 'x-calling-source: V4PREAUTH' \\<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">&nbsp; --header 'x-user-detail: { &quot;userId&quot;: &quot;DJ&quot;, &quot;userSeqId&quot;: &quot;5381833108311045&quot;, &quot;legacyUserSeqId&quot;: 371988, &quot;username&quot;: &quot;DJ&quot;, &quot;name&quot;: &quot;DEVANSH&quot;, &quot;contactSequenceId&quot;: 371988, &quot;roleSeqId&quot;: &quot;5924417498414085&quot;, &quot;branchName&quot;: &quot;BANGALORE&quot;, &quot;modules&quot;: [ &quot;preauth&quot;, &quot;maintenance&quot; ], &quot;loginType&quot;: &quot;VINGS&quot;, &quot;branchId&quot;: 1, &quot;userMetadata&quot;: { &quot;userGroups&quot;: [ &quot;1455&quot;, &quot;1416&quot;, &quot;1415&quot;, &quot;1435&quot; ], &quot;usersInsurerReviewLevel&quot;: &quot;N&quot; }, &quot;sub&quot;: &quot;DJ&quot;, &quot;exp&quot;: 1778573328, &quot;iat&quot;: 1778571528 }'</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\">Happy Flow Response Message </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;statusMsg&quot;: &quot;SUCCESS&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;error&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;result&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;fileUrl&quot;: &quot;[internal-url]<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trace&quot;: &quot;T_ID_&quot;<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span><br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"></span> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\">If No Profile Picture then and status code will be '250'</span> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\"><br style=\"box-sizing:border-box;\"></span> </div><div style=\"box-sizing:border-box;margin:0px;font-size:15px;background-color:rgb(50, 49, 48);\"><span style=\"box-sizing:border-box;\"><span style=\"box-sizing:border-box;\">{<br style=\"box-sizing:border-box;\"></span><div style=\"box-sizing:border-box;\">&nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;statusMsg&quot;: &quot;FAIL&quot;,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;error&quot;: {<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &nbsp; &quot;message&quot;: &quot;No data found&quot;<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; },<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;result&quot;: null,<br style=\"box-sizing:border-box;\"> </div><div style=\"box-sizing:border-box;\">&nbsp; &quot;trace&quot;: null<br style=\"box-sizing:border-box;\"> </div><span style=\"box-sizing:border-box;\">}</span></span> </div><br> </div>",
+   "version": 1,
+   "workItemId": 66181
+  },
+  {
+   "createdBy": {
+    "identity": "person-5be53ddd"
+   },
+   "createdDate": "2026-05-11T10:48:30.617Z",
+   "format": "html",
+   "id": 13023651,
+   "mentions": [
+    {
+     "artifactId": "e1bee644-7413-420e-ae2d-c3a6b13e1e4f",
+     "artifactType": "Person",
+     "commentId": 13023651,
+     "targetId": "e1bee644-7413-420e-ae2d-c3a6b13e1e4f"
+    },
+    {
+     "artifactId": "52eea2dd-e51d-4a58-9386-fe559b6f1d9f",
+     "artifactType": "Person",
+     "commentId": 13023651,
+     "targetId": "52eea2dd-e51d-4a58-9386-fe559b6f1d9f"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-5be53ddd"
+   },
+   "modifiedDate": "2026-05-11T10:48:30.617Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,e1bee644-7413-420e-ae2d-c3a6b13e1e4f\">@Rishit Shivesh</a>&nbsp;As discussed </div><div><a href=\"#\" data-vss-mention=\"version:2.0,52eea2dd-e51d-4a58-9386-fe559b6f1d9f\">@Mitali Gandhi</a>&nbsp;Please assign this US as an ADHOC. </div>",
+   "version": 1,
+   "workItemId": 66181
+  },
+  {
+   "createdBy": {
+    "identity": "person-5be53ddd"
+   },
+   "createdDate": "2026-05-11T10:44:17.087Z",
+   "format": "html",
+   "id": 13023638,
+   "mentions": [],
+   "modifiedBy": {
+    "identity": "person-5be53ddd"
+   },
+   "modifiedDate": "2026-05-11T10:44:17.087Z",
+   "renderedText": "",
+   "text": "Copied from #66179",
+   "version": 1,
+   "workItemId": 66181
+  }
+ ],
+ "fetched_at": "2026-12-04T18:27:32.133Z"
+}

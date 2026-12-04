@@ -1,0 +1,579 @@
+{
+ "item": {
+  "fields": {
+   "Custom.BugType": "Backend Issue",
+   "Custom.DevOwner": {
+    "identity": "subject"
+   },
+   "Custom.DevRCA": "<div><span style=\"font-size:15px;display:inline !important;\">Upon investigation of this scenario, it has been identified that upon successful save of the general page in data entry scenario, sometimes the API which is refetched to populate the updated data is slow. Due to this, some fields which require different keys from the response may go blank, while others which retain the same key have a value. Was not able to repro this further</span><br> </div>",
+   "Custom.Env": "UAT",
+   "Custom.QARCA": "<div><span style=\"font-size:15px;display:inline !important;\">Upon investigation of this scenario, it has been identified that upon successful save of the general page in data entry scenario, sometimes the API which is refetched to populate the updated data is slow. Due to this, some fields which require different keys from the response may go blank, while others which retain the same key have a value. Was not able to repro this further</span><br> </div>",
+   "Custom.Source": "Backend",
+   "Custom.TestingSource": "Manual",
+   "Microsoft.VSTS.Common.ActivatedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ActivatedDate": "2026-02-21T06:57:26.06Z",
+   "Microsoft.VSTS.Common.ClosedBy": {
+    "identity": "person-14e9e303"
+   },
+   "Microsoft.VSTS.Common.ClosedDate": "2026-02-21T06:58:23.64Z",
+   "Microsoft.VSTS.Common.Priority": 2,
+   "Microsoft.VSTS.Common.Severity": "3 - Medium",
+   "Microsoft.VSTS.Common.StateChangeDate": "2026-02-21T06:58:23.64Z",
+   "Microsoft.VSTS.Common.ValueArea": "Business",
+   "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+   "System.AreaId": 93,
+   "System.AreaLevel1": "Vidal Domestic",
+   "System.AreaLevel2": "Vings",
+   "System.AreaLevel3": "Vings Core Processing Apps",
+   "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+   "System.AssignedTo": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedAs": {
+    "identity": "person-14e9e303"
+   },
+   "System.AuthorizedDate": "2026-02-21T06:58:23.64Z",
+   "System.ChangedBy": {
+    "identity": "person-14e9e303"
+   },
+   "System.ChangedDate": "2026-02-21T06:58:23.64Z",
+   "System.CommentCount": 3,
+   "System.CreatedBy": {
+    "identity": "person-14e9e303"
+   },
+   "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+   "System.Id": 55085,
+   "System.IterationId": 365,
+   "System.IterationLevel1": "Vidal Domestic",
+   "System.IterationLevel2": "26 Sprint 3A",
+   "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+   "System.NodeName": "Vings Core Processing Apps",
+   "System.Parent": 52622,
+   "System.PersonId": 282478231,
+   "System.Reason": "Moved out of state In Testing",
+   "System.Rev": 10,
+   "System.RevisedDate": "9999-01-01T00:00:00Z",
+   "System.State": "Closed",
+   "System.Tags": "MediSep",
+   "System.TeamProject": "Vidal Domestic",
+   "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+   "System.Watermark": 581469,
+   "System.WorkItemType": "Bug"
+  },
+  "id": 55085,
+  "multilineFieldsFormat": {
+   "Custom.DevRCA": "html",
+   "Custom.QARCA": "html",
+   "Microsoft.VSTS.TCM.ReproSteps": "html"
+  },
+  "relations": [
+   {
+    "attributes": {
+     "isLocked": false,
+     "name": "Parent"
+    },
+    "rel": "System.LinkTypes.Hierarchy-Reverse"
+   }
+  ],
+  "rev": 10
+ },
+ "revisions": [
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T06:42:46.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date and Received date is wiping out<br>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2bda36e2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-19T06:42:46.373Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date and Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 1
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T06:42:46.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date and Received date is wiping out<br>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2bda36e2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-19T06:51:31.887Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 2
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T06:42:46.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2bda36e2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-19T06:51:42.903Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 2C",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 3
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T06:42:46.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-2bda36e2"
+    },
+    "System.ChangedBy": {
+     "identity": "person-1a5c8128"
+    },
+    "System.ChangedDate": "2026-02-20T00:58:53.547Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 4
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T06:42:46.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-8a0a70cb"
+    },
+    "System.ChangedBy": {
+     "identity": "person-2bda36e2"
+    },
+    "System.ChangedDate": "2026-02-20T05:40:59.44Z",
+    "System.CommentCount": 0,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 5
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12864210,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 1,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T06:42:46.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-8a0a70cb"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-20T06:03:28.9Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<div><article tabindex=-1 dir=auto><div><div tabindex=-1><div><div dir=auto><div><div><p>Kindly review this issue. It appears to be an intermittent problem: upon clicking <strong>Save</strong>, the entered values are getting cleared. However, after refreshing the page again, the values are reappearing.</p><p>Since this behavior is not consistently reproducible and the data is not permanently lost, I am updating the priority to <strong>P2</strong>.</p></div></div></div></div><div></div><div><div></div></div></div></div></article></div><div></div></div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 6
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T06:42:46.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "subject"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-20T06:03:45.067Z",
+    "System.CommentCount": 1,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "MediSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 7
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12866094,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-19T06:42:46.373Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "subject"
+    },
+    "System.ChangedDate": "2026-02-21T04:12:28.763Z",
+    "System.CommentCount": 2,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,93906e87-aa99-636d-ae36-98a176fc8bfc\">@Aishwarya P S Team Lead VHITPA</a>&nbsp;Upon investigation of this scenario, it has been identified that upon successful save of the general page in data entry scenario, sometimes the API which is refetched to populate the updated data is slow. Due to this, some fields which require different keys from the response may go blank, while others which retain the same key have a value. Was not able to repro this furthur. </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "New",
+    "System.State": "New",
+    "System.Tags": "MediSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 8
+  },
+  {
+   "commentVersionRef": {
+    "commentId": 12866199,
+    "version": 1
+   },
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.Env": "UAT",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-21T06:57:26.06Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-21T06:57:26.06Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-21T06:57:26.06Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.History": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; Currently working as expected. Hence I am closing this Bug<img src=\"[internal-url]\" alt=Image> </div>",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved to state In Testing",
+    "System.State": "In Testing",
+    "System.Tags": "MediSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Microsoft.VSTS.TCM.ReproSteps": "html",
+    "System.History": "html"
+   },
+   "rev": 9
+  },
+  {
+   "fields": {
+    "Custom.BugType": "Backend Issue",
+    "Custom.DevOwner": {
+     "identity": "subject"
+    },
+    "Custom.DevRCA": "<div><span style=\"font-size:15px;display:inline !important;\">Upon investigation of this scenario, it has been identified that upon successful save of the general page in data entry scenario, sometimes the API which is refetched to populate the updated data is slow. Due to this, some fields which require different keys from the response may go blank, while others which retain the same key have a value. Was not able to repro this further</span><br> </div>",
+    "Custom.Env": "UAT",
+    "Custom.QARCA": "<div><span style=\"font-size:15px;display:inline !important;\">Upon investigation of this scenario, it has been identified that upon successful save of the general page in data entry scenario, sometimes the API which is refetched to populate the updated data is slow. Due to this, some fields which require different keys from the response may go blank, while others which retain the same key have a value. Was not able to repro this further</span><br> </div>",
+    "Custom.Source": "Backend",
+    "Custom.TestingSource": "Manual",
+    "Microsoft.VSTS.Common.ActivatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ActivatedDate": "2026-02-21T06:57:26.06Z",
+    "Microsoft.VSTS.Common.ClosedBy": {
+     "identity": "person-14e9e303"
+    },
+    "Microsoft.VSTS.Common.ClosedDate": "2026-02-21T06:58:23.64Z",
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.Severity": "3 - Medium",
+    "Microsoft.VSTS.Common.StateChangeDate": "2026-02-21T06:58:23.64Z",
+    "Microsoft.VSTS.Common.ValueArea": "Business",
+    "Microsoft.VSTS.TCM.ReproSteps": "<div>After creating Case number in General Page Admission date, Admission Type, Phone Number, &nbsp;Received date is wiping out<br> </div><div>Case Number =&nbsp;<span style=\"color:rgb(31, 41, 55);font-family:Roboto;font-size:11.32px;display:inline !important;\">VHT-0226-PA-0000365<br></span><span>{<br></span><div>&nbsp; &nbsp; &quot;status&quot;: &quot;ERROR&quot;,<br> </div><div>&nbsp; &nbsp; &quot;statusMsg&quot;: &quot;Bad Request&quot;,<br> </div><div>&nbsp; &nbsp; &quot;error&quot;: {<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;code&quot;: &quot;ORA-20172&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;message&quot;: &quot;Cashless/Claims cannot be approved since Date of Admission is beyond Scheme/Member validity period.&quot;,<br> </div><div>&nbsp; &nbsp; &nbsp; &nbsp; &quot;timeStamp&quot;: &quot;19/02/2026 06:33:29&quot;<br> </div><div>&nbsp; &nbsp; }<br> </div><span>}</span><br><img src=\"[internal-url]\" alt=Image><br> </div>",
+    "System.AreaPath": "Vidal Domestic\\Vings\\Vings Core Processing Apps",
+    "System.AssignedTo": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.ChangedDate": "2026-02-21T06:58:23.64Z",
+    "System.CommentCount": 3,
+    "System.CreatedBy": {
+     "identity": "person-14e9e303"
+    },
+    "System.CreatedDate": "2026-02-19T06:42:46.373Z",
+    "System.IterationPath": "Vidal Domestic\\26 Sprint 3A",
+    "System.Reason": "Moved out of state In Testing",
+    "System.State": "Closed",
+    "System.Tags": "MediSep",
+    "System.TeamProject": "Vidal Domestic",
+    "System.Title": "After creating Case number in General Page Admission date, Admission Type, Phone Number,  Received date is wiping out",
+    "System.WorkItemType": "Bug"
+   },
+   "id": 55085,
+   "multilineFieldsFormat": {
+    "Custom.DevRCA": "html",
+    "Custom.QARCA": "html",
+    "Microsoft.VSTS.TCM.ReproSteps": "html"
+   },
+   "rev": 10
+  }
+ ],
+ "comments": [
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-02-21T06:57:26.06Z",
+   "format": "html",
+   "id": 12866199,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12866199,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-02-21T06:57:26.06Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp; Currently working as expected. Hence I am closing this Bug<img src=\"[internal-url]\" alt=Image> </div>",
+   "version": 1,
+   "workItemId": 55085
+  },
+  {
+   "createdBy": {
+    "identity": "subject"
+   },
+   "createdDate": "2026-02-21T04:12:28.763Z",
+   "format": "html",
+   "id": 12866094,
+   "mentions": [
+    {
+     "artifactId": "93906e87-aa99-636d-ae36-98a176fc8bfc",
+     "artifactType": "Person",
+     "commentId": 12866094,
+     "targetId": "93906e87-aa99-636d-ae36-98a176fc8bfc"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "subject"
+   },
+   "modifiedDate": "2026-02-21T04:12:28.763Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,93906e87-aa99-636d-ae36-98a176fc8bfc\">@Aishwarya P S Team Lead VHITPA</a>&nbsp;Upon investigation of this scenario, it has been identified that upon successful save of the general page in data entry scenario, sometimes the API which is refetched to populate the updated data is slow. Due to this, some fields which require different keys from the response may go blank, while others which retain the same key have a value. Was not able to repro this furthur. </div>",
+   "version": 1,
+   "workItemId": 55085
+  },
+  {
+   "createdBy": {
+    "identity": "person-14e9e303"
+   },
+   "createdDate": "2026-02-20T06:03:28.9Z",
+   "format": "html",
+   "id": 12864210,
+   "mentions": [
+    {
+     "artifactId": "655a064a-6b59-603a-896b-bb598ba2b8f4",
+     "artifactType": "Person",
+     "commentId": 12864210,
+     "targetId": "655a064a-6b59-603a-896b-bb598ba2b8f4"
+    }
+   ],
+   "modifiedBy": {
+    "identity": "person-14e9e303"
+   },
+   "modifiedDate": "2026-02-20T06:03:28.9Z",
+   "renderedText": "",
+   "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,655a064a-6b59-603a-896b-bb598ba2b8f4\">@Devanand K</a>&nbsp;<div><article tabindex=-1 dir=auto><div><div tabindex=-1><div><div dir=auto><div><div><p>Kindly review this issue. It appears to be an intermittent problem: upon clicking <strong>Save</strong>, the entered values are getting cleared. However, after refreshing the page again, the values are reappearing.</p><p>Since this behavior is not consistently reproducible and the data is not permanently lost, I am updating the priority to <strong>P2</strong>.</p></div></div></div></div><div></div><div><div></div></div></div></div></article></div><div></div></div>",
+   "version": 1,
+   "workItemId": 55085
+  }
+ ],
+ "fetched_at": "2026-12-04T18:23:42.067Z"
+}
